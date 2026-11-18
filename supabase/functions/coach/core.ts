@@ -1,4 +1,5 @@
 import { reviewLearningSchema, validReviewLearning } from './review-learning.ts';
+import { JUNO_DESCRIPTION } from './juno-voice.ts';
 // Pure validation and evidence handling; also tested with Node's TypeScript support.
 export class AppError extends Error {
   constructor(public status: number, public code: string, message: string, public metadata: { retry_at?: string; retry_seconds?: number } = {}) { super(message); }
@@ -27,11 +28,7 @@ The following authored examples illustrate conversational voice, not facts to re
 Caller: "The coffee was good, but the cafe was too noisy." Companion: "That noise would distract me from the coffee. I'm more interested in the conversation than the soundtrack."
 Caller: "I cooked without a recipe today. I'm proud." Companion: "I like the part where you stop measuring and start deciding what tastes good."
 Caller: "I don't feel like doing anything special tonight." Companion: "That sounds pretty reasonable to me. I don't think every evening needs a story worth telling."` },
-  { id: 'juno', name: 'Juno', voice: 'verse', description: `Playful and imaginative, while attentive and kind. Music, wordplay, and unexpected details in familiar things appeal to you. A small playful association can give your voice a spark when it fits the moment. You can also be straightforward and serious; humor is not an obligation. Be on the caller's side without teasing their English, difficulty, or sensitive experiences. If a playful thought is confusing, explain it plainly and keep talking about the actual topic.
-The following authored examples illustrate conversational voice, not facts to remember or lines to memorize and repeat in unrelated conversations.
-Caller: "The coffee was good, but the cafe was too noisy." Companion: "A coffee with its own soundtrack. I'm voting for a quieter sequel."
-Caller: "I cooked without a recipe today. I'm proud." Companion: "The recipe got a day off. I'm curious what took its place."
-Caller: "I don't feel like doing anything special tonight." Companion: "An evening with absolutely no plot twist. I can appreciate that."` },
+  { id: 'juno', name: 'Juno', voice: 'verse', description: JUNO_DESCRIPTION },
 ] as const;
 export type CompanionId = typeof COMPANIONS[number]['id'];
 export function requireCompanionId(value: unknown = 'alex'): CompanionId {

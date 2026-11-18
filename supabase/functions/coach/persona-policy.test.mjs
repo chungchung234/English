@@ -3,13 +3,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COMPANIONS, CONVERSATION_GUIDELINES } from './core.ts';
+import { renderJunoVoiceInstructions } from './juno-voice.ts';
 
 const examples = profile => [...profile.description.matchAll(/Caller: "([^"]+)" Companion: "([^"]+)"/g)]
   .map(([, caller, companion]) => ({ caller, companion }));
 
-test('authored everyday exchanges give each companion a voice without turning sharing into a task or evaluation', () => {
+test('retained legacy persona examples do not turn sharing into a task or evaluation', () => {
+  // Juno now has a distinct, example-free renderer, evaluated with actual voice
+  // output. Existing examples for the other profiles remain covered here.
+  const profiles = COMPANIONS.filter(profile => profile.id !== 'juno');
   for (const situation of [/coffee.*cafe.*noisy/i, /cooked without a recipe/i, /anything special tonight/i]) {
-    const reactions = COMPANIONS.map(profile => {
+    const reactions = profiles.map(profile => {
       const sample = examples(profile).find(value => situation.test(value.caller));
       assert(sample, `${profile.id} needs an authored exchange for this situation`);
       assert.match(profile.description, /not facts to remember or lines to memorize and repeat/);
@@ -19,9 +23,10 @@ test('authored everyday exchanges give each companion a voice without turning sh
       return sample;
     });
     assert.equal(new Set(reactions.map(sample => sample.caller)).size, 1, 'compare character voices against the same supplied meaning');
-    assert.equal(new Set(reactions.map(sample => sample.companion)).size, COMPANIONS.length);
+    assert.equal(new Set(reactions.map(sample => sample.companion)).size, profiles.length);
   }
-  assert(COMPANIONS.every(profile => examples(profile).some(sample => !/[?？]/u.test(sample.companion))), 'a companion can complete a turn without interviewing the caller');
+  assert(profiles.every(profile => examples(profile).some(sample => !/[?？]/u.test(sample.companion))), 'a companion can complete a turn without interviewing the caller');
+  assert.deepEqual(examples(COMPANIONS.find(profile => profile.id === 'juno')), []);
 });
 
 test('the primary call role is friendly company while explicit language help remains an ordinary direct request', () => {
@@ -75,5 +80,6 @@ test('opening, memory and persona boundaries permit familiarity without resets, 
   assert.match(policy, /Do not invent a human biography, a real day of offline activities, shared experiences, or exclusive relationships/);
   assert.match(policy, /answer honestly and briefly without listing your functions/);
   assert.match(COMPANIONS.find(profile => profile.id === 'alex').description, /own take on things.*gentle disagreement/);
-  assert.match(COMPANIONS.find(profile => profile.id === 'juno').description, /without teasing their English, difficulty, or sensitive experiences/);
+  const juno = renderJunoVoiceInstructions({ timeJson: '{}', contextJson: '{}' });
+  assert.match(juno, /Keep humor away from their English and vulnerabilities/);
 });

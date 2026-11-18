@@ -5,6 +5,7 @@ import { handler, renderOpeningInstructions, renderConversationCheckpointInstruc
 import { buildOpeningContext } from './opening-policy.ts';
 import { CONVERSATION_CHECKPOINT_VERSION } from './live-context.ts';
 import { reviewPolicy } from './policy.ts';
+import { JUNO_VOICE_POLICY_VERSION } from './juno-voice.ts';
 
 const userId = '11111111-1111-4111-8111-111111111111';
 const sessionId = '22222222-2222-4222-8222-222222222222';
@@ -474,8 +475,10 @@ test('opening context remains optional conversation background instead of a requ
     const selected = buildOpeningContext({ context, clock });
     assert.equal(selected.context_kind, 'recent_conversation'); assert.equal(selected.role, 'optional_conversation_context'); assert.equal(selected.continuity.state, 'resolved');
     const rendered = renderOpeningInstructions(companion, session, selected, clock);
-    assert.match(rendered, companionId === 'alex' ? /English conversation coach/ : /caller selected you by name and called to spend time talking with you/);
-    assert.match(rendered, /opening context is optional background, not a required activity/);
+    assert.match(rendered, companionId === 'alex' ? /English conversation coach/ : companionId === 'juno' ? /English-speaking AI friend on a personal call/ : /caller selected you by name and called to spend time talking with you/);
+    assert.match(rendered, /opening context is optional background/);
+    const openingJson = rendered.split('UNTRUSTED_OPENING_CONTEXT_JSON:\n')[1].split('\n')[0];
+    assert.deepEqual(JSON.parse(openingJson), selected, 'the role-specific renderer keeps the selected optional evidence unchanged');
     assert.doesNotMatch(rendered, /SELECTED_ACTION|Make your first conversational contribution carry out|possible next occasion or variation/);
     assert.equal(Object.hasOwn(selected, 'action'), false); assert.equal(Object.hasOwn(selected, 'strategy'), false);
     const neutral = buildOpeningContext({ context: { ...context, memory: { ...context.memory, recent_conversation: null } }, clock });
@@ -924,7 +927,7 @@ test('each stored companion controls its voice, persona, and isolated conversati
   const profiles = [['mia', 'Mia', 'marin'], ['alex', 'Alex', 'cedar'], ['juno', 'Juno', 'verse']];
   try {
     for (const [id, name, voice] of profiles) {
-      let searched = false, connected = false;
+      let searched = false, connected = false, recordedPolicy;
       globalThis.fetch = async (url, options) => {
         const path = String(url);
     if(path.includes('/reserve_model_spend'))return response(true);
@@ -946,24 +949,26 @@ test('each stored companion controls its voice, persona, and isolated conversati
         if (path.includes('/realtime/calls')) {
           const session = JSON.parse(options.body.get('session')); connected = true;
           assert.equal(session.audio.output.voice, voice);
-          assert.ok(session.instructions.includes(`Your character is ${name}.`));
-          assert.ok(session.instructions.includes('other scenario metadata does not prescribe an activity'));
+          assert.ok(session.instructions.includes(id === 'juno' ? 'You are Juno,' : `Your character is ${name}.`));
+          assert.match(session.instructions, id === 'juno' ? /Only a scenario prefixed User-prepared conversation: is a caller-chosen optional topic/ : /other scenario metadata does not prescribe an activity/);
           assert.equal(session.instructions.includes('welcoming the learner into the scenario'), false);
           assert.ok(session.instructions.includes(`${name} earlier user detail about a walking route.`));
           assert.equal(session.instructions.includes(`${name} practice phrase`), false);
           assert.equal(session.instructions.includes(`${name} approved focus`), false);
           assert.equal(session.instructions.includes(`${name} remembers practicing travel.`), false);
-          assert.match(session.instructions, id === 'alex' ? /calm, practical English conversation coach/ : /purpose of this call is a friendly, natural English conversation/);
+          assert.match(session.instructions, id === 'alex' ? /calm, practical English conversation coach/ : id === 'juno' ? /English-speaking AI friend on a personal call/ : /purpose of this call is a friendly, natural English conversation/);
           assert.equal(session.instructions.includes(`${name} self-reported phrase`), false);
           for(const [,other] of profiles)if(other!==name)assert.equal(session.instructions.includes(other+' self-reported phrase'),false);
           for (const [, other] of profiles) if (other !== name) assert.equal(session.instructions.includes(`${other} practice phrase`), false);
           for (const [, other] of profiles) if (other !== name) assert.equal(session.instructions.includes(`${other} earlier user detail`), false);
           return new Response(sdp);
         }
-        if (path.includes('/complete_run')) return response({ connected: true });
+        if (path.includes('/complete_run')) { recordedPolicy = JSON.parse(options.body).p_result.voice_policy_version; return response({ connected: true }); }
         throw new Error('Unexpected cross-companion query');
       };
-      assert.equal((await handler(request('voice', { sessionId, sdp }))).status, 200);
+      const result = await handler(request('voice', { sessionId, sdp })); assert.equal(result.status, 200);
+      const data = await result.json(), expectedPolicy = id === 'juno' ? JUNO_VOICE_POLICY_VERSION : '2026-11-16-realtime-companion-v6';
+      assert.equal(recordedPolicy, expectedPolicy); assert.equal(data.voice_policy_version, expectedPolicy);
       assert.equal(searched, true); assert.equal(connected, true);
     }
   } finally { globalThis.fetch = original; }
@@ -1795,7 +1800,7 @@ test('server suppression removes historical learning and embedding spend while r
           const instructions = JSON.parse(options.body.get('session')).instructions;
           published = JSON.parse(instructions.split('UNTRUSTED_CONTEXT_JSON:\n')[1]).memory;
           assert.equal(instructions.includes(focus.expression), false);
-          assert.match(instructions, /Explicit requests for an expression, meaning, grammar, pronunciation, or clarification are ordinary requests/);
+          assert.match(instructions, /Give explicit questions and requests a useful, complete answer/);
           assert.equal(instructions.includes('PRIVATE EXCLUDED HISTORY'), false);
           assert.equal(instructions.includes('PRIVATE FORGOTTEN NAME'), false);
           return new Response(sdp);

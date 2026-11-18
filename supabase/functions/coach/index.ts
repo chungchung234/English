@@ -1,4 +1,5 @@
 import { authoredDialogueCapability, authoredDialogueStream, handleAuthoredDialogue, type DialogueDependencies } from './authored-dialogue.ts';
+import { JUNO_VOICE_POLICY_VERSION, renderJunoVoiceInstructions } from './juno-voice.ts';
 import { MIA_ROLEPLAY_VERSION, MIA_ROLEPLAY_SCENARIO, MIA_ROLEPLAY_POLICY, MIA_CHECKPOINT_POLICY, MIA_REVIEW_POLICY, ALEX_COACH_POLICY, isMiaRoleplaySession, miaAnalysisSchema, validateMiaAnalysis, mergeMiaAnalyses } from './mia-roleplay.ts';
 import { weeklyLearningPlan } from './weekly.ts';
 import {authorizeBackground,drainPostCall,type PostCallTask} from './background.ts';
@@ -344,7 +345,8 @@ function voiceConfiguration(companion: ReturnType<typeof companionProfile>, scen
   const miaRoleplay = isMiaRoleplaySession(session), alexCoach = companion.id === 'alex';
   if (miaRoleplay) { memory = omittedMemories(companion.id); scenario = MIA_ROLEPLAY_SCENARIO; }
   const { context, receipt } = liveVoiceContext(companion.id, scenario, memory, clock, checkpoint, session.id);
-  const instructions = miaRoleplay ? `ROLE_AND_SAFETY:
+  const instructions = companion.id === 'juno' ? renderJunoVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)),
+    contextJson: boundedJson(context, 20_000), checkpoint: Boolean(context.checkpoint) }) : miaRoleplay ? `ROLE_AND_SAFETY:
 ${MIA_ROLEPLAY_POLICY}
 PERSONA:
 Your character is Mia, the AI roleplay partner. The assigned scene determines the counterpart's personality; keep Mia's patient listening and clear turn-taking without imposing her everyday tastes on that role.
@@ -377,7 +379,7 @@ Talk as the character, rather than describing the character. Use the plain, spon
 ${checkpoint ? 'Current situation: the same ongoing call, with a continuity note and recent turns. Carry on from what the caller is saying now.' : 'Current situation: you and the caller are already connected to each other. Follow their current speech; the opening-specific state, when supplied separately, identifies that they have not spoken yet.'}
 UNTRUSTED_CONTEXT_JSON:
 ${boundedJson(context, 20_000)}`;
-  return { instructions, clock, voice_policy_version: VOICE_POLICY_VERSION, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
+  return { instructions, clock, voice_policy_version: companion.id === 'juno' ? JUNO_VOICE_POLICY_VERSION : VOICE_POLICY_VERSION, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
     conversation_mode: miaRoleplay ? MIA_ROLEPLAY_VERSION : alexCoach ? 'alex-coach-v1' : 'companion',
     memory_revision: memory.suppress_memory ? null : memory.revision, memory_mode: memory.suppress_memory ? 'omitted' as const : 'included' as const,
     memory_context: receipt, context_sources: { memory_session_ids:context.memory.memories.map(item=>item.session_id),recent_session_id:receipt.recent_session_id??null,conversation_session_ids:context.memory.conversation_memories.map(item=>item.session_id),
@@ -388,6 +390,11 @@ ${boundedJson(context, 20_000)}`;
 // The ordinary conversation context stays separate from the selected, typed
 // opening context, so historical dialogue cannot masquerade as current input.
 export function renderOpeningInstructions(companion: ReturnType<typeof companionProfile>, session: Session, openingContext: OpeningContext, clock = callClock(session)): string {
+  if (companion.id === 'juno') {
+    const { context } = liveVoiceContext(companion.id, '', omittedMemories(companion.id), clock, undefined, session.id);
+    return renderJunoVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)), contextJson: boundedJson(context, 20_000),
+      openingJson: boundedJson(openingContext, OPENING_BOUNDS.maxBytes) });
+  }
   const base = voiceConfiguration(companion, '', omittedMemories(companion.id), session, undefined, undefined, clock);
   if (isMiaRoleplaySession(session)) {
     const empty = buildOpeningContext({ context: liveVoiceContext(companion.id, MIA_ROLEPLAY_SCENARIO, omittedMemories(companion.id), clock, undefined, session.id).context, clock, exchangeRevision: 0 });
@@ -548,7 +555,7 @@ async function voice(env: Env, userId: string, body: Record<string, unknown>) {
     const answer = validateSdp(await response.text());
     await verifyInputs();
     // Never persist the SDP answer: it contains short-lived connection details.
-    await rpc(env, 'complete_run', { p_job_id: run.job_id, p_lease_token: run.lease_token, p_result: { connected: true, voice_model: env.voice, transcription_model: 'gpt-realtime-whisper', reasoning: 'low', voice_max_output_tokens: VOICE_OUTPUT_TOKEN_CAP, policy_version: POLICY_VERSION, voice_policy_version: VOICE_POLICY_VERSION,
+    await rpc(env, 'complete_run', { p_job_id: run.job_id, p_lease_token: run.lease_token, p_result: { connected: true, voice_model: env.voice, transcription_model: 'gpt-realtime-whisper', reasoning: 'low', voice_max_output_tokens: VOICE_OUTPUT_TOKEN_CAP, policy_version: POLICY_VERSION, voice_policy_version: configuration.voice_policy_version,
       character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION, conversation_mode: configuration.conversation_mode, memory_revision: configuration.memory_revision, memory_mode: configuration.memory_mode,
       audio_policy_version: AUDIO_POLICY_VERSION, turn_control: turnControl, requested_microphone_mode: microphoneMode, requested_noise_reduction: noiseReduction, usage_preparation: usagePreparation,
       expected_noise_reduction: audioPolicy.expected_noise_reduction, audio_policy_fallback: audioPolicy.fallback,
@@ -558,7 +565,7 @@ async function voice(env: Env, userId: string, body: Record<string, unknown>) {
     // Browser clock anchoring happens after the provider exchange. The model's
     // time reference remains the earlier explicit instruction snapshot.
     return { sdp: answer, clock: callClock(session), memory_context: configuration.memory_context, audio_policy: audioPolicy,
-      voice_instructions: configuration.instructions, voice_policy_version: VOICE_POLICY_VERSION, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
+      voice_instructions: configuration.instructions, voice_policy_version: configuration.voice_policy_version, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
       memory_revision: configuration.memory_revision, memory_mode: configuration.memory_mode, conversation_mode: configuration.conversation_mode,
       ...(manualTurns ? { opening_instructions: opening!.instructions } : {}) };
   } catch (error) { await failRun(env, run, error instanceof AppError ? error.code : 'VOICE_FAILED'); throw error; }

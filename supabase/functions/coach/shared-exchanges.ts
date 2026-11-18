@@ -2,7 +2,7 @@
 // SQL establishes ownership, source digests, eligibility and current revision.
 // This projection bounds and labels the data; it does not certify human hearing.
 import { bytes, uuidPattern, type CompanionId } from './core.ts';
-import { sourceInstant, sourceTimeZone } from './temporal-context.ts';
+import { historyAllowedAfterForget, sourceInstant, sourceTimeZone } from './temporal-context.ts';
 
 export const SHARED_EXCHANGE_VERSION = 'conversation-exchange-v1';
 const MAX_BYTES = 4200;
@@ -29,20 +29,13 @@ export function projectSharedExchanges(value: unknown, { companionId, revision, 
   { companionId: CompanionId | null; revision: unknown; now: unknown; currentSessionId?: string; suppressed?: boolean; facts?: unknown[] }): SharedExchange[] {
   const instant = sourceInstant(now);
   if (suppressed || !companionId || !instant || !Number.isSafeInteger(revision) || Number(revision) < 0 || !Array.isArray(value)) return [];
-  let forgetAfter: string | null = null;
-  for (const fact of facts ?? []) {
-    if (!record(fact) || !(fact.forgotten === true || fact.value === '')) continue;
-    const at = sourceInstant(fact.spoken_at) ?? sourceInstant(fact.updated_at);
-    if (!at) return [];
-    if (!forgetAfter || at > forgetAfter) forgetAfter = at;
-  }
   const result: SharedExchange[] = [], sessions = new Set<string>(), seen = new Set<string>();
   for (const item of value.slice(0, 12)) {
     if (!record(item) || item.version !== SHARED_EXCHANGE_VERSION || item.admission !== 'client_reported_playback_completed' ||
       item.companion_id !== companionId || item.memory_revision !== revision || !uuid(item.source_session_id) || item.source_session_id.toLowerCase() === currentSessionId?.toLowerCase()) continue;
     const sessionId = item.source_session_id.toLowerCase();
     const start = sourceInstant(item.session_created_at), end = sourceInstant(item.session_ended_at);
-    if (!start || !end || start > end || end > instant || (forgetAfter && start <= forgetAfter) || (sessions.size === 2 && !sessions.has(sessionId))) continue;
+    if (!start || !end || start > end || end > instant || !historyAllowedAfterForget(facts, start) || (sessions.size === 2 && !sessions.has(sessionId))) continue;
     const caller = quote(item.caller, 'user', start, end), companion = quote(item.companion, 'assistant', start, end);
     if (!caller || !companion || caller.id === companion.id || caller.timestamp > companion.timestamp || seen.has(companion.id)) continue;
     const selected: SharedExchange = { version: SHARED_EXCHANGE_VERSION, source_session_id: sessionId, companion_id: companionId,

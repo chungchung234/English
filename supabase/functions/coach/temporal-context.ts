@@ -28,6 +28,22 @@ export function trustedTimeContext(clock: CallClock) {
   }
   return { ...clock, reference: 'server snapshot at this instruction update; not a continuously updated clock', local };
 }
+// SQL enforces the durable account/companion cutoff, even after a newer fact
+// replaces a tombstone. This is a second boundary for supplied legacy excerpts:
+// a forget marker never relies on the model to ignore an older quotation.
+export function historyAllowedAfterForget(facts: unknown, sourceTime: unknown): boolean {
+  let cutoff: string | null = null;
+  for (const fact of Array.isArray(facts) ? facts : []) {
+    if (!record(fact) || !(fact.forgotten === true || fact.value === '')) continue;
+    const at = sourceInstant(fact.spoken_at) ?? sourceInstant(fact.updated_at);
+    if (!at) return false;
+    if (!cutoff || at > cutoff) cutoff = at;
+  }
+  if (!cutoff) return true;
+  const at = sourceInstant(sourceTime);
+  return at !== null && at > cutoff;
+}
+
 export function memoryFact(value: unknown): RecordValue | null {
   if (!record(value) || !['name', 'occupation', 'location', 'goal', 'interest', 'preference'].includes(String(value.key)) || !text(value.value, 240)) return null;
   const forgotten = value.forgotten === true || value.value === '';

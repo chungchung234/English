@@ -2,7 +2,7 @@
 // agenda. Callers must first apply their existing ownership, eligibility,
 // revision, source-hold and clock checks through boundVoiceContext.
 import { AppError, type CompanionId, uuidPattern } from './core.ts';
-import { memoryFact, sourceInstant, sourceTimeZone } from './temporal-context.ts';
+import { historyAllowedAfterForget, memoryFact, sourceInstant, sourceTimeZone } from './temporal-context.ts';
 import { projectSharedExchanges, type SharedExchange } from './shared-exchanges.ts';
 
 type Data = Record<string, unknown>;
@@ -106,10 +106,12 @@ export function projectLiveConversationContext(input: unknown, clock?: { server_
     if (text(topic, 500)) scenario = PREPARED_PREFIX + ' ' + topic;
   }
   const memories: QuoteMemory[] = [], conversationMemories: Conversation[] = [], used = new Set<string>();
-  const recent = !suppress ? conversation(memory.recent_conversation) : null;
+  const eligible = (value: unknown) => record(value) && historyAllowedAfterForget(memory.facts, value.session_created_at);
+  const recent = !suppress && eligible(memory.recent_conversation) ? conversation(memory.recent_conversation) : null;
   if (recent) used.add(recent.session_id);
   if (!suppress && Array.isArray(memory.conversation_memories)) {
     for (const item of memory.conversation_memories) {
+      if (!eligible(item)) continue;
       const selected = conversation(item);
       if (!selected || used.has(selected.session_id)) continue;
       conversationMemories.push(selected); used.add(selected.session_id);
@@ -118,6 +120,7 @@ export function projectLiveConversationContext(input: unknown, clock?: { server_
   }
   if (!suppress && Array.isArray(memory.memories)) {
     for (const item of memory.memories) {
+      if (!eligible(item)) continue;
       const selected = quoteMemory(item);
       if (!selected || used.has(selected.session_id)) continue;
       memories.push(selected); used.add(selected.session_id);

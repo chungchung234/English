@@ -91,6 +91,36 @@ test('malformed or mismatched scope cannot carry foreign context or checkpoint d
   }
 });
 
+test('forget boundaries exclude legacy quotations and handoffs before any character sees them', () => {
+  for (const companionId of ['juno', 'mia', 'alex']) {
+    const source = input(); source.companionId = source.memory.companionId = companionId;
+    source.memory.conversation_memories = [{ ...handoff(), session_id: thirdSid }];
+    source.memory.facts = [{ key: 'location', value: '', forgotten: true, spoken_at: '2026-11-12T10:00:00Z' }];
+    source.checkpoint = { version: CONVERSATION_CHECKPOINT_VERSION, summary: 'Current call: discussing a book.' };
+    const before = structuredClone(source), value = projectLiveConversationContext(source);
+    assert.equal(value.memory.recent_conversation, null, 'the source call began at the cutoff');
+    assert.deepEqual(value.memory.conversation_memories, []);
+    assert.deepEqual(value.memory.memories, []);
+    assert.equal(value.memory.facts[0].forgotten, true);
+    assert.equal(value.checkpoint.summary, source.checkpoint.summary, 'current-call checkpoint has a separate admission boundary');
+    assert.equal(value.memory.suppress_memory, false, 'forgetting old history does not globally disable memory');
+    assert.deepEqual(source, before);
+
+    source.memory.facts[0].spoken_at = '2026-11-11T12:00:00Z';
+    const later = projectLiveConversationContext(source);
+    assert.equal(later.memory.recent_conversation.session_id, sid);
+    assert.equal(later.memory.conversation_memories[0].session_id, thirdSid);
+    assert.deepEqual(later.memory.memories, [], 'older quotation-only history remains excluded');
+
+    delete source.memory.facts[0].spoken_at;
+    assert.equal(projectLiveConversationContext(source).memory.recent_conversation, null);
+    source.memory.facts[0].updated_at = '2026-11-11T12:00:00Z';
+    source.memory.memories[0].session_created_at = null;
+    assert.deepEqual(projectLiveConversationContext(source).memory.memories, [], 'undated sources cannot pass a dated cutoff');
+    assert.equal(projectLiveConversationContext(source).memory.recent_conversation.session_id, sid, 'updated_at is an explicit fallback');
+  }
+});
+
 test('an empty but schema-valid time phrase does not erase an otherwise valid conversation thread', () => {
   const source = input(); source.memory.recent_conversation.threads[0].when = '';
   const value = projectLiveConversationContext(bound(source));

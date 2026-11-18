@@ -201,6 +201,68 @@ test('source-backed conversation exchanges preserve speaker identity, playback a
  });
 });
 
+test('spoken forget also revokes legacy recall and handoff sources without suppressing newer calls',async t=>{
+ const db=await setup(t),policy='0123456789abcdef';
+ const insertAnalysis=async(c,quote,value,extraFacts=[])=>{
+  await db.query('update public.transcript_events set text=$1 where id=$2',[quote,c.user.id]);
+  c.user.text=quote;
+  await db.query("insert into public.analyses(user_id,session_id,kind,content,model,source_event_ids) values($1,$2,'session',$3::jsonb,'local-fixture',$4::uuid[])",
+   [owner,c.session.id,JSON.stringify({summary:'The caller shared an everyday update.',strengths:[],corrections:[],practice:[],
+    memory_facts:[...(value===undefined?[]:[{key:'location',value,quote,evidence_ids:[c.user.id]}]),...extraFacts]}),[c.user.id,c.noise.id,c.assistant.id]]);
+  await role(db,'authenticated',owner,()=>db.query('select public.learning_snapshot($1) result',[c.session.companion_id]));
+ };
+ const memory=(companion='juno')=>service(db,'memory_context',[owner,companion,'Portland',null,'text-embedding-3-small',12]);
+ const source=c=>service(db,'conversation_memory_source',[owner,c.session.companion_id,policy,c.session.id]);
+ const older=await call(db,{companion:'juno',hours:6});
+ const oldQuote='I live in Portland and work as a chef.';
+ await insertAnalysis(older,oldQuote,'Portland',[{key:'occupation',value:'chef',quote:oldQuote,evidence_ids:[older.user.id]}]);
+ const before=await memory();
+ assert(before.memories.some(row=>row.session_id===older.session.id));
+ assert.equal(before.facts.find(fact=>fact.key==='occupation').quote,oldQuote);
+ assert.equal((await source(older)).status,'pending','the original call was eligible for handoff generation');
+ const otherCompanion=await call(db,{companion:'alex',hours:6});
+ await insertAnalysis(otherCompanion,'I visited a pottery studio today.');
+
+ const forgotten=await call(db,{companion:'juno',hours:4});
+ await insertAnalysis(forgotten,'Please forget my location.','');
+ const after=await memory();
+ assert(after.facts.some(fact=>fact.key==='location'&&fact.forgotten&&fact.value===''));
+ const occupation=after.facts.find(fact=>fact.key==='occupation');
+ assert.equal(occupation.value,'chef','forgetting location preserves an unrelated structured profile slot');
+ assert.equal(new Date(occupation.spoken_at).toISOString(),new Date(older.user.timestamp).toISOString());
+ for(const key of ['quote','evidence_ids','session_id'])assert(!Object.hasOwn(occupation,key),'old fact provenance must not leak a forgotten value through another slot');
+ assert(!JSON.stringify(after).includes('Portland'));
+ assert.deepEqual(after.memories,[],'neither the old location quote nor the forget call is a reusable historical source');
+ assert.equal(after.recent_conversation,null,'recent-call fallback must respect the same source boundary');
+ assert.equal((await source(older)).status,'unavailable','a revision change cannot authorize regenerating an old handoff');
+ assert.equal((await source(forgotten)).status,'unavailable');
+
+ const fresh=await call(db,{companion:'juno',hours:2});
+ await insertAnalysis(fresh,'I finally fixed my bicycle today.');
+ const next=await memory();
+ assert.deepEqual(next.memories.map(row=>row.session_id),[fresh.session.id]);
+ assert.equal(next.recent_conversation.session_id,fresh.session.id);
+ assert.equal((await source(fresh)).status,'pending');
+ assert.equal((await service(db,'learning_voice_context',[owner,'juno'])).suppress_memory,false,'forgetting is a source cutoff, not a permanent global suppression');
+
+ const renewed=await call(db,{companion:'juno',hours:1});
+ await insertAnalysis(renewed,'I live in Seattle now.','Seattle');
+ const replaced=await memory();
+ assert(replaced.facts.some(fact=>fact.key==='location'&&fact.value==='Seattle'&&!fact.forgotten));
+ assert.equal(replaced.facts.find(fact=>fact.key==='location').quote,renewed.user.text,'newer fact provenance remains usable');
+ assert.deepEqual(replaced.facts.find(fact=>fact.key==='occupation'),occupation,'replacing the forgotten slot does not revive another slot\'s old quotation');
+ assert(!replaced.facts.some(fact=>fact.forgotten),'the latest profile no longer contains a forget marker');
+ assert(!JSON.stringify(replaced).includes('Portland'),'a replacement fact cannot revive old quotations or summaries');
+ assert.deepEqual(new Set(replaced.memories.map(row=>row.session_id)),new Set([fresh.session.id,renewed.session.id]));
+ assert.equal((await source(older)).status,'unavailable');
+ assert.equal((await source(fresh)).status,'pending');
+ assert.equal(replaced.recent_conversation.session_id,renewed.session.id);
+ assert((await memory('alex')).memories.some(row=>row.session_id===otherCompanion.session.id),'the cutoff belongs only to this companion');
+ const state=(await db.query('select history_cutoff,conversation_forget_after from public.memory_state where user_id=$1 and companion_id=$2',[owner,'juno'])).rows[0];
+ assert.equal(state.history_cutoff,null,'the spoken cutoff must not become the global history-clear control');
+ assert.equal(new Date(state.conversation_forget_after).toISOString(),new Date(forgotten.user.timestamp).toISOString());
+});
+
 test('durable forget backfill, source validation and backup merges preserve account scope and monotonic revisions',async t=>{
  let legacy;
  const fact=(c,value='')=>({key:'location',value,quote:c.user.text,evidence_ids:[c.user.id]});

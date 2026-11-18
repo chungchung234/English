@@ -1,5 +1,5 @@
 import { bytes, uuidPattern } from './core.ts';
-import { recentConversation, sourceInstant, sourceTimeZone, type CallClock } from './temporal-context.ts';
+import { historyAllowedAfterForget, recentConversation, sourceInstant, sourceTimeZone, type CallClock } from './temporal-context.ts';
 import { projectSharedExchanges, type SharedExchange } from './shared-exchanges.ts';
 
 // Engineering bounds, not validated conversational/learning optima. Seven days
@@ -139,9 +139,9 @@ export function buildOpeningContext({ context, clock, recentOpenings = [], excha
   const data = record(context) ? context : {}, memory = record(data.memory) ? data.memory : {};
   const prepared = preparedTopic(data), instant = sourceInstant(clock?.server_now_utc), now = instant ? Date.parse(instant) : NaN;
   const suppressed = memory.suppress_memory === true;
-  // Source eligibility/history_cutoff is authoritative, including forget/edit
-  // operations. This extra field-topic exclusion is deliberately conservative;
-  // it is not a semantic mapping and does not disable unrelated style history.
+  // SQL source eligibility is authoritative. Tombstones also block older
+  // supplied excerpts here, including assistant openings that could repeat a
+  // forgotten detail. Field-topic matching supplements manual fact edits.
   const guardedFields = Array.isArray(memory.facts) ? memory.facts.filter(fact => record(fact) && (fact.forgotten === true || fact.value === '' || fact.manual === true))
     .map(fact => fieldTopic[String((fact as Data).key)]).filter((value): value is RegExp => Boolean(value)) : [];
   const result: OpeningContext = { version: OPENING_POLICY_VERSION, purpose: 'call_opening', current_utterance: null,
@@ -149,12 +149,15 @@ export function buildOpeningContext({ context, clock, recentOpenings = [], excha
     prepared_topic: prepared, continuity: null, recent_openings: [],
     reason: prepared ? 'prepared_topic' : suppressed ? 'suppressed' : !instant ? 'invalid_clock' : 'no_recent_handoff' };
   if (suppressed || !instant) return result;
-  result.recent_openings = openingHistory(recentOpenings, now, data.companionId);
+  result.recent_openings = openingHistory(recentOpenings, now, data.companionId)
+    .filter(entry => historyAllowedAfterForget(memory.facts, entry.occurred_at));
 
   // Only the latest eligible handoff may supply optional recent context.
   // Empty, missing, legacy-summary and excerpt fallbacks do not promote an
   // older conversation_memories/feedback/fact profile into a new opening.
-  const recent = recentConversation(memory.recent_conversation, instant);
+  const candidate = recentConversation(memory.recent_conversation, instant);
+  const recent = candidate && historyAllowedAfterForget(memory.facts, candidate.session_created_at) ? candidate : null;
+  if (candidate && !recent && !prepared) result.reason = 'forgotten_fact';
   if (recent?.mode === 'handoff') {
     const recentAt = Date.parse(recent.session_ended_at);
     if (now - recentAt > OPENING_BOUNDS.continuityDays * DAY) {

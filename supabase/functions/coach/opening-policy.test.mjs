@@ -123,13 +123,20 @@ test('source speech time and call bounds determine recency, not fresh analysis m
   const invalid = context(); invalid.memory.recent_conversation.session_ended_at = '2027-01-01T00:00:00Z'; assert.equal(build(invalid).continuity, null);
 });
 
-test('forgotten or manually changed related fields do not revive but unrelated history remains available', () => {
+test('forget cutoffs remove older opening sources; manual edits retain unrelated history', () => {
   const data = context(); data.memory.facts = [{ key: 'interest', value: '', forgotten: true }];
   data.memory.recent_conversation.threads[0].note = 'Enjoys cooking.'; data.memory.recent_conversation.threads[0].when = null;
-  assert.equal(build(data, [style()]).continuity, null); assert.equal(build(data, [style()]).recent_openings.length, 1);
+  assert.equal(build(data, [style()]).continuity, null); assert.deepEqual(build(data, [style()]).recent_openings, []);
   data.memory.recent_conversation.threads[0].note = 'Cooked a new curry recipe.';
-  assert.ok(build(data).continuity, 'an unrelated factual event is not globally blocked by a field tombstone');
+  assert.equal(build(data).continuity, null, 'an undated tombstone cannot prove any supplied history is newer');
+  data.memory.facts[0].spoken_at = '2026-11-11T11:00:00Z';
+  assert.equal(build(data).continuity, null);
+  assert.deepEqual(build(data, [style(), style(next, 'Welcome back.', '2026-11-12T10:00:00Z')]).recent_openings.map(row => row.session_id), [next]);
+  data.memory.facts[0].spoken_at = '2026-11-11T09:00:00Z';
+  assert.ok(build(data).continuity, 'a source call begun after the forget request remains available');
+  assert.equal(build(data, [style()]).recent_openings.length, 1);
   data.memory.facts = [{ key: 'location', value: 'A new city', manual: true, updated_at: clock.server_now_utc }];
+  assert.ok(build(data).continuity, 'a manual location edit does not suppress an unrelated cooking event');
   data.memory.recent_conversation.threads[0].note = 'Lives in an old city.';
   assert.equal(build(data).continuity, null);
 });

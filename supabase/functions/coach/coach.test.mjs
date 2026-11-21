@@ -930,6 +930,30 @@ test('live configuration advertises the Juno override only after scoped opt-in a
   }
 });
 
+test('live configuration adds an optional Juno region while leaving global voice configuration unchanged', async () => {
+  const original = globalThis.fetch, names = ['JUNO_AUTHORED_DIALOGUE_ENABLED', 'JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED', 'JUNO_AUTHORED_DIALOGUE_REGION'];
+  const previous = Object.fromEntries(names.map(name => [name, config[name]]));
+  globalThis.fetch = async () => response(authUser);
+  try {
+    config.JUNO_AUTHORED_DIALOGUE_ENABLED = 'true'; config.JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED = 'true';
+    const baseline = await (await handler(request('config', {}))).json();
+    for (const [region, expected] of [['ap-northeast-1', 'ap-northeast-1'], ['', undefined], ['any', undefined], ['us-east-2', undefined], ['ap-northeast-1&x=y', undefined]]) {
+      config.JUNO_AUTHORED_DIALOGUE_REGION = region;
+      const data = await (await handler(request('config', {}))).json();
+      assert.equal(data.companion_voice.juno.invocation_region, expected);
+      const { invocation_region: ignored, ...descriptor } = data.companion_voice.juno;
+      assert.deepEqual(descriptor, baseline.companion_voice.juno);
+      assert.deepEqual(data.capabilities, baseline.capabilities); assert.deepEqual(data.models, baseline.models); assert.deepEqual(data.policy, baseline.policy);
+      assert.equal(data.voice_transport, baseline.voice_transport); assert.deepEqual(Object.keys(data.companion_voice), ['juno']);
+    }
+    delete config.JUNO_AUTHORED_DIALOGUE_ENABLED; config.JUNO_AUTHORED_DIALOGUE_REGION = 'ap-northeast-1';
+    assert.equal((await (await handler(request('config', {}))).json()).companion_voice, undefined);
+  } finally {
+    globalThis.fetch = original;
+    for (const name of names) { if (previous[name] === undefined) delete config[name]; else config[name] = previous[name]; }
+  }
+});
+
 test('database failures emit only a safe REST code and resource, never query or account details', async () => {
   const original = globalThis.fetch, warn = console.warn, logs = [];
   console.warn = value => logs.push(JSON.parse(value));

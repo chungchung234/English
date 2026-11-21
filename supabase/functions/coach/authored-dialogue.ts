@@ -12,6 +12,9 @@ export const AUTHORED_DIALOGUE_POLICY = '2026-11-14-authored-dialogue-v1';
 export const JUNO_AUTHORED_POLICY = '2026-11-22-juno-authored-v1';
 const protocol = AUTHORED_DIALOGUE_PROTOCOL;
 const junoAuthorPolicy = Object.freeze({ model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, verbosity: 'low' as const });
+// https://supabase.com/docs/guides/functions/regional-invocation
+const invocationRegions = new Set(['ap-northeast-1', 'ap-northeast-2', 'ap-south-1', 'ap-southeast-1', 'ap-southeast-2',
+  'ca-central-1', 'us-east-1', 'us-west-1', 'us-west-2', 'eu-central-1', 'eu-central-2', 'eu-west-1', 'eu-west-2', 'eu-west-3', 'sa-east-1']);
 type Data = Record<string, any>;
 export type DialogueSession = { id: string; user_id: string; companion_id: CompanionId; scenario: string; status: 'active' | 'ended'; ended_at: string | null; created_at?: string | null; time_zone?: string | null };
 export type PlaybackOwner = { scope: string; sessionId: string; companionId: CompanionId; callEpoch: number; turnNonce: string; turnId: string; assistantEventId: string; authorityGeneration: number; expectedMemoryRevision: number | null; playbackEpoch: number };
@@ -48,8 +51,10 @@ export function authoredDialogueCapability(get: DialogueDependencies['get'], com
     (companionId === 'juno' && junoAuthoredDialogueCapability(get));
 }
 export function junoAuthoredVoiceConfiguration(get: DialogueDependencies['get']) {
+  const region = get('JUNO_AUTHORED_DIALOGUE_REGION');
   return junoAuthoredDialogueCapability(get) ? { transport: protocol, streamed: true, policy_version: JUNO_AUTHORED_POLICY,
-    author_model: junoAuthorPolicy.model, author_reasoning: junoAuthorPolicy.effort, synthesis_model: SYNTHESIS_MODEL } : undefined;
+    author_model: junoAuthorPolicy.model, author_reasoning: junoAuthorPolicy.effort, synthesis_model: SYNTHESIS_MODEL,
+    ...(region && invocationRegions.has(region) ? { invocation_region: region } : {}) } : undefined;
 }
 function requireAuthoredCapability(get: DialogueDependencies['get'], companionId?: CompanionId) {
   if (!(companionId === undefined ? authoredDialogueCapability(get) || junoAuthoredDialogueCapability(get) : authoredDialogueCapability(get, companionId))) {

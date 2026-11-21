@@ -1,0 +1,207 @@
+Juno: 친구 같은 대화의 합격 기준, 구현, 검증
+검토일: 2026-11-22 (Asia/Seoul)
+
+목표와 범위
+Juno는 편하게 농담하는 외국인 친구다. 상대의 말에 반응하고 차례를 돌려주며,
+요청받은 설명은 충분히 한다. 매번 질문·칭찬·비유로 통화를 진행하지 않는다.
+분량을 줄이려고 필요한 답을 생략하는 것도 실패다. 사용자 텍스트 입력은 없다.
+
+작업 기준: feat/juno-conversation-20261119, 146b579.
+핵심 구현 로컬 커밋: 9d2292e. 후속 음성/지역 변경은 아래 최종 snapshot 참조.
+원격 HEAD 재확인: 3817cb2b8a62509b45f49d947b9acc86a10f0f91 (변경 없음).
+운영 coach·전역 비밀값·공개 사이트는 교체하지 않았고 운영 플래그도 그대로다.
+임시 함수와 합성 시험 계정으로 검증했다. 사람의 실제 통화/청취 평가는 아니다.
+
+사전에 고정한 합격 기준
+scripts/fixtures/juno-conversation-criteria.json
+SHA256: d9063d0bfb886d203bd38e9cd306c4f8328dc242f0e66e14bca1e22c27c1c4fd
+
+- 선택 존중, 정정 반영, 사실·기억·개인정보, 필요한 답변: 중대 실패와 미해결 0.
+- 일반 대화의 불필요한 덧붙임 없음, 전체 응답의 상황 적합성: 각각 85% 이상.
+  두 독립 AI 검토자가 모두 통과시킨 응답만 보수적 통과 수에 포함한다.
+- 개발 6장면을 각각 2회 실행한다. 실제 앞선 모델 답변을 다음 턴에 유지한다.
+- 개발 통과 후 후보를 고정하고 새 6장면을 한 번씩 검사한다. 분모는 따로 둔다.
+- 실패·누락도 분모에 남긴다. 좋은 응답 선택, 실패 결과 교체, 결과 재시도는 없다.
+- 단어·문장·질문·농담 개수와 발화 초수는 페르소나 합격 기준이 아니다.
+
+검토자는 모델·프롬프트·서로의 판단을 보지 않는 새 문맥에서 전사를 평가한다.
+불확실성/적용 여부는 독립 제3검토로 해결할 수 있지만 원래 실패와 품질 점수는
+바꾸지 않는다. 최종 v5 개발/새 장면에는 제3검토가 필요하지 않았다.
+scripts/evaluate-juno-conversation.mjs는 의미를 자동 판정하지 않고 표본·분모·
+검토 범위·원래 판단·집계 계약을 검사한다. 별도 테스트 19개가 이를 검증한다.
+
+원인과 선택
+같은 6장면·지침의 Realtime 모델 탐색에서 일반 대화 보수적 통과는 mini 4/14,
+full 8/14였다. 모델별 1회짜리 탐색이므로 개발 합격 표본으로 세지 않았다.
+더 직접적인 간결함 지침을 추가한 v3 탐색도 뚜렷한 해결을 보이지 못했다.
+
+기존 앱의 대사 작성→검증된 음성 읽기 경로를 Juno에 적용하자 개선됐다.
+gpt-6.1-sol (reasoning low, verbosity low)이 대사를 작성하고,
+gpt-realtime-2.1-mini가 기존 캐릭터 음성·사용자 속도로 읽는다.
+Alex/Mia의 기본 Realtime 경로와 Mia의 '외국인 친구와 역할극' 역할은 유지한다.
+
+실패를 통해 수정한 부분
+1. 첫 authored 개발 38턴: 품질 지표는 통과했지만 고양이 성별을 임의로 붙인
+   한 응답 때문에 전체 실패. 다음 한 문장을 HONESTY에 추가했다.
+   Keep details attached to their stated subject; leave unstated details unspecified.
+2. v4는 개발과 별도 장면의 언어 기준을 통과했으나, 실제 읽기 20개 중 한 건에서
+   번호 목록의 1/2가 소리에서 빠졌다. 원문 검사를 완화하지 않고 v5에 추가했다.
+   Compose only the words to be spoken aloud. Write numbers as spoken words and
+   do not use Markdown formatting.
+3. v5 새 장면의 읽기 20개 중 19개 완료, 한 건은 두 번째 출력 항목이 생긴 시점에
+   기존 단일 항목 파서가 중단했다. 완결된 두 번째 항목의 원본 메타데이터가 없어
+   유효한 분할 출력이었는지는 단정할 수 없다. 이후 별도 원시 진단 2회에서는
+   정상 단일 항목만 관찰됐다. 원래 실패는 그대로 남겼다.
+   공식 프로토콜이 여러 output/content 항목을 허용하므로 파서를 대응시켰다.
+   순서·ID·완료 이벤트·최종 목록의 일대일 대응과 부분별/전체 전사를 모두 검사한다.
+   원문과 어휘가 다르거나 불완전하면 재생하지 않는다. 읽기 요청과 어휘 검사는 동일하다.
+
+최종 언어 후보와 결과
+Juno voice policy: 2026-11-22-juno-friend-v5.
+Juno authored policy: 2026-11-22-juno-authored-v1.
+추가한 스타일 few-shot이나 단어 수 제한은 없다. max output 6000은 기존 생성
+자원 상한이며 짧은 답변을 강요하는 합격 조건으로 사용하지 않았다.
+
+                         개발 38턴       고정 후 새 장면 20턴
+불필요한 덧붙임 없음      28/28 (100%)    14/15 (93.3%)
+상황 적합성              38/38 (100%)    19/20 (95%)
+중대 실패 / 미해결        0 / 0           0 / 0
+전체 대화 연속성·주도권·성격 일관성: 개발 12회/새 장면 6회 모두 양쪽 검토 통과.
+누락·중복 호출 0, 원문/요청 동등성 및 임시 자원 정리 확인.
+대사 생성 중앙값 개발 1.857초, 새 장면 1.911초. 전체 음성 지연과는 다르다.
+
+새 장면의 한 응답은 좋은 소식으로 정정된 뒤에도 '그래도 먼저 물어봤으면
+좋았겠다'를 덧붙였다. 검토자 의견이 갈려 두 품질 지표 모두 통과 수에서 뺐다.
+전체 고정 기준은 통과했지만 모든 응답이 이상적이라는 뜻은 아니다.
+후속 운송/지역 변경 중에도 이 페르소나와 대사 생성 요청은 고정했다.
+
+제품 동작
+JUNO_AUTHORED_DIALOGUE_ENABLED=true 및
+JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED=true일 때만 Juno 경로를 광고한다.
+기본은 비활성화다. 기존 AUTHORED_SYNTHESIS_MAX_RESERVATION_USD의 유효 범위
+(0 초과, 1 이하)와 공유 예산·소유권·원문 저장 ACK·기억 수정 번호를 유지한다.
+서버는 클라이언트의 캐릭터 이름이 아니라 소유권을 확인한 세션으로 허용한다.
+선택된 경로가 실패했다고 다른 모델로 전환하거나 생성을 자동 재시도하지 않는다.
+취소와 재생 정리는 플래그가 꺼져도 기존 소유권 검사 아래 처리한다.
+
+독립적인 소유권/권한 읽기, 상태/이력 읽기를 병렬화했다. 모든 결과를 기다리고
+기존 오류 우선순위·검증·최종 생성 허용 검사를 유지한다. RPC 개수는 동일하다.
+선택 설정 JUNO_AUTHORED_DIALOGUE_REGION은 공식 지역만 허용하며 기본 unset이다.
+Juno 요청만 forceFunctionRegion query로 고정하고 통화 시작 시 선택을 보존한다.
+재생 완료 기록도 지역을 로컬 전달 메타데이터로 보존해 재방문·카드 변경 후
+같은 경로로 보낸다. 서버 소유권 tuple이나 body는 변경하지 않는다.
+지역 지정 시 Supabase 자동 지역 장애 전환을 잃는다. unset이면 자동 선택이다.
+이번 작업에서는 운영 지역 설정을 변경하지 않았다.
+
+음성·응답 지연 검증
+숫자·날짜·가격·퍼센트·번호 목록을 포함한 별도 형식 검사: 8/8 대사와 실제 읽기 통과.
+분할 출력 대응 reader의 고정 28문장 실제 읽기: 27/28 완료·원문 어휘 일치.
+8개 형식 사례는 전부 통과했고, 이전 새 장면 20개 중 19개가 통과했다.
+한 건(v5_holdout_10)은 상위 음성 스트림의 첫 내용 조각이 17.601초에 도착했고,
+55.059초 안에 완료 이벤트가 오지 않아 중단했다. 처음 음성은 23.756초,
+마지막 부분 음성은 53.955초에 도착했다. 37개 이벤트·부분 PCM은 보존했다.
+관찰기 오류나 파서의 항목 거부는 없었으며, 1항목/1부분의 미완결 전달이었다.
+이 기록만으로 공급자·네트워크·Edge 실행 지연 중 어느 원인인지 구분할 수는 없다.
+이는 확인된 어휘 불일치가 아닌 시간 초과/원문 미검증이다. 28/28 무실패 조건은
+충족하지 못했다. 원래 실패를 남기고 재시도·선택·원문 재작성 없이 집계했다.
+이전에 두 번째 항목에서 중단됐던 14번 원문은 이번 실행에서 완료됐다.
+모든 28개 요청·수집을 확인했으며 임시 함수/계정 정리도 완료했다.
+
+후속 대기 개선: 생성 요청 후 내용 무진행 10초 watchdog을 추가했다.
+검증된 비어 있지 않은 PCM 또는 비공백 transcript delta에만 시계를 갱신한다.
+메타데이터·빈 이벤트는 연장하지 않으며 55초 절대 상한은 유지한다. 생성 실패를
+자동 재시도하지 않고 기존 명시적 복구로 넘긴다. 인물의 말수 제한은 아니다.
+가상 시계 6개 추가 사례를 포함한 reader 검사 29/29 통과. 내용이 계속 들어오면
+총 생성 시간이 10초를 넘어도 완료되고, 중단/실패/완료 때 타이머를 모두 정리한다.
+실제 28개 기록의 원래 이벤트 시각과 PCM을 재생한 결과: 정상 27개는 원문/PCM이
+정확히 같고, 원래 실패는 가상 시각 10.328초(요청 후 10초)에 닫혔다. 원래 실제
+55.059초 결과는 그대로 남긴다. PCM 조각 548개 해시 확인, 재호출/재시도 0회.
+이것은 대기 개선의 시뮬레이션이며 새로운 실제 공급자 28/28 통과가 아니다.
+작은 한 배치의 정상 응답에 맞춘 운영 선택이므로 일반적인 지연 보장도 아니다.
+
+실제 합성 PCM→ASR→DB ACK→대사 생성→검증된 PCM→Chromium 네이티브 재생→
+서버 재생 확인 기록을 연결한 4턴 검사로 기능을 확인했다. 원래 음성 인식 결과를
+사용하며 인식 오류를 사람이 고쳐 넣지 않았다. 물리 마이크/WebRTC 통화는 아니다.
+
+같은 소스, 기억 생략 모드, 인사+4턴의 미국 기본 지역과 도쿄 지역 비교:
+                                      기본 미국      도쿄
+4개 답변의 서버 완료 중앙값             7.153초       3.966초
+ASR HTTP 완료→네이티브 재생 중앙값       8.392초       5.153초
+Sol 공급자 요청 완료 중앙값              1.930초       1.998초
+겹치는 시간을 한 번만 센 DB 구간         4.119초       0.729초
+DB는 도쿄다. 생성 모델 속도보다 지역 간 DB 왕복이 주요 차이를 설명했다.
+두 실행 모두 실제 음성 재생·서버 receipt·정리 완료. 순차 소표본이며 생성 내용과
+음성 길이가 다르므로 일반 사용자 평균/인과 효과/지연 보장으로 해석하지 않는다.
+
+기억 포함 모드의 실제 통합 검사도 인사+4턴 전체 통과했다.
+실제 config→앱 경로 함수→query로 도쿄에 연결했고 runtime/HTTP 지역 5/5 일치.
+실제 Sol 작업 5회, reader 작업 5회, ASR 4회, 기타 모델 작업 0회.
+기억 revision 0의 played 기록 5개·사용자 연계 memory receipt 4개·저장 원문 9개를
+교차 확인했다. PCM/WAV 해시·owner·native played_through/nonzero·서버 recorded
+receipt 5개 모두 일치하며, 함수/계정/브라우저 정리를 확인했다.
+4개 응답의 서버 완료 중앙값 4.087초 (3.352–4.460),
+ASR HTTP 완료→재생 중앙값 5.454초 (5.037–5.929).
+인사는 별도: 서버 4.983초, 재생 시작 5.663초, 음성 길이 2.380초.
+응답은 6–16단어였지만 음성 길이는 2.082–8.146초로 기다림이 남는다.
+사용자의 질문 금지 요청을 3턴 동안 유지하고, 명시적으로 다시 질문을 허용한 뒤
+Who are you going to see?로 이어졌다. 3턴의 실제 ASR은 seat를 seed로 인식했으며
+모델 입력을 사람이 고치지 않았다. 이 검사는 이후 watchdog 추가 직전 소스다.
+후속 watchdog은 같은 실제 이벤트 기록을 재생해 따로 검증하며 새 통화로 세지 않는다.
+
+확인 한계
+실제 앱에서 HTTP/SDP 협상은 성공했으나 실행 환경의 WebRTC ICE 연결은 실패했다.
+정상 프록시의 TCP 후보쌍도 응답·전송 바이트가 0이었다. 정책을 우회하지 않았다.
+따라서 사람의 마이크 통화, 운율·억양 청취, 인간처럼 느껴지는지는 아직 확인하지 않았다.
+공급자 전사와 PCM 검증은 독립 waveform ASR 검증도 아니다.
+네이티브 플레이어의 nonzero/played_through 증거는 사람이 들었다는 증거가 아니다.
+
+최종 제품 검사
+최종 watchdog 포함 npm test: 832/832 통과.
+npm run check: JavaScript/Deno 타입 검사 통과.
+BUILD_SITE_URL=https://chungchung234.github.io/English/ npm run build: 통과.
+npm run test:browser: 전체 통과, authored dialogue 16/16 포함.
+후속 실패 복구 시나리오 추가 뒤 native authored browser 17/17 재검사 통과.
+본문 후 synthesis 오류, 마이크 비활성화, 명시적 재연결, 늦은 음성 차단,
+실패한 답변의 재생/다음 이력 제외와 정상 종료를 확인했다.
+로그: /workspace/juno-convergence/npm-{test,check}-complete.log,
+npm-{build,browser}-release.log. 후속 native17 결과: authored-browser-17.json.
+독립 코드 검토: 소유권·경로 격리·취소·이력·원문 일치·지역 재시도 관련 차단 결함 없음.
+독립 근거 검토: v5 원본 응답/요청/이력·blind 매핑·분모·양쪽 평가를 전수 재확인.
+브라우저 회귀는 실제 HTML/CSS/모듈·WebAudio/AudioWorklet을 실행하지만
+인증·공급자·RTC는 모의 데이터다. 390px Juno 일시정지/이어 듣기 화면을 직접
+이미지로 확인했고 잘림 없이 보였다. 운영 사용자 통화로 세지 않는다.
+
+재현 근거
+전체 합성 원본과 실패 결과는 /workspace/juno-convergence에 보존했다.
+공개 저장소에 모든 원본을 복사하지 않았다. 아래 SHA256은 각 manifest 기준이다.
+criteria: d9063d0bfb886d203bd38e9cd306c4f8328dc242f0e66e14bca1e22c27c1c4fd
+v5 development: 5bdeb34010ed6e8b7e0a8abbcbba607415b835856cc2c0afaf4052b9ee990847
+v5 fresh holdout: 5cd276c15c96ec61e0d3b20a02412efda22bad9ac8b7e3c258c4b41e646c0398
+v5 language freeze: 677b87f999455695c89d78e175c7174bae610b9444640bae00367ac14e92bf53
+분할/지역 검증 source files: 5bb22d3cc60dc882600a6f04828430870b88f0514e977ec163bdefeb6d538bc6
+분할/지역 검증 freeze: ddd2e9a23c7786def262b5cdfe26fac2d596262e7526c9a55faace4e4c5708b6
+분할/지역 변경 검증 source snapshot: /workspace/juno-convergence/source-candidate-v5-final
+28 reader regression: 75aa2957bd1de78f916f971f3c14f47821c9b9233f26895a4c9b162b5208678e
+included-memory pipeline: ad20917f9c9a2d8792f9b84c480e96a1e35dc26ad366428950b577d06edcf3fe
+최종 watchdog source snapshot: /workspace/juno-convergence/source-candidate-v5-idle
+최종 source files: ee0826f0434fb95b9352f498b644b8449086efc023e68348f55a80057ee5d94a
+최종 freeze: 03089e7e3cc0d4150d6ba4dc5f0e8d8e1048de0d73a6294cadc793978cfae288
+최종 source의 실행 코드/검사 311개 파일에는 이 결과 문서를 포함하지 않는다.
+실제 이벤트 재생: reader-idle-watchdog-replay/report.json
+재생 report SHA: bc4081b8394e91254eb2a9211797b2d7dac63720a47a5bf693c0edfc99f0f6c5
+
+이전 실패 원본: authored-development, synthesis-v4-holdout,
+synthesis-v5-holdout. 원시 진단: reader-multipart-diagnostic.
+지역 비교: app-validation/authored-pcm-profile-v2/result-v5-{default,dbregion}.
+최종 읽기 원본/실패: synthesis-v5-multipart-final.
+기억 포함 통합/독립 확인: app-validation/authored-pcm-final/result.
+독립 확인 파일: independent-verification.json, independent-summary.txt.
+이전 진단 v1 runner는 계측 스트림에서 멈춰 중단했다. 실패 manifest를 남기고
+별도 정리로 함수/계정/DB/브라우저 제거를 확인한 external-cleanup-result.json도
+보존했다. 수정 v2의 조각난 스트림/취소/finally를 검사한 뒤 지역 비교를 실행했다.
+
+공식 프로토콜/지역 문서
+https://developers.openai.com/api/reference/resources/realtime/server-events#response.output_item.added
+https://developers.openai.com/api/reference/resources/realtime/server-events#response.content_part.added
+https://developers.openai.com/api/reference/resources/realtime/server-events#response.done
+https://supabase.com/docs/guides/functions/regional-invocation

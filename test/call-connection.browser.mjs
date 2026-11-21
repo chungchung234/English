@@ -78,10 +78,11 @@ async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBl
   const request=route.request(),url=new URL(request.url()),body=request.postData()?request.postDataJSON():{};
   requestedPaths.push(url.pathname);
   try{
+   assert.equal(url.searchParams.has('forceFunctionRegion'),false,'direct voice and unrelated endpoints never inherit the Juno region');
    let data=[];
    if(url.pathname==='/auth/v1/settings')data={external:{google:false,kakao:false}};
    else if(url.pathname==='/auth/v1/user')data={id:uid};
-   else if(url.pathname.endsWith('/coach/config'))data={models:{voice:'fixture'},voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:staleAuthored,authored_dialogue_stream_v1:staleAuthored},...(keyedJuno?{companion_voice:{juno:{transport:'authored_dialogue_v1',streamed:true,policy_version:'2026-11-22-juno-authored-v1',author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini'}}}:{})};
+   else if(url.pathname.endsWith('/coach/config'))data={models:{voice:'fixture'},voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:staleAuthored,authored_dialogue_stream_v1:staleAuthored},...(keyedJuno?{companion_voice:{juno:{transport:'authored_dialogue_v1',streamed:true,policy_version:'2026-11-22-juno-authored-v1',author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini',invocation_region:'ap-northeast-1'}}}:{})};
    else if(/\/coach\/dialogue-/.test(url.pathname))assert.fail('connection setup must use the real-time voice endpoint rather than an authored bootstrap');
    else if(url.pathname.endsWith('/coach/memory-manage'))data={revision:0,facts:[],excluded_sessions:[],history_suppressed:false};
    else if(url.pathname.endsWith('/coach/memory'))data={memories:[]};

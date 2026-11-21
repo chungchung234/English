@@ -77,6 +77,26 @@ test('the Juno override needs both scoped flags and a valid synthesis ceiling wi
  for(const ceiling of ['0','-1','1.01','not-a-number']){f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD=ceiling;assert.equal(junoAuthoredVoiceConfiguration(f.deps.get),undefined);}
  f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD='1';assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),junoConfiguration);
 });
+test('optional Juno region advertises only published invocation regions without changing capability or model policy',()=>{
+ const f=scopedJuno(fixture());
+ for(const region of ['ap-northeast-1','ap-northeast-2','ap-south-1','ap-southeast-1','ap-southeast-2','ca-central-1','us-east-1','us-west-1','us-west-2','eu-central-1','eu-central-2','eu-west-1','eu-west-2','eu-west-3','sa-east-1']){
+  f.config.JUNO_AUTHORED_DIALOGUE_REGION=region;assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),{...junoConfiguration,invocation_region:region});
+ }
+ for(const region of [undefined,'','any','us-east-2','AP-NORTHEAST-1',' ap-northeast-1','ap-northeast-1&injected=true','https://another.example']){
+  f.config.JUNO_AUTHORED_DIALOGUE_REGION=region;assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),junoConfiguration);assert.equal(authoredDialogueCapability(f.deps.get,'juno'),true);
+ }
+ f.config.JUNO_AUTHORED_DIALOGUE_REGION='ap-northeast-1';delete f.config.JUNO_AUTHORED_DIALOGUE_ENABLED;
+ assert.equal(junoAuthoredVoiceConfiguration(f.deps.get),undefined);
+});
+test('Juno region is transport metadata and leaves exact caller sources, prompt, author request and spend policy unchanged',async()=>{
+ const baseline=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),regional=scopedJuno(fixture({session:{...session,companion_id:'juno'}}));
+ regional.config.JUNO_AUTHORED_DIALOGUE_REGION='ap-northeast-1';
+ const first=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),baseline.deps),second=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),regional.deps);
+ assert.deepEqual(regional.provider,baseline.provider);
+ for(const name of ['authored_dialogue_history','authored_dialogue_begin','reserve_model_spend'])assert.deepEqual(regional.trace.find(row=>row.name===name),baseline.trace.find(row=>row.name===name));
+ const {authored_dialogue:firstMetadata,...firstReply}=first,{authored_dialogue:secondMetadata,...secondReply}=second;
+ assert.deepEqual(secondReply,firstReply);assert.deepEqual(secondMetadata,{...firstMetadata,invocation_region:'ap-northeast-1'});
+});
 test('Juno-only entitlement uses the owned session for context, ASR, author and synthesis before spending',async()=>{
  for(const companionId of ['alex','mia'])for(const endpoint of ['dialogue-context','dialogue-voice','dialogue-turn','dialogue-synthesis']){
   const f=scopedJuno(fixture({session:{...session,companion_id:companionId}}));

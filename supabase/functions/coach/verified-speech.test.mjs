@@ -38,12 +38,14 @@ class Socket {
  if(this.mode==='extra-part')this.msg({type:'response.content_part.added',...part,content_index:1,part:{type:'audio'}});
  this.msg({type:'response.output_audio.delta',...part,delta:pcmToBase64(new Uint8Array([1,0,2,0]))});this.msg({type:'response.output_audio.done',...part});
  const transcript=this.mode==='mismatch'?'A changed reply.':'A prepared reply.';this.msg({type:'response.output_audio_transcript.done',...part,transcript});
+ this.msg({type:'response.content_part.done',...part,part:{type:'audio',transcript}});
+ this.msg({type:'response.output_item.done',response_id:'r1',output_index:0,item:{id:'a1',type:'message',role:'assistant',content:[{type:'audio',transcript}]}});
  const terminal={type:'response.done',response:{...response,status:this.mode==='incomplete'?'incomplete':'completed',output:[{id:'a1',type:'message',role:'assistant',content:[{type:'audio',transcript}]}],usage:{input_tokens:10,output_tokens:20,total_tokens:30}}};this.msg(terminal);if(this.mode==='duplicate-terminal')this.msg(terminal);
  }
  close(){if(this.mode==='late-audio')this.msg({type:'response.output_audio.delta',response_id:'r1',item_id:'a1',output_index:0,content_index:0,delta:'AQA='});this.readyState=3;this.emit('close');}
  terminate(){this.readyState=3;this.emit('close');}
 }
-test('production reader uses supported OOB body and strict single audio part before any return',async()=>{
+test('production reader uses supported OOB body and complete bound audio parts before any return',async()=>{
  let socket;const request={text:'A prepared reply.',nonce:'nonce',voice:'cedar',speed:.85,key:'mock-key'};
  const capture=await createRealtimeReader(()=>socket=new Socket())(request);await verifySpeechCapture(capture,request.text);
  assert.equal(socket.sent.length,2);assert.equal(socket.sent[0].session.instructions,READER_INSTRUCTIONS);assert.equal(socket.sent[0].session.audio.input.transcription,null);assert.deepEqual(socket.sent[1].response.input,[]);assert.equal(socket.sent[1].response.conversation,'none');assert.equal(socket.sent[1].response.instructions,'Say exactly the following:\n'+request.text);assert.deepEqual(socket.sent[1].response.tools,[]);
@@ -82,6 +84,8 @@ function readerFrames(request = readerRequest) {
   { type: 'response.output_audio.delta', ...part, delta: pcmToBase64(new Uint8Array([1, 0, 2, 0])) },
   { type: 'response.output_audio.done', ...part },
   { type: 'response.output_audio_transcript.done', ...part, transcript: request.text },
+  { type: 'response.content_part.done', ...part, part: { type: 'audio', transcript: request.text } },
+  { type: 'response.output_item.done', response_id: response.id, output_index: 0, item: { id: part.item_id, type: 'message', role: 'assistant', content: [{ type: 'audio', transcript: request.text }] } },
   { type: 'response.done', response: { ...clone(response), status: 'completed', output: [{ id: part.item_id, type: 'message', role: 'assistant', content: [{ type: 'audio', transcript: request.text }] }], usage: { input_tokens: 12, output_tokens: 21, total_tokens: 33 } } }
  ];
 }
@@ -116,6 +120,225 @@ async function rejectsOnce(recipe, changes) {
  assert(run.socket.sent.filter(event => event.type === 'response.create').length <= 1, 'there is no synthesis retry');
  assert.equal(run.socket.readyState, 3); return run.socket;
 }
+
+async function withReaderClock(t, run) {
+ t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: 1000 });
+ const pending = new Set(), schedule = globalThis.setTimeout, cancel = globalThis.clearTimeout;
+ globalThis.setTimeout = (callback, delay, ...args) => {
+  let timer; timer = schedule(() => { pending.delete(timer); callback(...args); }, delay); pending.add(timer); return timer;
+ };
+ globalThis.clearTimeout = timer => { pending.delete(timer); cancel(timer); };
+ const clock = { pending, async tick(ms) { t.mock.timers.tick(ms); for (let i = 0; i < 12; i++) await Promise.resolve(); } };
+ try { await run(clock); } finally { globalThis.setTimeout = schedule; globalThis.clearTimeout = cancel; t.mock.timers.reset(); }
+}
+async function pausedReader(changes = {}) {
+ const request = { ...readerRequest, deadlineMs: 55000, ...changes }, socket = new ScriptedSocket({ response: () => [] }, request);
+ const prepared = createPreparedRealtimeReader(request, () => socket); await prepared.ready;
+ let settled = false;
+ const outcome = prepared.generate(request).then(capture => { settled = true; return { capture }; }, error => { settled = true; return { error }; });
+ return { request, socket, prepared, outcome, get settled() { return settled; } };
+}
+
+test('reader stops before first content after ten idle seconds and releases every timer', async t => withReaderClock(t, async clock => {
+ const run = await pausedReader(); await clock.tick(9999); assert.equal(run.settled, false); assert.equal(run.socket.readyState, 1);
+ await clock.tick(1); assert.equal((await run.outcome).error.code, 'SYNTHESIS_UNAVAILABLE');
+ assert.equal(run.socket.readyState, 3); assert.equal(run.socket.closeCalls, 1); assert.equal(clock.pending.size, 0);
+ assert.equal(run.socket.sent.filter(event => event.type === 'response.create').length, 1);
+}));
+
+test('metadata, empty PCM and whitespace-only transcript deltas cannot extend the idle deadline', async t => withReaderClock(t, async clock => {
+ const run = await pausedReader(), frames = readerFrames(run.request); await clock.tick(9000);
+ for (const frame of frames.slice(0, 3)) run.socket.msg(frame);
+ run.socket.msg({ type: 'rate_limits.updated', rate_limits: [] });
+ run.socket.msg({ ...frames[3], delta: '' });
+ run.socket.msg({ ...frames[5], type: 'response.output_audio_transcript.delta', transcript: undefined, delta: ' \n\t' });
+ await clock.tick(999); assert.equal(run.settled, false); await clock.tick(1);
+ assert.equal((await run.outcome).error.code, 'SYNTHESIS_UNAVAILABLE'); assert.equal(clock.pending.size, 0);
+}));
+
+test('a midstream stall returns no partial capture even after valid content progress', async t => withReaderClock(t, async clock => {
+ const run = await pausedReader(), frames = readerFrames(run.request);
+ for (const frame of frames.slice(0, 3)) run.socket.msg(frame);
+ await clock.tick(9000); run.socket.msg(frames[3]);
+ await clock.tick(9999); assert.equal(run.settled, false); await clock.tick(1);
+ const result = await run.outcome; assert.equal(result.capture, undefined); assert.equal(result.error.code, 'SYNTHESIS_UNAVAILABLE');
+ assert.equal(run.socket.closeCalls, 1); assert.equal(clock.pending.size, 0);
+}));
+
+test('validated speech progress permits a long response and completed disposal clears the watchdog', async t => withReaderClock(t, async clock => {
+ const run = await pausedReader(), frames = readerFrames(run.request);
+ for (const frame of frames.slice(0, 3)) run.socket.msg(frame);
+ await clock.tick(9000); run.socket.msg({ ...frames[5], type: 'response.output_audio_transcript.delta', transcript: undefined, delta: run.request.text });
+ await clock.tick(9000); run.socket.msg(frames[3]);
+ await clock.tick(9000); for (const frame of frames.slice(4)) run.socket.msg(frame);
+ const result = await run.outcome; assert.equal(result.error, undefined); await verifySpeechCapture(result.capture, run.request.text);
+ assert.equal(Date.now(), 28000); assert.equal(clock.pending.size, 0); await clock.tick(120000);
+ assert.equal(clock.pending.size, 0); assert.equal(run.socket.closeCalls, 1);
+}));
+
+test('continuing valid deltas never extend the independent fifty-five-second absolute cap', async t => withReaderClock(t, async clock => {
+ const run = await pausedReader(), frames = readerFrames(run.request);
+ for (const frame of frames.slice(0, 3)) run.socket.msg(frame);
+ for (let i = 0; i < 6; i++) { await clock.tick(9000); run.socket.msg(frames[3]); assert.equal(run.settled, false); }
+ await clock.tick(1000); assert.equal((await run.outcome).error.code, 'SYNTHESIS_UNAVAILABLE');
+ assert.equal(Date.now(), 56000); assert.equal(clock.pending.size, 0); assert.equal(run.socket.closeCalls, 1);
+}));
+
+test('abort, protocol failure and explicit disposal retire the owned watchdog without later effects', async t => withReaderClock(t, async clock => {
+ for (const kind of ['abort', 'fault', 'dispose']) {
+  const controller = new AbortController(), run = await pausedReader({ signal: controller.signal });
+  await clock.tick(5000);
+  if (kind === 'abort') controller.abort();
+  else if (kind === 'fault') run.socket.msg({ type: 'error', error: { code: 'fixture' } });
+  else await run.prepared.dispose();
+  assert((await run.outcome).error); assert.equal(clock.pending.size, 0); await clock.tick(120000);
+  assert.equal(clock.pending.size, 0); assert.equal(run.socket.closeCalls, 1); assert.equal(run.socket.sent.filter(event => event.type === 'response.create').length, 1);
+ }
+}));
+
+function multipartFrames(segments, request) {
+ const response = readerFrames(request)[0].response, entries = [], output = [];
+ const frames = [{ type: 'response.created', response }];
+ for (const [output_index, texts] of segments.entries()) {
+  const item = { id: `item-${output_index}`, type: 'message', role: 'assistant', status: 'completed',
+   content: texts.map(transcript => ({ type: 'output_audio', transcript })) };
+  output.push(item);
+  frames.push({ type: 'response.output_item.added', response_id: response.id, output_index, item: { ...item, status: 'in_progress', content: [] } });
+  for (const [content_index, transcript] of texts.entries()) {
+   const part = { response_id: response.id, item_id: item.id, output_index, content_index };
+   entries.push({ part, transcript, pcm: new Uint8Array([entries.length + 1, 0, entries.length + 11, 0]) });
+   frames.push({ type: 'response.content_part.added', ...part, part: { type: 'audio', transcript: '' } });
+  }
+ }
+ // Complete later-indexed parts first, with interleaved chunks. Wire arrival
+ // order must not become playback order, and sample bytes can cross chunks.
+ for (const entry of [...entries].reverse()) {
+  frames.push({ type: 'response.output_audio_transcript.delta', ...entry.part, delta: entry.transcript.slice(0, 2) });
+  frames.push({ type: 'response.output_audio.delta', ...entry.part, delta: pcmToBase64(entry.pcm.subarray(0, 1)) });
+ }
+ for (const entry of [...entries].reverse()) {
+  frames.push({ type: 'response.output_audio.delta', ...entry.part, delta: pcmToBase64(entry.pcm.subarray(1)) });
+  frames.push({ type: 'response.output_audio_transcript.delta', ...entry.part, delta: entry.transcript.slice(2) });
+  frames.push({ type: 'response.output_audio.done', ...entry.part });
+  frames.push({ type: 'response.output_audio_transcript.done', ...entry.part, transcript: entry.transcript });
+  frames.push({ type: 'response.content_part.done', ...entry.part, part: { type: 'audio', transcript: entry.transcript } });
+ }
+ for (const [output_index, item] of [...output.entries()].reverse()) frames.push({ type: 'response.output_item.done', response_id: response.id, output_index, item: clone(item) });
+ frames.push({ type: 'response.done', response: { ...clone(response), status: 'completed', output, usage: { input_tokens: 12, output_tokens: 21, total_tokens: 33 } } });
+ return frames;
+}
+const multipartRecipe = (segments, change = frames => frames) => ({ response: (_frames, socket) => change(multipartFrames(segments, socket.request), socket) });
+
+test('multiple audio items and parts retain canonical PCM and transcript order through interleaved completion', async () => {
+ for (const segments of [[['First phrase.'], ['Second phrase.']], [['First phrase.', 'Second phrase.']], [['First phrase.', 'Second phrase.'], ['Third phrase.']]]) {
+  const text = segments.flat().join(' '), run = scripted(multipartRecipe(segments), { text });
+  const capture = await run.operation;
+  assert.equal(run.socket.readyState, 3); assert.equal(run.socket.closeCalls, 1); assert.equal(run.socket.terminateCalls, 0);
+  assert.equal(run.socket.sent.filter(event => event.type === 'response.create').length, 1);
+  assert.equal(capture.transcript, text); assert.equal(capture.finalTranscript, text);
+  assert.deepEqual([...capture.pcm], segments.flat().flatMap((_text, i) => [i + 1, 0, i + 11, 0]));
+  await verifySpeechCapture(capture, text);
+  await assert.rejects(verifySpeechCapture(capture, text + ' Extra.'), error => error.code === 'SYNTHESIS_TEXT_MISMATCH');
+ }
+});
+
+test('multipart terminal output is bijective with admitted indices, IDs, types and per-part transcripts', async () => {
+ const segments = [['One two.', 'Three four.'], ['Five six.']];
+ const mutations = [
+  frames => { frames.at(-1).response.output.pop(); },
+  frames => { frames.at(-1).response.output.push(clone(frames.at(-1).response.output[0])); },
+  frames => { frames.at(-1).response.output.reverse(); },
+  frames => { frames.at(-1).response.output[0].content.reverse(); },
+  frames => { frames.at(-1).response.output[0].content.pop(); },
+  frames => { frames.at(-1).response.output[0].content.push({ type: 'audio', transcript: 'Extra.' }); },
+  frames => { frames.at(-1).response.output[0].id = 'unannounced-item'; },
+  frames => { frames.at(-1).response.output[0].role = 'user'; },
+  frames => { frames.at(-1).response.output[0].type = 'function_call'; },
+  frames => { frames.at(-1).response.output[0].content[0].type = 'output_text'; },
+  frames => { frames.at(-1).response.output[0].content[0].transcript = 'One.'; frames.at(-1).response.output[0].content[1].transcript = 'two. Three four.'; },
+  frames => { frames.at(-1).response.metadata.turn_nonce = 'foreign'; },
+  frames => { frames.at(-1).response.status = 'cancelled'; },
+  frames => { frames.find(frame => frame.type === 'response.output_item.done').item.content[0].transcript = 'Different.'; },
+  frames => { frames.find(frame => frame.type === 'response.content_part.done').part.transcript = 'Different.'; },
+  frames => { frames.find(frame => frame.type === 'response.output_audio_transcript.delta').delta = 'Different.'; },
+ ];
+ for (const change of mutations) await rejectsOnce(multipartRecipe(segments, frames => { change(frames); return frames; }), { text: segments.flat().join(' ') });
+});
+
+test('multipart identities, indices, lifecycle duplicates and missing completions fail closed', async () => {
+ const segments = [['First.', 'Second.'], ['Third.']];
+ const mutations = [
+  frames => { frames.find(frame => frame.type === 'response.output_item.added' && frame.output_index === 1).item.id = 'item-0'; },
+  ...[-1, .5, 32, '0'].map(value => frames => { frames.find(frame => frame.type === 'response.output_item.added').output_index = value; }),
+  ...[-1, .5, 64, '0'].map(value => frames => { frames.find(frame => frame.type === 'response.content_part.added').content_index = value; }),
+  frames => { frames.find(frame => frame.type === 'response.output_audio.delta').item_id = 'item-0'; },
+  frames => { frames.find(frame => frame.type === 'response.content_part.done').output_index = 0; },
+  frames => { frames.find(frame => frame.type === 'response.output_item.done').response_id = 'foreign'; },
+  frames => { frames.find(frame => frame.type === 'response.output_audio_transcript.delta').content_index = 63; },
+ ];
+ for (const change of mutations) await rejectsOnce(multipartRecipe(segments, frames => { change(frames); return frames; }));
+ for (const type of ['response.output_item.added', 'response.content_part.added', 'response.output_audio.done', 'response.output_audio_transcript.done', 'response.content_part.done', 'response.output_item.done', 'response.done']) {
+  await rejectsOnce(multipartRecipe(segments, frames => { const i = frames.findIndex(frame => frame.type === type); return [...frames.slice(0, i), clone(frames[i]), ...frames.slice(i)]; }));
+  await rejectsOnce(multipartRecipe(segments, frames => { const i = frames.findIndex(frame => frame.type === type); return frames.filter((_frame, index) => index !== i); }), { deadlineMs: 20 });
+ }
+ for (const boundary of ['response.output_audio.done', 'response.content_part.done', 'response.output_item.done']) {
+  await rejectsOnce(multipartRecipe(segments, frames => {
+   const at = frames.findIndex(frame => frame.type === boundary), ended = frames[at];
+   const late = frames.find(frame => frame.type === 'response.output_audio.delta' && frame.output_index === ended.output_index && (ended.content_index === undefined || frame.content_index === ended.content_index));
+   return [...frames.slice(0, at + 1), clone(late), ...frames.slice(at + 1)];
+  }));
+ }
+});
+
+test('multipart text and structural limits apply across the entire response', async () => {
+ await rejectsOnce(multipartRecipe([['a'.repeat(10000)], ['b'.repeat(10000)]]));
+ await rejectsOnce(multipartRecipe([['First.'], ['Second.']], frames => {
+  for (const frame of frames) if (frame.type === 'response.output_audio_transcript.delta') frame.delta = 'a'.repeat(6000);
+  return frames;
+ }));
+ for (const stage of ['response.content_part.done', 'response.output_item.done', 'response.done']) {
+  await rejectsOnce(multipartRecipe([['First.'], ['Second.']], frames => {
+   for (const frame of frames) if (frame.type === stage) {
+    const parts = stage === 'response.content_part.done' ? [frame.part] : stage === 'response.output_item.done' ? frame.item.content : frame.response.output.flatMap(item => item.content);
+    for (const part of parts) part.transcript += ' '.repeat(11000);
+   }
+   return frames;
+  }));
+ }
+ await rejectsOnce(multipartRecipe(Array.from({ length: 33 }, () => ['Bounded.'])));
+ await rejectsOnce(multipartRecipe([Array(33).fill('Bounded.'), Array(32).fill('Bounded.')]));
+});
+
+test('multipart PCM caps and sample alignment hold per part and across the response', async () => {
+ const segments = [['First.'], ['Second.']], text = segments.flat().join(' ');
+ const bytes = extra => multipartRecipe(segments, frames => frames.flatMap(frame => {
+  if (frame.type === 'response.output_audio.delta') return [];
+  if (frame.type !== 'response.output_audio.done') return [frame];
+  const chunks = [], total = MAX_PCM_BYTES / 2 + (frame.output_index === 1 ? extra : 0);
+  for (let left = total; left > 0; left -= Math.min(left, 8192)) chunks.push({ ...frame, type: 'response.output_audio.delta', delta: pcmToBase64(new Uint8Array(Math.min(left, 8192)).fill(1)) });
+  return [...chunks, frame];
+ }));
+ const capture = await scripted(bytes(0), { text, deadlineMs: 30000 }).operation;
+ assert.equal((await verifySpeechCapture(capture, text)).byteLength, MAX_PCM_BYTES);
+ await rejectsOnce(bytes(2), { text, deadlineMs: 30000 });
+ // Two odd parts have an even aggregate; they must not splice unrelated samples.
+ await rejectsOnce(multipartRecipe(segments, frames => frames.map(frame => frame.type === 'response.output_audio.delta' ? { ...frame, delta: frame.delta.length === 4 && frame.delta.endsWith('==') ? '' : 'AQ==' } : frame)));
+ await rejectsOnce(multipartRecipe(segments, frames => frames.filter(frame => !(frame.type === 'response.output_audio.delta' && frame.output_index === 1))));
+});
+
+test('multipart cancellation and late close faults never release a partial or completed capture', async () => {
+ const segments = [['First.'], ['Second.']];
+ const controller = new AbortController();
+ await rejectsOnce(multipartRecipe(segments, (frames, socket) => {
+  const at = frames.findIndex(frame => frame.type === 'response.content_part.done');
+  for (const frame of frames.slice(0, at + 1)) socket.msg(frame);
+  controller.abort(); return frames.slice(at + 1);
+ }), { signal: controller.signal });
+ await rejectsOnce({ ...multipartRecipe(segments), refuseClose: true });
+ for (const late of ['response.output_audio.delta', 'response.content_part.done', 'response.output_item.done', 'response.done']) {
+  await rejectsOnce({ ...multipartRecipe(segments), atClose: socket => [multipartFrames(segments, socket.request).find(frame => frame.type === late)] });
+ }
+});
 
 test('reader emits exactly the frozen product OOB request, with empty input and no ASR, tools or conversation writes', async () => {
  const run = scripted(), capture = await run.operation; await verifySpeechCapture(capture, readerRequest.text);
@@ -156,14 +379,14 @@ test('output response, item and part identity/index mismatches remain faulted ev
   frames => { frames[1].response_id = 'other'; }, frames => { frames[1].output_index = 1; }, frames => { frames[1].item.role = 'user'; },
   frames => { frames[2].item_id = 'other-item'; }, frames => { frames[2].content_index = 1; }, frames => { frames[2].output_index = 1; },
   frames => { frames[3].response_id = 'other'; }, frames => { frames[3].item_id = 'other'; }, frames => { frames[3].content_index = 1; }, frames => { frames[3].output_index = 1; },
-  frames => { frames[4].item_id = 'other'; }, frames => { frames[5].response_id = 'other'; }, frames => { frames[6].response.output[0].id = 'other'; },
-  frames => { frames[6].response.output[0].content.push({ type: 'audio', transcript: readerRequest.text }); }, frames => { frames[6].response.status = 'incomplete'; }
+  frames => { frames[4].item_id = 'other'; }, frames => { frames[5].response_id = 'other'; }, frames => { frames.at(-1).response.output[0].id = 'other'; },
+  frames => { frames.at(-1).response.output[0].content.push({ type: 'audio', transcript: readerRequest.text }); }, frames => { frames.at(-1).response.status = 'incomplete'; }
  ];
  for (const change of mutations) await rejectsOnce({ response: frames => { const bad = clone(frames); change(bad); return [...bad, ...readerFrames()]; } });
 });
 
 test('every terminal and shape duplicate is rejected rather than being reinterpreted as a new successful response', async () => {
- for (const index of [0, 1, 2, 4, 5, 6]) await rejectsOnce({ response: frames => frames.flatMap((frame, i) => i === index ? [frame, clone(frame)] : [frame]) });
+ for (const index of [0, 1, 2, 4, 5, 6, 7, 8]) await rejectsOnce({ response: frames => frames.flatMap((frame, i) => i === index ? [frame, clone(frame)] : [frame]) });
  for (const type of ['conversation.item.created', 'conversation.item.added']) await rejectsOnce({ response: frames => [{ type, item: { id: 'unexpected' } }, ...frames] });
  await rejectsOnce({ response: frames => { frames[3].delta = '@@'; return frames; } });
  await rejectsOnce({ response: (_frames, socket) => { socket.emit('message', { toString: () => '{invalid json' }); return readerFrames(); } });
@@ -212,8 +435,7 @@ test('whole capture rejects oversized, silent, odd or mismatched audio and both 
  const bounded = await scripted(fragmented(MAX_PCM_BYTES), { deadlineMs: 30000 }).operation;
  assert.equal((await verifySpeechCapture(bounded, readerRequest.text)).byteLength, MAX_PCM_BYTES, 'aggregate bound supports valid small wire chunks at the exact limit');
  await rejectsOnce(fragmented(MAX_PCM_BYTES + 2), { deadlineMs: 30000 });
- const odd = await scripted({ response: frames => { frames[3].delta = 'AQ=='; return frames; } }).operation;
- await assert.rejects(verifySpeechCapture(odd, readerRequest.text), error => error.code === 'SYNTHESIS_AUDIO_INVALID');
+ await rejectsOnce({ response: frames => { frames[3].delta = 'AQ=='; return frames; } });
 });
 
 test('request-owned warmup sends no text or response until explicitly consumed and then retains the whole capture gate', async () => {

@@ -16,7 +16,7 @@ import { createQualifiedTurnControls } from './qualified-turn-controls.js';
 import { createLocalVoiceActivity } from './local-voice.js';
 import { createRealtimeRequests } from './realtime-requests.js';
 import { createVoiceInstructions } from './voice-instructions.js';
-import { MIA_ROLEPLAY_SCENARIO, scenarioLabel, selectVoiceTransport } from './conversation-mode.js';
+import { MIA_ROLEPLAY_SCENARIO, scenarioLabel, selectVoiceTransport, authoredInvocationPath } from './conversation-mode.js';
 import { createConversationPlaybackOutbox, createConversationPlaybackCollector, createConversationPlaybackDelivery } from './conversation-playback.js';
 import { AUTHORED_DIALOGUE_PROTOCOL, createAuthoredDialogue, createAuthoredPlaybackDelivery } from './authored-dialogue.js';
 import { createVerifiedPcmPlayback } from './verified-pcm-playback.js';
@@ -55,9 +55,9 @@ const conversationPlaybackDelivery=createConversationPlaybackDelivery({outbox:co
   if(owner!==scope||!auth)throw Error('Conversation playback owner changed.');
   return (await request('/rest/v1/rpc/record_conversation_playback',{token,method:'POST',body})).data;
 }});
-const authoredPlaybackDelivery=createAuthoredPlaybackDelivery({getScope:()=>auth&&scope?scope:null,send:async(body,owner)=>{
+const authoredPlaybackDelivery=createAuthoredPlaybackDelivery({getScope:()=>auth&&scope?scope:null,send:async(body,owner,invocationRegion)=>{
   if(owner!==scope||!auth)throw Error('Dialogue playback owner changed.');
-  return edge('dialogue-playback',body);
+  return edge('dialogue-playback',body,{}, {companionId:body.owner.companionId,transport:AUTHORED_DIALOGUE_PROTOCOL,invocation_region:invocationRegion});
 }});
 const companions = {mia:{name:'Mia',trait:'외국인 친구와 역할극'},alex:{name:'Alex',trait:'영어 표현을 다듬어주는 코치'},juno:{name:'Juno',trait:'편하게 수다 떠는 외국인 친구'}};
 let connectionAttempt = null;
@@ -365,7 +365,9 @@ function connectAuthoredDialogue(current,attempt) {
   const active=()=>call===current&&!current.ending&&scope===current.scope&&auth?.user?.id===attempt.userId&&companionId===current.companionId;
   current.pcm=attempt.pcm;
   current.authored=createAuthoredDialogue({scope:current.scope,sessionId:current.id,companionId:current.companionId,callEpoch:attempt.callEpoch,
-    edge,streamed:attempt.authoredStream,player:current.pcm,playbackDelivery:authoredPlaybackDelivery,isCurrent:active,initialSpeed:current.initialSpeed,
+    edge:(name,body,options)=>edge(name,body,options,attempt.voiceTransport),streamed:attempt.authoredStream,player:current.pcm,
+    playbackDelivery:{pending:(...args)=>authoredPlaybackDelivery.pending(...args),flush:()=>authoredPlaybackDelivery.flush(),
+      queue:value=>authoredPlaybackDelivery.queue(value,{invocation_region:attempt.voiceTransport.invocation_region})},isCurrent:active,initialSpeed:current.initialSpeed,
     savedInputs:async request=>{
       // The floor may request synchronously inside the ASR event callback. Let
       // that callback enqueue its raw capture before waiting for its server ACK.
@@ -766,8 +768,9 @@ async function accessToken() {
 }
 async function api(path, options={}) { const result=await request(path,{...options,token:await accessToken()});if(path.startsWith('/rest/v1/'))cloudVerified=true;return result.data; }
 async function rpc(name, body) { return api('/rest/v1/rpc/'+name,{method:'POST',body}); }
-async function edge(name, body, options={}) {
-  for(let attempt=0;;attempt++)try{return await api('/functions/v1/coach/'+name,{method:body===undefined?'GET':'POST',body,...options});}
+async function edge(name, body, options={}, voiceTransport) {
+  const path=authoredInvocationPath('/functions/v1/coach/'+name,voiceTransport);
+  for(let attempt=0;;attempt++)try{return await api(path,{method:body===undefined?'GET':'POST',body,...options});}
   catch(error){if(name==='dialogue-response'||error.code!=='ANALYSIS_CONTINUE'||attempt>=3)throw error;}
 }
 const conversationMemory=createConversationMemoryDelivery({identity:()=>auth&&scope?scope:null,busy:()=>Boolean(call||callStarting||callEnding),prepare:body=>edge('memory-prepare',body)});
@@ -1164,7 +1167,7 @@ async function startCall() {
       current.turnControl='manual_turns_v1';connectAuthoredDialogue(current,attempt);
       if(!await waitForAttempt(current.authored.initialize(current.omitLearningContext,{signal:attempt.controller.signal})))throw Error('Dialogue context was not confirmed.');
     }
-    const answer=await waitForAttempt(edge(authoredRequested?'dialogue-voice':'voice',authoredRequested?{protocol:AUTHORED_DIALOGUE_PROTOCOL,sessionId:session.id,sdp:offer.sdp,speechSpeed:current.initialSpeed}:{sessionId:session.id,sdp:offer.sdp,omitLearningContext:current.omitLearningContext,speechSpeed:current.initialSpeed,...(manualRequested?{turnControl:'manual_turns_v1'}:{})},{signal:attempt.controller.signal}));
+    const answer=await waitForAttempt(edge(authoredRequested?'dialogue-voice':'voice',authoredRequested?{protocol:AUTHORED_DIALOGUE_PROTOCOL,sessionId:session.id,sdp:offer.sdp,speechSpeed:current.initialSpeed}:{sessionId:session.id,sdp:offer.sdp,omitLearningContext:current.omitLearningContext,speechSpeed:current.initialSpeed,...(manualRequested?{turnControl:'manual_turns_v1'}:{})},{signal:attempt.controller.signal},attempt.voiceTransport));
     checkAttempt();if(call!==current||current.ending)return;
     if(answer.voice_instructions?.trim())current.instructionState.initialize({instructions:answer.voice_instructions,openingInstructions:answer.opening_instructions,policyVersion:answer.voice_policy_version??null,memoryRevision:answer.memory_revision??null});
     if(manualRequested){

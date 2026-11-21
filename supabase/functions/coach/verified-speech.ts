@@ -65,6 +65,11 @@ export async function verifySpeechCapture(capture: SpeechCapture, text: string) 
 }
 
 type Data = Record<string, any>;
+// These are transport bounds, independent of the authored reply's length.
+const MAX_READER_ITEMS = 32, MAX_READER_PARTS = 64;
+const READER_IDLE_MS = 10_000;
+type ReaderPart = { chunks: Uint8Array[]; bytes: number; audioDone: boolean; transcriptDone: boolean; done: boolean; transcript: string; transcriptDelta: string; hasTranscriptDelta: boolean };
+type ReaderItem = { id: string; parts: Map<number, ReaderPart>; done: boolean };
 export interface ReaderSocket { readyState: number; on(name: string, callback: (...args: any[]) => void): unknown; once(name: string, callback: (...args: any[]) => void): unknown; send(text: string): void; close(): void; terminate(): void }
 export type OpenReaderSocket = (url: string, key: string) => ReaderSocket | Promise<ReaderSocket>;
 async function openReaderSocket(url: string, key: string): Promise<ReaderSocket> {
@@ -90,17 +95,42 @@ function preparedReader(binding: PreparedSpeechBinding, open: OpenReaderSocket, 
   let deadline = absoluteDeadline ?? Date.now() + Math.min(15_000, duration);
   let socket: ReaderSocket | null = null, openingAbort: (() => void) | null = null, disposing: Promise<void> | null = null;
   let fault = false, opened = false, closed = false, closing = false, disposed = false, prepared = false, consumed = false, generating = false;
-  let responseId = '', itemId = '', bytes = 0, sessionAcks = 0, itemCount = 0, partCount = 0, audioDone = 0, transcriptDone = 0;
+  let responseId = '', bytes = 0, sessionAcks = 0, partCount = 0;
+  let transcriptChars = 0, deltaChars = 0, partSnapshotChars = 0, itemSnapshotChars = 0;
   let done = false, transcript = '', finalTranscript = '', responseInstructions = '', usage: unknown;
-  const chunks: Uint8Array[] = [], waiters = new Set<() => void>();
+  let idleTimer: ReturnType<typeof setTimeout> | null = null, idleDeadline: number | null = null;
+  const items = new Map<number, ReaderItem>(), itemIds = new Set<string>(), waiters = new Set<() => void>();
   const pulse = () => { for (const test of [...waiters]) test(); };
-  const fail = () => { fault = true; pulse(); };
+  const clearIdle = () => { if (idleTimer !== null) clearTimeout(idleTimer); idleTimer = null; idleDeadline = null; };
+  const fail = () => { fault = true; clearIdle(); pulse(); };
+  const contentProgress = () => {
+    clearIdle(); idleDeadline = Math.min(deadline, Date.now() + READER_IDLE_MS);
+    idleTimer = setTimeout(() => { fail(); void dispose(); }, Math.max(1, idleDeadline - Date.now()));
+  };
   const signalAbort = () => { fail(); void dispose(); };
-  const samePart = (event: Data) => Boolean(responseId && itemId && event.response_id === responseId && event.item_id === itemId && event.output_index === 0 && event.content_index === 0);
+  const index = (value: unknown, limit: number) => Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) < limit;
+  const audioType = (value: unknown) => value === 'audio' || value === 'output_audio';
+  const sameItem = (event: Data, id = event.item_id) => {
+    if (!responseId || event.response_id !== responseId || !index(event.output_index, MAX_READER_ITEMS)) return undefined;
+    const item = items.get(event.output_index);
+    return item && item.id === id && !item.done ? item : undefined;
+  };
+  const samePart = (event: Data) => index(event.content_index, MAX_READER_PARTS) ? sameItem(event)?.parts.get(event.content_index) : undefined;
+  const partTranscript = (raw: Data, part: ReaderPart) => audioType(raw?.type) && typeof raw.transcript === 'string' && raw.transcript.length <= 20_000 && wordsMatch(part.transcript, raw.transcript);
+  function itemTranscripts(raw: Data, item: ReaderItem): string[] | null {
+    if (raw?.id !== item.id || raw.type !== 'message' || raw.role !== 'assistant' || (raw.status !== undefined && raw.status !== 'completed') || !Array.isArray(raw.content) || !raw.content.length || raw.content.length !== item.parts.size) return null;
+    const texts: string[] = [];
+    for (let i = 0; i < raw.content.length; i++) {
+      const part = item.parts.get(i);
+      if (!part?.done || !partTranscript(raw.content[i], part)) return null;
+      texts.push(raw.content[i].transcript);
+    }
+    return texts;
+  }
   const lifetime = setTimeout(() => { fail(); void dispose(); }, Math.max(1, (absoluteDeadline ?? Date.now() + 120_000) - Date.now()));
   function waitFor(condition: () => boolean): Promise<void> {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { fault = true; test(); }, Math.max(1, deadline - Date.now()));
+      const timer = setTimeout(fail, Math.max(1, deadline - Date.now()));
       const test = () => {
         if (fault || binding.signal?.aborted || Date.now() >= deadline || disposed) { clearTimeout(timer); waiters.delete(test); reject(unavailable()); }
         else if (condition()) { clearTimeout(timer); waiters.delete(test); resolve(); }
@@ -115,7 +145,10 @@ function preparedReader(binding: PreparedSpeechBinding, open: OpenReaderSocket, 
   function onMessage(raw: { toString(): string }) {
     try {
       const event = JSON.parse(raw.toString());
-      if (event.type === 'error' || typeof event.type === 'string' && event.type.startsWith('response.') && !generating) { fail(); return; }
+      if (fault) return;
+      // A late event cannot revive an expired watchdog before its timer runs.
+      if (idleDeadline !== null && Date.now() >= idleDeadline) { fail(); return; }
+      if (event.type === 'error' || typeof event.type === 'string' && event.type.startsWith('response.') && (!generating || done)) { fail(); return; }
       if (event.type === 'session.updated') {
         sessionAcks++;
         const session = event.session;
@@ -123,36 +156,69 @@ function preparedReader(binding: PreparedSpeechBinding, open: OpenReaderSocket, 
       }
       if (event.type === 'conversation.item.created' || event.type === 'conversation.item.added') fail();
       if (event.type === 'response.created') {
-        if (responseId || typeof event.response?.id !== 'string' || event.response.metadata?.turn_nonce !== binding.nonce || event.response.metadata?.purpose !== 'authored_dialogue_synthesis' || (event.response.model !== undefined && event.response.model !== SYNTHESIS_MODEL) || (typeof event.response.instructions === 'string' && event.response.instructions !== responseInstructions)) fail();
+        if (responseId || typeof event.response?.id !== 'string' || !event.response.id || event.response.metadata?.turn_nonce !== binding.nonce || event.response.metadata?.purpose !== 'authored_dialogue_synthesis' || (event.response.model !== undefined && event.response.model !== SYNTHESIS_MODEL) || (typeof event.response.instructions === 'string' && event.response.instructions !== responseInstructions)) fail();
         else responseId = event.response.id;
       }
       if (event.type === 'response.output_item.added') {
-        if (!responseId || event.response_id !== responseId || event.output_index !== 0 || itemId || event.item?.type !== 'message' || event.item?.role !== 'assistant' || typeof event.item?.id !== 'string') fail();
-        else { itemId = event.item.id; itemCount++; }
+        if (!responseId || event.response_id !== responseId || !index(event.output_index, MAX_READER_ITEMS) || items.has(event.output_index) || event.item?.type !== 'message' || event.item?.role !== 'assistant' || typeof event.item?.id !== 'string' || !event.item.id || itemIds.has(event.item.id)) fail();
+        else { items.set(event.output_index, { id: event.item.id, parts: new Map(), done: false }); itemIds.add(event.item.id); }
       }
       if (event.type === 'response.content_part.added') {
-        if (!samePart(event) || partCount || !['audio', 'output_audio'].includes(event.part?.type)) fail(); else partCount++;
+        const item = sameItem(event);
+        if (!item || !index(event.content_index, MAX_READER_PARTS) || item.parts.has(event.content_index) || partCount >= MAX_READER_PARTS || !audioType(event.part?.type)) fail();
+        else { item.parts.set(event.content_index, { chunks: [], bytes: 0, audioDone: false, transcriptDone: false, done: false, transcript: '', transcriptDelta: '', hasTranscriptDelta: false }); partCount++; }
       }
       if (event.type === 'response.output_audio.delta') {
-        if (!samePart(event) || partCount !== 1 || audioDone || done || typeof event.delta !== 'string') fail();
-        else { const chunk = pcmFromBase64(event.delta); bytes += chunk.length; if (bytes > MAX_PCM_BYTES) fail(); else chunks.push(chunk); }
+        const part = samePart(event);
+        if (!part || part.done || part.audioDone || typeof event.delta !== 'string') fail();
+        else { const chunk = pcmFromBase64(event.delta); bytes += chunk.length; if (bytes > MAX_PCM_BYTES) fail(); else { part.bytes += chunk.length; part.chunks.push(chunk); if (chunk.length) contentProgress(); } }
       }
-      if (event.type === 'response.output_audio.done') { if (!samePart(event) || partCount !== 1 || audioDone || done) fail(); else audioDone++; }
+      if (event.type === 'response.output_audio.done') {
+        const part = samePart(event);
+        if (!part || part.done || part.audioDone || !part.bytes || part.bytes % 2) fail(); else part.audioDone = true;
+      }
+      if (event.type === 'response.output_audio_transcript.delta') {
+        const part = samePart(event);
+        if (!part || part.done || part.transcriptDone || typeof event.delta !== 'string' || (deltaChars += event.delta.length) > 20_000) fail();
+        else { part.hasTranscriptDelta = true; part.transcriptDelta += event.delta; if (event.delta.trim()) contentProgress(); }
+      }
       if (event.type === 'response.output_audio_transcript.done') {
-        if (!samePart(event) || partCount !== 1 || transcriptDone || done || typeof event.transcript !== 'string' || event.transcript.length > 20_000) fail();
-        else { transcriptDone++; transcript = event.transcript; }
+        const part = samePart(event);
+        if (!part || part.done || part.transcriptDone || typeof event.transcript !== 'string' || !event.transcript.trim() || (transcriptChars += event.transcript.length + (transcriptChars ? 1 : 0)) > 20_000 || (part.hasTranscriptDelta && !wordsMatch(part.transcriptDelta, event.transcript))) fail();
+        else { part.transcriptDone = true; part.transcript = event.transcript; }
+      }
+      if (event.type === 'response.content_part.done') {
+        const part = samePart(event);
+        if (!part || part.done || !part.audioDone || !part.transcriptDone || !partTranscript(event.part, part) || (partSnapshotChars += event.part.transcript.length + (partSnapshotChars ? 1 : 0)) > 20_000) fail();
+        else part.done = true;
+      }
+      if (event.type === 'response.output_item.done') {
+        const item = sameItem(event, event.item?.id), texts = item && itemTranscripts(event.item, item);
+        if (!item || !texts || (itemSnapshotChars += texts.join(' ').length + (itemSnapshotChars ? 1 : 0)) > 20_000) fail();
+        else item.done = true;
       }
       if (event.type === 'response.done') {
-        const response = event.response, output = response?.output, item = Array.isArray(output) && output.length === 1 ? output[0] : null, part = Array.isArray(item?.content) && item.content.length === 1 ? item.content[0] : null;
-        if (done || !responseId || response?.id !== responseId || response.status !== 'completed' || response.metadata?.turn_nonce !== binding.nonce || response.metadata?.purpose !== 'authored_dialogue_synthesis' || (response.model !== undefined && response.model !== SYNTHESIS_MODEL) || (typeof response.instructions === 'string' && response.instructions !== responseInstructions) || item?.id !== itemId || item?.type !== 'message' || item?.role !== 'assistant' || !['audio', 'output_audio'].includes(part?.type) || typeof part?.transcript !== 'string' || part.transcript.length > 20_000 || !audioDone || !transcriptDone) fail();
-        else { done = true; finalTranscript = part.transcript; usage = response.usage; }
+        const response = event.response, output = response?.output;
+        if (!responseId || response?.id !== responseId || response.status !== 'completed' || response.metadata?.turn_nonce !== binding.nonce || response.metadata?.purpose !== 'authored_dialogue_synthesis' || (response.model !== undefined && response.model !== SYNTHESIS_MODEL) || (typeof response.instructions === 'string' && response.instructions !== responseInstructions) || !Array.isArray(output) || !output.length || output.length !== items.size) { fail(); return; }
+        const streamed: string[] = [], terminal: string[] = [];
+        for (let i = 0; i < output.length; i++) {
+          const item = items.get(i), texts = item?.done && itemTranscripts(output[i], item);
+          if (!item || !texts) { fail(); return; }
+          terminal.push(...texts);
+          for (let j = 0; j < item.parts.size; j++) streamed.push(item.parts.get(j)!.transcript);
+        }
+        // Array positions define speech order even when items stream concurrently.
+        // Separate complete segments with whitespace; never rewrite their words.
+        transcript = streamed.join(' '); finalTranscript = terminal.join(' ');
+        if (transcript.length > 20_000 || finalTranscript.length > 20_000) fail();
+        else { done = true; clearIdle(); usage = response.usage; }
       }
       pulse();
     } catch { fail(); }
   }
   function dispose(): Promise<void> {
     if (disposing) return disposing;
-    disposed = true; closing = true; clearTimeout(lifetime); binding.signal?.removeEventListener('abort', signalAbort);
+    disposed = true; closing = true; clearIdle(); clearTimeout(lifetime); binding.signal?.removeEventListener('abort', signalAbort);
     openingAbort?.(); pulse();
     disposing = (async () => {
       const owned = socket;
@@ -203,15 +269,21 @@ function preparedReader(binding: PreparedSpeechBinding, open: OpenReaderSocket, 
     }
     consumed = true; generating = true; deadline = absoluteDeadline ?? Date.now() + Math.min(55_000, Math.max(1, request.deadlineMs ?? 55_000));
     responseInstructions = 'Say exactly the following:\n' + request.text;
+    // Arm only for actual generation; setup/warmup and metadata are not speech
+    // progress. The independent absolute deadline is never extended.
+    contentProgress();
     // This send is synchronous: no connection, ACK or other setup await is
     // inserted after the caller's fresh source/cost dispatch acknowledgement.
     try { send(realtimeReaderRequests(request).response); }
     catch (error) { fail(); void dispose(); return Promise.reject(error); }
     return (async () => {
-      try { await waitFor(() => done && audioDone === 1 && transcriptDone === 1 && bytes > 0); }
+      try { await waitFor(() => done && bytes > 0); }
       finally { await dispose(); }
-      if (fault || binding.signal?.aborted || !closed || itemCount !== 1 || partCount !== 1 || !done || audioDone !== 1 || transcriptDone !== 1) throw invalid();
-      const pcm = new Uint8Array(bytes); let offset = 0; for (const chunk of chunks) { pcm.set(chunk, offset); offset += chunk.length; }
+      if (fault || binding.signal?.aborted || !closed || !items.size || !partCount || !done) throw invalid();
+      const pcm = new Uint8Array(bytes); let offset = 0;
+      for (let i = 0; i < items.size; i++) for (let j = 0; j < items.get(i)!.parts.size; j++) {
+        for (const chunk of items.get(i)!.parts.get(j)!.chunks) { pcm.set(chunk, offset); offset += chunk.length; }
+      }
       return { pcm, transcript, finalTranscript, usage, protocolVerified: true };
     })();
   }

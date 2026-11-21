@@ -1,6 +1,7 @@
 import { createLearningOutbox } from '../src/learning-outbox.js';
 import { validSpeed } from './speech-speed.js';
 import { readAuthoredResponse } from './authored-response.js';
+import { validInvocationRegion } from './conversation-mode.js';
 
 export const AUTHORED_DIALOGUE_PROTOCOL = 'authored_dialogue_v1';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -33,9 +34,16 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
   if (typeof getScope !== 'function' || typeof send !== 'function' || typeof now !== 'function' ||
     !Number.isSafeInteger(maxRequests) || maxRequests < 1 || !Number.isFinite(retryBaseMs) || retryBaseMs <= 0 ||
     !Number.isFinite(retryMaxMs) || retryMaxMs < retryBaseMs) throw new TypeError('Playback delivery callbacks required.');
-  const memory = new Map(), writes = new Set(), flights = new Map(), retries = new Map(), accountRetries = new Map();
+  const memory = new Map(), routes = new Map(), attemptedRoutes = new Map(), unconfirmedRoutes = new Set(), routeConflicts = new Set(), writes = new Set(), flights = new Map(), retries = new Map(), accountRetries = new Map();
   const store = () => storage ??= createLearningOutbox('loop-authored-playback-v1');
   const identity = value => value.owner.scope + '|' + value.receiptId;
+  const regionOf = (value, region) => value.owner.companionId === 'juno' ? validInvocationRegion(region) : undefined;
+  const retainRoute = (id, region) => {
+    // If a memory-only receipt was already sent, a later conflicting durable
+    // route cannot turn its backoff into a retry in another region.
+    if (attemptedRoutes.has(id) && attemptedRoutes.get(id) !== region) { routeConflicts.add(id); return; }
+    routeConflicts.delete(id); routes.set(id, region);
+  };
   const defer = (states, key) => {
     const attempt = Math.min((states.get(key)?.attempt || 0) + 1, 30);
     states.set(key, { attempt, due: now() + Math.min(retryMaxMs, retryBaseMs * 2 ** Math.min(attempt - 1, 20)) });
@@ -47,7 +55,13 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
   async function pending(scope) {
     await Promise.allSettled([...writes]);
     let durable = [];
-    try { durable = (await store().list(scope)).map(row => report(row.body)); } catch { /* Memory remains usable during this call. */ }
+    try {
+      const rows = (await store().list(scope)).map(row => ({ value: report(row.body), region: row.invocation_region }));
+      durable = rows.map(({ value, region }) => { retainRoute(identity(value), regionOf(value, region)); return value; });
+      // A completed read resolves both an existing row and its confirmed
+      // absence. A failed read cannot change a previously pinned receipt.
+      for (const [id, value] of memory) if (value.owner.scope === scope) unconfirmedRoutes.delete(id);
+    } catch { /* Memory remains usable during this call. */ }
     const found = new Map(durable.map(value => [identity(value), value]));
     for (const [id, value] of memory) if (value.owner.scope === scope) {
       const stored=found.get(id);
@@ -57,28 +71,43 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
     return [...found.values()];
   }
   return {
-    queue(value) {
+    queue(value, options = {}) {
       const normalized = report(value), id = identity(normalized), old = memory.get(id);
+      const requestedRegion = regionOf(normalized, options.invocation_region);
       if (old && JSON.stringify(old) !== JSON.stringify(normalized)) throw new TypeError('Playback report identity changed.');
       const prior = [...writes];
       const work = Promise.allSettled(prior).then(async () => {
         const settled=memory.get(id);
         if(settled&&JSON.stringify(settled)!==JSON.stringify(normalized))throw new TypeError('Playback report identity changed.');
-        let durable;
+        let durable, region = routes.has(id) ? routes.get(id) : requestedRegion;
         try { durable = await store().list(normalized.owner.scope); }
-        catch { memory.set(id, normalized); return; } // Optional persistence unavailable; preserve this call's immutable evidence.
+        catch {
+          if (normalized.owner.companionId === 'juno' && !routes.has(id)) unconfirmedRoutes.add(id);
+          memory.set(id, normalized); retainRoute(id, region); return;
+        } // Optional persistence unavailable; preserve evidence while resolving any unknown Juno route before delivery.
         const existing = durable.find(row => row.id === normalized.receiptId);
         if (existing && JSON.stringify(report(existing.body)) !== JSON.stringify(normalized)) throw new TypeError('Playback report identity changed.');
+        if (existing) region = regionOf(normalized, existing.invocation_region);
+        let writeError;
         try {
           await store().put(normalized.owner.scope, { id: normalized.receiptId, kind: 'event',
-            created_at: existing?.created_at || new Date().toISOString(), body: normalized });
-        } catch(error) {
-          // A quota failure need not erase this call's truthful completion. An
-          // ambiguous write must first rule out a conflicting durable identity.
-          const confirmed=(await store().list(normalized.owner.scope)).find(row=>row.id===normalized.receiptId);
-          if(confirmed&&JSON.stringify(report(confirmed.body))!==JSON.stringify(normalized))throw error;
+            created_at: existing?.created_at || new Date().toISOString(), body: normalized,
+            ...(region ? { invocation_region: region } : {}) });
+        } catch(error) { writeError = error; }
+        // The shared outbox can keep a concurrent, identical report without
+        // replacing its local metadata. Confirm its original route even after
+        // a successful put; network retry must never move it between regions.
+        let confirmed;
+        try { confirmed = (await store().list(normalized.owner.scope)).find(row => row.id === normalized.receiptId); }
+        catch(error) {
+          if (writeError) throw error;
+          if (normalized.owner.companionId === 'juno') unconfirmedRoutes.add(id);
+          memory.set(id, normalized); retainRoute(id, region); return;
         }
-        memory.set(id, normalized);
+        if(confirmed&&JSON.stringify(report(confirmed.body))!==JSON.stringify(normalized))throw writeError || new TypeError('Playback report identity changed.');
+        if(confirmed)region=regionOf(normalized,confirmed.invocation_region);
+        unconfirmedRoutes.delete(id);
+        memory.set(id, normalized); retainRoute(id, region);
       }).finally(() => writes.delete(work));
       writes.add(work); return work;
     },
@@ -94,12 +123,13 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
         let delivered = 0;
         const values = await pending(scope), retained = new Set(values.map(identity));
         for (const id of retries.keys()) if (id.startsWith(scope + '|') && !retained.has(id)) retries.delete(id);
-        const eligible = values.filter(value => (retries.get(identity(value))?.due ?? -Infinity) <= now()).slice(0, maxRequests);
+        const eligible = values.filter(value => !unconfirmedRoutes.has(identity(value)) && !routeConflicts.has(identity(value)) && (retries.get(identity(value))?.due ?? -Infinity) <= now()).slice(0, maxRequests);
         let failures = 0;
         for (const value of eligible) {
           if (getScope() !== scope) break;
           try {
-            const ack = await send(value, scope);
+            if (!attemptedRoutes.has(identity(value))) attemptedRoutes.set(identity(value), routes.get(identity(value)));
+            const ack = await send(value, scope, routes.get(identity(value)));
             if (getScope() !== scope) break;
             if (!acknowledged(ack, value)) {
               defer(retries, identity(value));
@@ -109,7 +139,7 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
             let removed = true;
             try { await store().remove(scope, value.receiptId); } catch { removed = false; }
             memory.delete(identity(value)); accountRetries.delete(scope); delivered++;
-            if (removed) retries.delete(identity(value));
+            if (removed) { retries.delete(identity(value)); routes.delete(identity(value)); attemptedRoutes.delete(identity(value)); unconfirmedRoutes.delete(identity(value)); routeConflicts.delete(identity(value)); }
             else defer(retries, identity(value)); // A retained disk duplicate is safe, but never a 5-second retry loop.
           } catch (error) {
             if (getScope() !== scope) break;

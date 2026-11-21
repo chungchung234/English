@@ -6,6 +6,7 @@ import { buildOpeningContext } from './opening-policy.ts';
 import { CONVERSATION_CHECKPOINT_VERSION } from './live-context.ts';
 import { reviewPolicy } from './policy.ts';
 import { JUNO_VOICE_POLICY_VERSION } from './juno-voice.ts';
+import { JUNO_AUTHORED_POLICY } from './authored-dialogue.ts';
 
 const userId = '11111111-1111-4111-8111-111111111111';
 const sessionId = '22222222-2222-4222-8222-222222222222';
@@ -901,10 +902,31 @@ test('live configuration preserves direct realtime when old buffered voice flags
     assert.equal(data.capabilities.realtime_streaming_v1, true);
     assert.equal(data.capabilities.authored_dialogue_v1, false);
     assert.equal(data.capabilities.authored_dialogue_stream_v1, false);
+    assert.equal(data.companion_voice, undefined);
   } finally {
     globalThis.fetch = original;
     if (enabled === undefined) delete config.AUTHORED_DIALOGUE_ENABLED; else config.AUTHORED_DIALOGUE_ENABLED = enabled;
     if (verified === undefined) delete config.AUTHORED_DIALOGUE_FIDELITY_VERIFIED; else config.AUTHORED_DIALOGUE_FIDELITY_VERIFIED = verified;
+  }
+});
+
+test('live configuration advertises the Juno override only after scoped opt-in and fidelity verification', async () => {
+  const original = globalThis.fetch, names = ['JUNO_AUTHORED_DIALOGUE_ENABLED', 'JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED', 'AUTHORED_SYNTHESIS_MAX_RESERVATION_USD'];
+  const previous = Object.fromEntries(names.map(name => [name, config[name]]));
+  globalThis.fetch = async () => response(authUser);
+  try {
+    for (const [enabled, verified, ceiling, available] of [[undefined, undefined, undefined, false], ['true', undefined, '1', false], [undefined, 'true', '1', false], ['true', 'true', '0', false], ['true', 'true', '2', false], ['true', 'true', 'invalid', false], ['true', 'true', undefined, true], ['true', 'true', '.5', true]]) {
+      for (const [name, value] of names.map((name, i) => [name, [enabled, verified, ceiling][i]])) { if (value === undefined) delete config[name]; else config[name] = value; }
+      const result = await handler(request('config', {})); assert.equal(result.status, 200); const data = await result.json();
+      assert.equal(data.voice_transport, 'realtime_webrtc_v1');
+      assert.deepEqual(data.capabilities, { manual_turns_v1: true, realtime_streaming_v1: true, authored_dialogue_v1: false, authored_dialogue_stream_v1: false });
+      assert.equal(data.models.coach, 'gpt-6-luna'); assert.equal(data.policy.session.model, 'gpt-6-luna');
+      if (available) assert.deepEqual(data.companion_voice, { juno: { transport: 'authored_dialogue_v1', streamed: true, policy_version: JUNO_AUTHORED_POLICY, author_model: 'gpt-6.1-sol', author_reasoning: 'low', synthesis_model: 'gpt-realtime-2.1-mini' } });
+      else assert.equal(Object.hasOwn(data, 'companion_voice'), false);
+    }
+  } finally {
+    globalThis.fetch = original;
+    for (const name of names) { if (previous[name] === undefined) delete config[name]; else config[name] = previous[name]; }
   }
 });
 

@@ -16,7 +16,7 @@ import { createQualifiedTurnControls } from './qualified-turn-controls.js';
 import { createLocalVoiceActivity } from './local-voice.js';
 import { createRealtimeRequests } from './realtime-requests.js';
 import { createVoiceInstructions } from './voice-instructions.js';
-import { MIA_ROLEPLAY_SCENARIO, scenarioLabel } from './conversation-mode.js';
+import { MIA_ROLEPLAY_SCENARIO, scenarioLabel, selectVoiceTransport } from './conversation-mode.js';
 import { createConversationPlaybackOutbox, createConversationPlaybackCollector, createConversationPlaybackDelivery } from './conversation-playback.js';
 import { AUTHORED_DIALOGUE_PROTOCOL, createAuthoredDialogue, createAuthoredPlaybackDelivery } from './authored-dialogue.js';
 import { createVerifiedPcmPlayback } from './verified-pcm-playback.js';
@@ -985,7 +985,9 @@ async function startCall() {
   if(!isSecureContext || !navigator.mediaDevices?.getUserMedia)throw Error('마이크를 사용할 수 없습니다. 보안 연결(HTTPS)과 브라우저 마이크 권한을 확인하세요.');
   closeDialog('memory-dialog');closeDialog('account-dialog');closeDialog('privacy-dialog');closeDialog('call-detail-dialog');
   firstUse.close();$('call-help').hidden=true;
-  const attempt={scope,cancelled:false,controller:new AbortController()};connectionAttempt=attempt;
+  const callScope=scope, callUserId=auth.user.id, selectedCompanion=companionId;
+  const attempt={scope:callScope,companionId:selectedCompanion,voiceTransport:selectVoiceTransport(voiceCapabilities,selectedCompanion),cancelled:false,controller:new AbortController()};connectionAttempt=attempt;
+  attempt.authoredStream=attempt.voiceTransport.streamed;
   const checkAttempt=()=>{
     if(attempt.controller.signal.aborted)throw attempt.controller.signal.reason||new DOMException('Cancelled','AbortError');
     if(attempt.cancelled||scope!==attempt.scope||(connectionAttempt!==attempt&&!(call===attempt.current&&attempt.current?.ready)))throw new DOMException('Cancelled','AbortError');
@@ -997,16 +999,14 @@ async function startCall() {
   $('call-completion-status').hidden=true;$('call-completion-status').textContent='';$('view-ending-transcript').hidden=true;
   $('call-status').textContent=companionName()+'와 연결하고 있어요';presence.setState('connecting');setCallPhase('connecting');
   const cues=createCallCues();attempt.cues=cues;callCues=cues;cues.startConnecting();
-  const callScope=scope, callUserId=auth.user.id, selectedCompanion=companionId;
-  const authoredRequested=!voiceCapabilities.realtime_streaming_v1&&voiceCapabilities.authored_dialogue_v1===true;
-  const manualRequested=authoredRequested||voiceCapabilities.manual_turns_v1===true;
+  const authoredRequested=attempt.voiceTransport.transport==='authored_dialogue_v1';
+  const manualRequested=attempt.voiceTransport.manualTurns;
   let stream,current,failureHelp=false;
   try {
     // This deadline owns the entire connection attempt, including learning
     // preflight. A slow optional screen refresh must not strand the call UI.
     attempt.deadline=createConnectionAttempt({controller:attempt.controller});
     if(authoredRequested){
-      attempt.authoredStream=voiceCapabilities.authored_dialogue_stream_v1===true;
       const asset=globalThis.LOOP_PCM_WORKLET_ASSET;
       attempt.callEpoch=Date.now();attempt.userId=callUserId;
       attempt.pcm=createVerifiedPcmPlayback({workletUrl:asset?.url,workletSha256:asset?.sha256,
@@ -1048,6 +1048,7 @@ async function startCall() {
     const pc=new RTCPeerConnection();
     current={cues,ready:false,dataOpen:false,greeted:false,omitLearningContext,id:session.id,companionId:selectedCompanion,scope:callScope,pc,stream,remoteStream:null,seen:new Set(),transcribing:new Set(),transcriptionError:false,ending:false,acceptingFinalEvents:false,speaking:false,responding:false,aiSpeaking:false,muted:false,awaitingCommit:false,items:[],lastCompact:Date.now(),lastCompactAttempt:0,needsCompact:false,compacting:false,compactFailures:0,startedAt:null,startedMono:null,deadline:null,durationTimer:null,clockInterval:null};
     attempt.current=current;
+    current.voiceTransport=attempt.voiceTransport;
     current.connectionDeadline=attempt.deadline;
     current.localVoice=attempt.localVoice;current.localVoiceState=attempt.localVoiceState||'unavailable';
     current.transcript=new Map();current.transcriptProviderItems=new Map();current.itemTimes=new Map();current.sentRequests=new Map();call=current;
@@ -1560,7 +1561,7 @@ async function ready(){
   if(epoch!==readyEpoch)return;
   auth.user=user;
   voiceCapabilities={manual_turns_v1:data?.capabilities?.manual_turns_v1===true,realtime_streaming_v1:data?.voice_transport==='realtime_webrtc_v1'||data?.capabilities?.realtime_streaming_v1===true,authored_dialogue_v1:data?.capabilities?.authored_dialogue_v1===true,
-    authored_dialogue_stream_v1:data?.capabilities?.authored_dialogue_stream_v1===true};
+    authored_dialogue_stream_v1:data?.capabilities?.authored_dialogue_stream_v1===true,companion_voice:data?.companion_voice};
   scope=config.url+'|'+user.id;firstUse.bind();
   renderAuthControls();$('auth-reset').hidden=true;
   const lastCallCompanion=localStorage.getItem(lastCallCompanionStorageKey()),savedCompanion=localStorage.getItem(companionStorageKey());

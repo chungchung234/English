@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { handleAuthoredDialogue, authoredDialogueStream, authoredDialogueCapability, authoredOutput, synthesisReservation, synthesisUsage, authoringRequest } from './authored-dialogue.ts';
+import { handleAuthoredDialogue, authoredDialogueStream, authoredDialogueCapability, junoAuthoredDialogueCapability, junoAuthoredVoiceConfiguration, JUNO_AUTHORED_POLICY, AUTHORED_DIALOGUE_POLICY, authoredOutput, synthesisReservation, synthesisUsage, authoringRequest } from './authored-dialogue.ts';
 import { FIDELITY_POLICY_VERSION, textDigest } from './verified-speech.ts';
 import { renderVoiceInstructions, renderOpeningInstructions, handler } from './index.ts';
 import { companionProfile, fingerprint } from './core.ts';
 import { buildOpeningContext } from './opening-policy.ts';
-import { POLICY_VERSION, reviewPolicy } from './policy.ts';
+import { POLICY_VERSION, reviewPolicy, spendReservation, usageEstimate } from './policy.ts';
 import { MIA_ROLEPLAY_SCENARIO, MIA_ROLEPLAY_VERSION } from './mia-roleplay.ts';
 
 const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`,uid=id(1),sid=id(2),nonce=id(3),tid=id(4),aid=id(5),currentId=id(6);
@@ -47,7 +47,7 @@ function fixture(options={}){
   if(['record_model_spend','complete_run','fail_run'].includes(name))return null;
   if(name==='authored_dialogue_begin'){state.turn_generation++;turn={...turn,turn_generation:state.turn_generation,purpose:body.p_purpose,source_manifest:{event_digests:body.p_source_event_digests}};return{turn:{...turn},opaque_history:options.opaque??{}};}
   if(name==='authored_dialogue_complete_text'){turn={...turn,status:'text_complete',written_text_sha256:await textDigest(body.p_text)};event={id:aid,session_id:sid,event_key:'authored-dialogue:'+tid,speaker:'assistant',text:body.p_text,timestamp:clock.server_now_utc};return{turn:{...turn},assistant_event:{...event}};}
-  if(name==='authored_dialogue_synthesis_begin'){turn={...turn,status:'synthesizing'};return{turn:{...turn},text:event.text,voice:'cedar',speed:.85,settings:{...body.p_settings,voice:'cedar',speed:.85,approved_text_sha256:turn.written_text_sha256}};}
+  if(name==='authored_dialogue_synthesis_begin'){turn={...turn,status:'synthesizing'};const voice=companionProfile(selectedSession.companion_id).voice;return{turn:{...turn},text:event.text,voice,speed:.85,settings:{...body.p_settings,voice,speed:.85,approved_text_sha256:turn.written_text_sha256}};}
   if(name==='authored_dialogue_publish')return{published:true,turn_id:tid,turn_generation:turn.turn_generation,synthesis_id:body.p_job_id};
   if(name==='authored_dialogue_cancel')return{cancelled:true,status:'cancelled',turn_nonce:body.p_turn_nonce,call_epoch:1,authority_generation:1,turn_generation:state.turn_generation};
   if(name==='authored_dialogue_playback')return{turn:{...turn},receipt_id:body.p_receipt_id,status:'recorded',reason:null};
@@ -61,6 +61,85 @@ test('explicit protocol and disabled-by-default capability prevent all new provi
  assert.equal(authoredDialogueCapability(()=>undefined),false);const f=fixture();delete f.config.AUTHORED_DIALOGUE_ENABLED;
  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),e=>e.code==='AUTHORED_DIALOGUE_DISABLED');assert.deepEqual(f.trace,[]);assert.deepEqual(f.provider,[]);
  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody({protocol:'manual_turns_v1'}),f.deps));
+});
+function scopedJuno(f){
+ delete f.config.AUTHORED_DIALOGUE_ENABLED;delete f.config.AUTHORED_DIALOGUE_FIDELITY_VERIFIED;
+ f.config.JUNO_AUTHORED_DIALOGUE_ENABLED='true';f.config.JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED='true';return f;
+}
+const junoConfiguration={transport:protocol,streamed:true,policy_version:JUNO_AUTHORED_POLICY,author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini'};
+test('the Juno override needs both scoped flags and a valid synthesis ceiling without enabling other companions',()=>{
+ const f=scopedJuno(fixture());assert.equal(authoredDialogueCapability(f.deps.get),false);
+ assert.equal(authoredDialogueCapability(f.deps.get,'juno'),true);assert.equal(authoredDialogueCapability(f.deps.get,'alex'),false);assert.equal(authoredDialogueCapability(f.deps.get,'mia'),false);
+ assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),junoConfiguration);
+ for(const name of ['JUNO_AUTHORED_DIALOGUE_ENABLED','JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED']){
+  delete f.config[name];assert.equal(junoAuthoredDialogueCapability(f.deps.get),false);assert.equal(junoAuthoredVoiceConfiguration(f.deps.get),undefined);f.config[name]='true';
+ }
+ for(const ceiling of ['0','-1','1.01','not-a-number']){f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD=ceiling;assert.equal(junoAuthoredVoiceConfiguration(f.deps.get),undefined);}
+ f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD='1';assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),junoConfiguration);
+});
+test('Juno-only entitlement uses the owned session for context, ASR, author and synthesis before spending',async()=>{
+ for(const companionId of ['alex','mia'])for(const endpoint of ['dialogue-context','dialogue-voice','dialogue-turn','dialogue-synthesis']){
+  const f=scopedJuno(fixture({session:{...session,companion_id:companionId}}));
+  const body=endpoint==='dialogue-context'?{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false}:
+   endpoint==='dialogue-voice'?{protocol,sessionId:sid,sdp:'fixture',speechSpeed:.85}:
+   endpoint==='dialogue-synthesis'?{protocol,owner:{...expectedOwner,companionId:'juno'},generation:1}:turnBody();
+  await assert.rejects(handleAuthoredDialogue(endpoint,uid,body,f.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');
+  assert.deepEqual(f.provider,[]);assert.deepEqual(f.trace.map(row=>row.name),['conversation_context_authorized']);
+ }
+ const f=scopedJuno(fixture({session:{...session,companion_id:'juno'}}));
+ await assert.rejects(handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:expectedOwner,generation:1},f.deps),error=>error.code==='INVALID_DIALOGUE_REQUEST');
+ assert.equal(f.trace.some(row=>row.name==='reserve_run'),false);
+});
+test('scoped Juno preserves the prepared prompt and consistently binds Sol to authoring, cost, usage, output and diagnostics',async()=>{
+ const f=scopedJuno(fixture({session:{...session,companion_id:'juno'}}));f.config.COACH_MODEL='gpt-6-luna';f.config.COACH_REASONING='high';
+ const context=await handleAuthoredDialogue('dialogue-context',uid,{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false},f.deps);
+ const voice=await handleAuthoredDialogue('dialogue-voice',uid,{protocol,sessionId:sid,sdp:'fixture',speechSpeed:.85},f.deps);
+ assert.deepEqual(context.authored_dialogue,junoConfiguration);assert.deepEqual(voice.authored_dialogue,{asr_only:true,...junoConfiguration});
+ let originalPrompt;const prepare=f.deps.prepare;f.deps.prepare=async(...args)=>{const prepared=await prepare(...args);originalPrompt=prepared.instructions;return prepared;};
+ const reply=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),request=f.provider[0];
+ const policy={model:'gpt-6.1-sol',effort:'low',maxOutput:6000,verbosity:'low'};
+ assert.equal(request.model,policy.model);assert.deepEqual(request.reasoning,{effort:policy.effort});assert.equal(request.max_output_tokens,6000);assert.equal(request.text.verbosity,'low');
+ assert.equal(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,junoConfiguration);assert.equal(reply.owner.companionId,'juno');
+ assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:JUNO_AUTHORED_POLICY,policy,hint:null,speed:.85}));
+ const reservation=f.trace.find(row=>row.name==='reserve_model_spend').body;
+ assert.equal(reservation.p_model,policy.model);assert.deepEqual(reservation.p_policy,{version:JUNO_AUTHORED_POLICY,...policy,transport:protocol,synthesis_model:'gpt-realtime-2.1-mini'});
+ assert.equal(reservation.p_reserved_usd,spendReservation(Buffer.byteLength(JSON.stringify(request)),policy.model,policy.maxOutput));
+ const settled=f.trace.find(row=>row.name==='record_model_spend').body;assert.equal(settled.p_estimated_usd,usageEstimate({input_tokens:100,output_tokens:20},policy.model).estimated_usd);
+ assert.equal(reviewPolicy('session',f.deps.get).model,'gpt-6-luna');assert.equal(reviewPolicy('session',f.deps.get).effort,'high');
+ const audio=await handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:reply.owner,generation:reply.generation},f.deps);
+ assert.deepEqual(audio.manifest.owner,reply.owner);assert.equal(audio.manifest.textSha256,reply.textSha256);
+ assert.deepEqual(f.trace.find(row=>row.name==='authored_dialogue_synthesis_begin').body.p_settings,{model:'gpt-realtime-2.1-mini',verification_policy:FIDELITY_POLICY_VERSION});
+ const wrong=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),author=wrong.deps.author;
+ wrong.deps.author=async(...args)=>{const result=await author(...args);result.payload.model='gpt-6-luna';return result;};
+ await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),wrong.deps),error=>error.code==='DIALOGUE_OUTPUT_INVALID');assert.equal(wrong.trace.some(row=>row.name==='authored_dialogue_complete_text'),false);
+});
+test('legacy global authoring still uses the existing session policy for Juno, Mia and Alex',async()=>{
+ for(const companionId of ['juno','mia','alex']){
+  const f=fixture({session:{...session,companion_id:companionId}});f.config.COACH_MODEL='gpt-6-luna';f.config.COACH_REASONING='high';
+  const reply=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps);
+  assert.equal(reply.authored_dialogue,undefined);assert.equal(f.provider[0].model,'gpt-6-luna');assert.equal(f.provider[0].reasoning.effort,'high');
+  assert.deepEqual(f.trace.find(row=>row.name==='reserve_model_spend').body.p_policy,{version:AUTHORED_DIALOGUE_POLICY,...reviewPolicy('session',f.deps.get)});
+ }
+});
+test('disabling the rollout blocks new dispatch but still accepts owned cleanup after the session ends',async()=>{
+ const f=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),reply=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps);
+ const owned=f.deps.session;f.deps.session=async(...args)=>({...await owned(...args),status:'ended',ended_at:clock.server_now_utc});
+ delete f.config.JUNO_AUTHORED_DIALOGUE_ENABLED;delete f.config.JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED;f.trace.length=0;
+ const cancel=await handleAuthoredDialogue('dialogue-cancel',uid,{protocol,sessionId:sid,callEpoch:1,authorityGeneration:1,turnNonce:nonce,generation:1},f.deps);
+ assert.equal(cancel.cancelled,true);
+ const receipt=await handleAuthoredDialogue('dialogue-playback',uid,{protocol,owner:reply.owner,generation:reply.generation,receiptId:id(30),qualifiedUserEventIds:[currentId]},f.deps);
+ assert.equal(receipt.status,'recorded');assert.equal(f.trace.some(row=>row.name==='reserve_run'),false);assert.equal(f.trace.some(row=>row.name==='conversation_context_authorized'),false);
+ await assert.rejects(handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:reply.owner,generation:reply.generation},f.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');
+ f.deps.session=async()=>{throw Object.assign(Error('not owned'),{code:'SESSION_NOT_FOUND'});};
+ await assert.rejects(handleAuthoredDialogue('dialogue-cancel',uid,{protocol,sessionId:sid,callEpoch:1,authorityGeneration:1,turnNonce:nonce},f.deps),error=>error.code==='SESSION_NOT_FOUND');
+ await assert.rejects(handleAuthoredDialogue('dialogue-playback',uid,{protocol,owner:reply.owner,generation:reply.generation,receiptId:id(31),qualifiedUserEventIds:[]},f.deps),error=>error.code==='SESSION_NOT_FOUND');
+});
+test('a rollout revoked at a dispatch boundary cannot reach the author or reader provider',async()=>{
+ const author=scopedJuno(fixture({session:{...session,companion_id:'juno'}}));author.deps.onAuthorDispatch=()=>{delete author.config.JUNO_AUTHORED_DIALOGUE_ENABLED;};
+ await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),author.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');assert.deepEqual(author.provider,[]);
+ const reader=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),reply=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),reader.deps);
+ reader.deps.beforeSynthesisDispatch=async()=>{delete reader.config.JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED;};
+ await assert.rejects(handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:reply.owner,generation:reply.generation},reader.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');assert.equal(reader.trace.some(row=>row.name==='synthesize'),false);
 });
 test('context and ASR-only bootstrap expose no private checkpoint and preserve legacy manual wire',async()=>{
  const f=fixture();f.state.checkpoint={summary:'PRIVATE_SOURCE_SUMMARY',opaque:['PRIVATE_REASONING']};const context=await handleAuthoredDialogue('dialogue-context',uid,{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false},f.deps);
@@ -271,6 +350,57 @@ test('actual HTTP handler maps sanitized DB source revocation and keeps unknown 
 
 const deferred=()=>{let resolve;const promise=new Promise(accept=>{resolve=accept;});return{promise,resolve};};
 async function until(check){const deadline=Date.now()+2000;while(Date.now()<deadline){if(check())return;await new Promise(resolve=>setTimeout(resolve,1));}throw Error('Held stage did not arrive.');}
+function observed(promise){let settled=false;const result=promise.then(value=>({value}),error=>({error})).finally(()=>{settled=true;});return{result,get settled(){return settled;}};}
+test('parallel owned-session and authorization reads both finish before continuing and preserve session error priority',async()=>{
+ for(const [sessionMode,authorizationMode,expected] of [['error','error','SESSION_TEST_FAILURE'],['ended','error','SESSION_ENDED'],['active','error','AUTH_TEST_FAILURE'],['active','denied','ACCOUNT_NOT_ALLOWED'],['active','allowed',null]]){
+  const f=fixture(),sessionGate=deferred(),authorizationGate=deferred(),originalSession=f.deps.session,originalRpc=f.deps.rpc;
+  let sessionStarted=false,authorizationStarted=false,sessionFinished=false;
+  f.deps.session=async(...args)=>{sessionStarted=true;await sessionGate.promise;sessionFinished=true;if(sessionMode==='error')throw Object.assign(Error('session failed'),{code:'SESSION_TEST_FAILURE'});return{...await originalSession(...args),status:sessionMode==='ended'?'ended':'active'};};
+  f.deps.rpc=async(name,body)=>{if(name==='conversation_context_authorized'){authorizationStarted=true;await authorizationGate.promise;if(authorizationMode==='error')throw Object.assign(Error('authorization failed'),{code:'AUTH_TEST_FAILURE'});return authorizationMode==='allowed';}return originalRpc(name,body);};
+  const pending=observed(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps));
+  try{
+   await until(()=>sessionStarted&&authorizationStarted);assert.equal(pending.settled,false);assert.equal(f.provider.length,0);
+   sessionGate.resolve();await until(()=>sessionFinished);assert.equal(pending.settled,false,'an early session failure still waits for authorization');assert.equal(f.provider.length,0);assert.equal(f.trace.some(row=>row.name==='reserve_run'),false);
+   authorizationGate.resolve();const outcome=await pending.result;
+   if(expected){assert.equal(outcome.error?.code,expected);assert.equal(f.provider.length,0);assert.equal(f.trace.some(row=>row.name==='authored_dialogue_state'||row.name==='reserve_run'),false);}
+   else{assert.equal(outcome.error,undefined);assert.equal(f.provider.length,1);}
+  }finally{sessionGate.resolve();authorizationGate.resolve();await pending.result;}
+ }
+});
+test('parallel state and history await both results, preserve state validation priority and never author failed or cancelled inputs',async()=>{
+ for(const [stateMode,historyMode,expected] of [['error','error','STATE_TEST_FAILURE'],['malformed','error','DIALOGUE_RPC_INVALID'],['stale','error','MEMORY_CHANGED'],['valid','error','HISTORY_TEST_FAILURE'],['valid','valid',null],['cancelled','valid','DIALOGUE_CANCELLED']]){
+  const f=fixture(),stateGate=deferred(),historyGate=deferred(),originalRpc=f.deps.rpc,aborter=new AbortController();let stateStarted=false,historyStarted=false,historyFinished=false;
+  f.deps.rpc=async(name,body)=>{
+   if(name==='authored_dialogue_state'){stateStarted=true;await stateGate.promise;if(stateMode==='error')throw Object.assign(Error('state failed'),{code:'STATE_TEST_FAILURE'});if(stateMode==='malformed')return{};if(stateMode==='stale')return{...f.state,turn_generation:1};}
+   if(name==='authored_dialogue_history'){historyStarted=true;await historyGate.promise;historyFinished=true;if(historyMode==='error')throw Object.assign(Error('history failed'),{code:'HISTORY_TEST_FAILURE'});}
+   return originalRpc(name,body);
+  };
+  const pending=observed(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps,aborter.signal));
+  try{
+   await until(()=>stateStarted&&historyStarted);assert.equal(f.provider.length,0);
+   historyGate.resolve();await until(()=>historyFinished);assert.equal(pending.settled,false,'an early history failure still waits for state');assert.equal(f.trace.some(row=>row.name==='reserve_run'),false);
+   if(stateMode==='cancelled')aborter.abort();stateGate.resolve();const outcome=await pending.result;
+   if(expected){assert.equal(outcome.error?.code,expected);assert.equal(f.provider.length,0);assert.equal(f.trace.some(row=>row.name==='authored_dialogue_begin'||row.name==='reserve_run'),false);}
+   else{assert.equal(outcome.error,undefined);assert.equal(f.provider.length,1);assert(f.trace.some(row=>row.name==='authored_dialogue_dispatch'));assert(f.trace.some(row=>row.name==='authored_dialogue_complete_text'));}
+  }finally{stateGate.resolve();historyGate.resolve();await pending.result;}
+ }
+});
+test('parallel synthesis approval still blocks all reservation and reader work until both checks pass or cancellation is observed',async()=>{
+ for(const cancelled of [false,true]){
+  const f=fixture(),text=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),sessionGate=deferred(),authorizationGate=deferred(),originalSession=f.deps.session,originalRpc=f.deps.rpc,aborter=new AbortController();f.trace.length=0;
+  let sessionStarted=false,authorizationStarted=false,authorizationFinished=false;
+  f.deps.session=async(...args)=>{sessionStarted=true;await sessionGate.promise;return originalSession(...args);};
+  f.deps.rpc=async(name,body)=>{if(name==='conversation_context_authorized'){authorizationStarted=true;await authorizationGate.promise;authorizationFinished=true;}return originalRpc(name,body);};
+  const pending=observed(handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:text.owner,generation:text.generation},f.deps,aborter.signal));
+  try{
+   await until(()=>sessionStarted&&authorizationStarted);authorizationGate.resolve();await until(()=>authorizationFinished);
+   assert.equal(pending.settled,false);assert.equal(f.trace.some(row=>row.name==='reserve_run'||row.name==='synthesize'),false);
+   if(cancelled)aborter.abort();sessionGate.resolve();const outcome=await pending.result;
+   if(cancelled){assert.equal(outcome.error?.code,'DIALOGUE_CANCELLED');assert.equal(f.trace.some(row=>row.name==='reserve_run'||row.name==='synthesize'),false);}
+   else{assert.equal(outcome.error,undefined);assert(outcome.value.pcmBase64);assert(f.trace.some(row=>row.name==='authored_dialogue_dispatch'));assert(f.trace.some(row=>row.name==='authored_dialogue_publish'));}
+  }finally{sessionGate.resolve();authorizationGate.resolve();await pending.result;}
+ }
+});
 async function frame(reader){const chunk=await reader.read();assert.equal(chunk.done,false);const text=new TextDecoder().decode(chunk.value);assert(text.endsWith('\n'));return JSON.parse(text);}
 async function remainder(reader){const frames=[];while(true){const chunk=await reader.read();if(chunk.done)return frames;const text=new TextDecoder().decode(chunk.value);assert(text.endsWith('\n'));frames.push(...text.trimEnd().split('\n').map(line=>JSON.parse(line)));}}
 
@@ -343,13 +473,29 @@ test('server-ready diagnostics contain only fixed labels and the same numeric st
  }finally{console.info=prior;}
 });
 
+test('scoped Juno streams verified PCM with effective policy diagnostics and cannot warm a reader for another companion',async()=>{
+ const prior=console.info,logs=[];console.info=value=>logs.push(JSON.parse(value));
+ try{
+  const f=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),frames=await remainder(authoredDialogueStream(uid,turnBody(),f.deps).getReader());
+  assert.deepEqual(frames.map(row=>row.type),['text','audio','done']);assert.deepEqual(frames[0].result.authored_dialogue,junoConfiguration);
+  assert.equal(frames[1].result.manifest.textSha256,frames[0].result.textSha256);assert.equal(frames[1].result.manifest.transcriptVerification.status,'matched');
+  assert.deepEqual(logs[0],{kind:'authored_dialogue_server_ready',policy:JUNO_AUTHORED_POLICY,transport:protocol,author_model:'gpt-6.1-sol',synthesis_model:'gpt-realtime-2.1-mini',...frames[2].timings});
+  assert(!JSON.stringify(logs).includes(uid));assert(!JSON.stringify(logs).includes('prepared reply'));
+  const wrong=scopedJuno(fixture());let warmed=0;wrong.deps.prepareSynthesis=()=>{warmed++;throw Error('must not warm');};
+  const rejected=await remainder(authoredDialogueStream(uid,turnBody(),wrong.deps).getReader());assert.equal(rejected[0].error.code,'AUTHORED_DIALOGUE_DISABLED');assert.equal(warmed,0);assert.deepEqual(wrong.provider,[]);
+  const mismatch=scopedJuno(fixture({session:{...session,companion_id:'juno'},mismatch:true}));
+  const failed=await remainder(authoredDialogueStream(uid,turnBody(),mismatch.deps).getReader());assert.deepEqual(failed.map(row=>row.type),['text','error']);assert.equal(failed[1].error.code,'SYNTHESIS_TEXT_MISMATCH');
+  assert.equal(mismatch.trace.some(row=>row.name==='authored_dialogue_publish'),false);
+ }finally{console.info=prior;}
+});
+
 test('HTTP dialogue-response is routed as NDJSON after authentication, and unapproved users never start its stages',async()=>{
  const oldDeno=globalThis.Deno,oldFetch=globalThis.fetch,config={AUTHORED_DIALOGUE_ENABLED:'true',AUTHORED_DIALOGUE_FIDELITY_VERIFIED:'true',ACCESS_MODE:'public',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'local-private-key',OPENAI_API_KEY:'local-unused'};
  globalThis.Deno={env:{get:name=>config[name]}};
  try{for(const authorized of [false,true]){
-  const paths=[];globalThis.fetch=async url=>{const path=new URL(url).pathname;paths.push(path);if(path==='/auth/v1/user')return authorized?Response.json({id:uid,email:'owner@example.com',email_confirmed_at:clock.server_now_utc}):new Response('{}',{status:401});if(path==='/rest/v1/sessions')return Response.json([{...session,status:'ended'}]);throw Error('Unexpected external path');};
+  const paths=[];globalThis.fetch=async url=>{const path=new URL(url).pathname;paths.push(path);if(path==='/auth/v1/user')return authorized?Response.json({id:uid,email:'owner@example.com',email_confirmed_at:clock.server_now_utc}):new Response('{}',{status:401});if(path==='/rest/v1/sessions')return Response.json([{...session,status:'ended'}]);if(path==='/rest/v1/rpc/conversation_context_authorized')return Response.json(false);throw Error('Unexpected external path');};
   const result=await handler(new Request('https://project.supabase.co/functions/v1/coach/dialogue-response',{method:'POST',headers:{Origin:'https://example.com',Authorization:'Bearer fixture-user','content-type':'application/json'},body:JSON.stringify(turnBody())}));
   if(!authorized){assert.equal(result.status,401);assert.deepEqual(paths,['/auth/v1/user']);}
-  else{assert.equal(result.status,200);assert.match(result.headers.get('content-type'),/^application\/x-ndjson/);assert.equal(result.headers.get('cache-control'),'no-store, no-transform');assert.equal(result.headers.get('x-accel-buffering'),'no');const frames=(await result.text()).trimEnd().split('\n').map(JSON.parse);assert.deepEqual(frames.map(row=>row.type),['error']);assert.equal(frames[0].error.code,'SESSION_ENDED');assert.deepEqual(paths,['/auth/v1/user','/rest/v1/sessions']);}
+  else{assert.equal(result.status,200);assert.match(result.headers.get('content-type'),/^application\/x-ndjson/);assert.equal(result.headers.get('cache-control'),'no-store, no-transform');assert.equal(result.headers.get('x-accel-buffering'),'no');const frames=(await result.text()).trimEnd().split('\n').map(JSON.parse);assert.deepEqual(frames.map(row=>row.type),['error']);assert.equal(frames[0].error.code,'SESSION_ENDED');assert.deepEqual(paths,['/auth/v1/user','/rest/v1/sessions','/rest/v1/rpc/conversation_context_authorized']);}
  }}finally{globalThis.fetch=oldFetch;globalThis.Deno=oldDeno;}
 });

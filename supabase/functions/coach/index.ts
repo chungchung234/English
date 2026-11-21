@@ -1,4 +1,4 @@
-import { authoredDialogueCapability, authoredDialogueStream, handleAuthoredDialogue, type DialogueDependencies } from './authored-dialogue.ts';
+import { authoredDialogueStream, handleAuthoredDialogue, junoAuthoredVoiceConfiguration, type DialogueDependencies } from './authored-dialogue.ts';
 import { JUNO_VOICE_POLICY_VERSION, renderJunoVoiceInstructions } from './juno-voice.ts';
 import { MIA_ROLEPLAY_VERSION, MIA_ROLEPLAY_SCENARIO, MIA_ROLEPLAY_POLICY, MIA_CHECKPOINT_POLICY, MIA_REVIEW_POLICY, ALEX_COACH_POLICY, isMiaRoleplaySession, miaAnalysisSchema, validateMiaAnalysis, mergeMiaAnalyses } from './mia-roleplay.ts';
 import { weeklyLearningPlan } from './weekly.ts';
@@ -975,10 +975,14 @@ export async function handler(req: Request): Promise<Response> {
       return json(await drainPostCall({rpc:(name,body)=>rpc(env,name,body),memory:task=>prepareConversationMemory(env,task.user_id,{sessionId:task.session_id,companionId:task.companion_id}),review:task=>review(env,task.user_id,{sessionId:task.session_id},'session',task)}),200,cors);
     }
     const userId = await authenticate(req, env);
-    // Live conversation is direct WebRTC audio. The buffered author/reader
-    // endpoints remain compatible with in-flight older clients, but old secret
-    // flags must never opt a newly connected call into that slower transport.
-    if (endpoint === 'config') return json({ models: { voice: env.voice, coach: env.coach, checkpoint: env.checkpoint, analysis: env.analysis, embedding: env.embedding, transcription: 'gpt-realtime-whisper' }, policy: {version: POLICY_VERSION,session:reviewPolicy('session',envValue),weekly:reviewPolicy('weekly',envValue),checkpoint:reviewPolicy('checkpoint',envValue),dailyTextReservationUsd:1}, voice_transport: LIVE_VOICE_TRANSPORT, capabilities: {manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false}, companions: COMPANIONS }, 200, cors);
+    // Direct WebRTC remains the global default. Only the separately verified
+    // Juno rollout advertises an author/reader override; legacy flags keep
+    // older clients compatible without changing newly connected calls.
+    if (endpoint === 'config') {
+      const junoVoice = junoAuthoredVoiceConfiguration(envValue);
+      return json({ models: { voice: env.voice, coach: env.coach, checkpoint: env.checkpoint, analysis: env.analysis, embedding: env.embedding, transcription: 'gpt-realtime-whisper' }, policy: {version: POLICY_VERSION,session:reviewPolicy('session',envValue),weekly:reviewPolicy('weekly',envValue),checkpoint:reviewPolicy('checkpoint',envValue),dailyTextReservationUsd:1}, voice_transport: LIVE_VOICE_TRANSPORT, capabilities: {manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false},
+        ...(junoVoice ? { companion_voice: { juno: junoVoice } } : {}), companions: COMPANIONS }, 200, cors);
+    }
     const body = await readBody(req);
     if (endpoint === 'dialogue-response') return new Response(authoredDialogueStream(userId, body, authoredDependencies(env), req.signal), { headers: { ...cors, 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' } });
     let result: unknown;

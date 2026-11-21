@@ -64,7 +64,7 @@ async function budgetLayout(page){
  }
  await page.evaluate(()=>{for(const{node,inline}of window.fixture.budgetFonts)node.style.fontSize=inline;});await page.setViewportSize(originalViewport);
 }
-async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0}={}){
+async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0,keyedJuno=false}={}){
  const context=await browser.newContext({permissions:['microphone'],viewport:{width:390,height:844},reducedMotion:'reduce'});
  await context.addInitScript(({speech,speechRate,holdPolicy,instructions,weak,failPrune})=>{
   window.fixture={nodes:[],pcmEvents:[],detectors:[],messages:[],holdPolicy,instructions,weak,failPrune,nodeErrors:[],moduleErrors:[],audioContexts:[]};
@@ -94,7 +94,10 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
  await page.route(project+'/**',async route=>{const request=route.request(),url=new URL(request.url()),body=request.postData()?request.postDataJSON():{};let data=[];
   try{
    if(url.pathname==='/auth/v1/user')data={id:uid};else if(url.pathname==='/auth/v1/settings')data={external:{google:false,kakao:false}};
-   else if(url.pathname.endsWith('/coach/config'))data={capabilities:{manual_turns_v1:true,authored_dialogue_v1:true,authored_dialogue_stream_v1:true}};
+   else if(url.pathname.endsWith('/coach/config'))data=keyedJuno
+    ?{voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false},companion_voice:{juno:{transport:'authored_dialogue_v1',streamed:true,policy_version:'2026-11-22-juno-authored-v1',author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini'}}}
+    :{capabilities:{manual_turns_v1:true,authored_dialogue_v1:true,authored_dialogue_stream_v1:true}};
+   else if(url.pathname.endsWith('/coach/voice'))throw Error('Selected authored calls must not silently fall back to direct realtime.');
    else if(url.pathname.endsWith('/coach/memory'))data={memories:[]};else if(url.pathname.endsWith('/coach/memory-prepare'))data={status:'unavailable'};
    else if(url.pathname.endsWith('/coach/dialogue-context')){contexts.push(body);if(body.reset&&recovery.failures>0){recovery.failures--;return route.fulfill({status:503,json:{error:{code:'UPSTREAM_UNAVAILABLE',message:'Synthetic authority refresh failure.'}}});}if(body.reset&&recovery.holdNext){recovery.holdNext=false;await new Promise(resolve=>{recovery.release=resolve;});}if(body.omitLearningContext){authorityGeneration++;memoryRevision=null;}data={protocol,callEpoch:body.callEpoch,authorityGeneration,generation,memoryRevision,memoryMode:body.omitLearningContext?'omitted':'included',companionId:sessions[0].companion_id};}
    else if(url.pathname.endsWith('/coach/dialogue-voice')){assert.equal(body.protocol,protocol);data={sdp:'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n',voice_instructions:instructions,opening_instructions:instructions,memory_revision:null,voice_policy_version:'asr-fixture',audio_policy:{turn_control:'manual_turns_v1',turn_detection:policy,expected_noise_reduction:'far_field',microphone_mode:'unknown'}};}
@@ -129,6 +132,7 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
   await page.evaluate(async row=>{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('loop-outbox-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('pending',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});try{await new Promise((resolve,reject)=>{const tx=db.transaction('pending','readwrite');tx.objectStore('pending').put(row);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}finally{db.close();}window.dispatchEvent(new Event('online'));},row);
   await eventually(()=>oldQueue.requests===1,'older session append is held before current call');
  }
+ if(keyedJuno)await page.locator('[data-companion="juno"]').click();
  await page.locator('#start-call').click();
  const emit=event=>page.evaluate(event=>window.fixture.peer.emit(event),event),local=()=>page.evaluate(()=>window.feedLocalAudio());
  const input=async(id,transcript,failed=false)=>{await emit({type:'input_audio_buffer.speech_stopped',item_id:id});await emit({type:'input_audio_buffer.committed',item_id:id});await emit(failed?{type:'conversation.item.input_audio_transcription.failed',item_id:id,error:{code:'fixture_failure'}}:{type:'conversation.item.input_audio_transcription.completed',item_id:id,transcript});};
@@ -146,13 +150,14 @@ const html=await readFile(path.join(directory,'dist/index.html'),'utf8');script=
 assert(script);assert.equal(createHash('sha256').update(await readFile(path.join(directory,'dist',script[1]))).digest('base64'),script[2]);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
  await mkdir('test-results',{recursive:true});
- const f=await setup({holdPolicy:true,holdRaw:true,holdOld:true,failPrune:1});
+ const f=await setup({holdPolicy:true,holdRaw:true,holdOld:true,failPrune:1,keyedJuno:true});
  await eventually(()=>f.page.evaluate(()=>!!window.fixture.releasePolicy),'policy command sent');assert.equal(f.turns.length,0);assert.equal(await f.page.locator('#call-timer').textContent(),'00:00');
  await f.page.evaluate(()=>window.fixture.releasePolicy());try{await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.some(event=>event.kind==='started')),'native authored PCM starts');}catch(error){console.error(JSON.stringify({turns:f.turns,syntheses:f.syntheses,cancels:f.cancels,contexts:f.contexts,errors:f.errors,routeErrors:f.routeErrors,diagnostics:f.diagnostics,consoleErrors:f.consoleErrors,view:await f.page.evaluate(()=>({status:document.getElementById('call-status').textContent,notice:document.getElementById('notice').textContent,events:window.fixture.pcmEvents,messages:window.fixture.messages,contexts:window.fixture.audioContexts.map(context=>context.state),nodeErrors:window.fixture.nodeErrors,moduleErrors:window.fixture.moduleErrors,body:document.body.dataset}))},null,2));throw error;}
+ assert.equal(f.sessions[0].companion_id,'juno');assert.equal(await f.page.evaluate(()=>window.fixture.nodes.some(node=>node instanceof AudioWorkletNode)),true,'Juno scoped routing uses the native verified PCM worklet');
  assert.equal(f.turns.length,1);assert.equal(f.turns[0].purpose,'startup');assert.deepEqual(f.turns[0].currentUserEventIds,[]);
  assert.equal(f.responses.length,1,'startup uses one combined response HTTP request');assert.equal(f.oldQueue.requests,1);assert.equal(f.oldQueue.acknowledged,false,'startup never joins the unrelated held append ACK');
  assert.equal(await f.page.evaluate(()=>window.fixture.messages.filter(event=>event.type==='response.create').length),0);assert.equal(await f.page.evaluate(()=>document.getElementById('remote-audio').srcObject),null);
- results.push({case:'policy-ACK and streamed startup bypass unrelated pending save',passed:true});
+ results.push({case:'Juno scoped transport overrides global realtime, native PCM respects policy ACK and bypasses unrelated pending save',passed:true});
  await f.emit({type:'input_audio_buffer.speech_started',item_id:'noise'});await f.local();await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.some(event=>event.kind==='pause_applied')),'qualified candidate pauses');
  const before=await f.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='pause_applied').at(-1).cursor);
  await f.input('noise','');await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.some(event=>event.kind==='resume_applied')),'empty ASR resumes same PCM');
@@ -181,7 +186,13 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
  await Promise.all([f.page.waitForEvent('domcontentloaded'),f.page.evaluate(project=>{sessionStorage.setItem('authored-auth-close-count','0');window.fixture.trackAuthClose=true;localStorage.removeItem('loop.auth:'+project);const channel=new BroadcastChannel('loop.auth:'+project);channel.postMessage({event:'SIGNED_OUT',session:null});setTimeout(()=>channel.close(),1000);},project)]);
  assert(Number(await f.page.evaluate(()=>sessionStorage.getItem('authored-auth-close-count')))>=1,'account transition closes native playback before reload');
  results.push({case:'real SDK cross-tab signout closes owned audio before reload',passed:true});await f.context.close();
- const bad=await setup({badManifest:true,recoveryFailures:1});await eventually(async()=>await bad.page.locator('#manual-reply').textContent()==='대화 다시 연결','manifest mismatch recovery');assert.equal(await bad.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='started').length),0);assert.equal(bad.reports.length,0);
+ const switched=await setup({keyedJuno:true,holdPolicy:true});await eventually(()=>switched.page.evaluate(()=>!!window.fixture.releasePolicy),'Juno policy acknowledgement is held while connecting');
+ assert.equal(switched.sessions[0].companion_id,'juno');
+ await switched.page.locator('#cancel-connection').click();await switched.page.locator('[data-companion="mia"]').click();
+ await switched.page.evaluate(()=>window.fixture.releasePolicy());await new Promise(resolve=>setTimeout(resolve,250));
+ assert.equal(switched.turns.length,0,'late Juno policy ACK cannot start a reply after switching to Mia');assert.equal(await switched.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='started').length),0);assert.equal(await switched.page.locator('[data-companion="mia"]').getAttribute('aria-pressed'),'true');
+ await eventually(()=>switched.sessions[0].status==='ended','cancelled Juno session is closed');assert.deepEqual(switched.errors,[]);assert.deepEqual(switched.routeErrors,[]);await switched.context.close();results.push({case:'cancelled Juno connection and card switch ignore late authored completion',passed:true});
+ const bad=await setup({badManifest:true,recoveryFailures:1,keyedJuno:true});await eventually(async()=>await bad.page.locator('#manual-reply').textContent()==='대화 다시 연결','manifest mismatch recovery');assert.equal(await bad.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='started').length),0);assert.equal(bad.reports.length,0);
  const failureCopy='답변을 준비하지 못했어요. 대화를 다시 연결하거나 통화를 마쳐 주세요.';
  assert.equal(await bad.page.locator('#notice .notice-message').textContent(),failureCopy);
  await bad.page.locator('#manual-reply').click();await eventually(async()=>bad.contexts.length===2&&!await bad.page.locator('#manual-reply').isDisabled(),'failed authority refresh settles');

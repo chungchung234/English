@@ -9,7 +9,9 @@ import { createPreparedRealtimeReader, createRealtimeReader, FIDELITY_POLICY_VER
 
 export const AUTHORED_DIALOGUE_PROTOCOL = 'authored_dialogue_v1';
 export const AUTHORED_DIALOGUE_POLICY = '2026-11-14-authored-dialogue-v1';
+export const JUNO_AUTHORED_POLICY = '2026-11-22-juno-authored-v1';
 const protocol = AUTHORED_DIALOGUE_PROTOCOL;
+const junoAuthorPolicy = Object.freeze({ model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, verbosity: 'low' as const });
 type Data = Record<string, any>;
 export type DialogueSession = { id: string; user_id: string; companion_id: CompanionId; scenario: string; status: 'active' | 'ended'; ended_at: string | null; created_at?: string | null; time_zone?: string | null };
 export type PlaybackOwner = { scope: string; sessionId: string; companionId: CompanionId; callEpoch: number; turnNonce: string; turnId: string; assistantEventId: string; authorityGeneration: number; expectedMemoryRevision: number | null; playbackEpoch: number };
@@ -38,7 +40,26 @@ function revision(value: unknown): number | null { return value === null ? null 
 function ids(value: unknown): string[] { if (!Array.isArray(value) || value.length > 3000 || value.some(id => typeof id !== 'string' || !uuidPattern.test(id)) || new Set(value.map(id => id.toLowerCase())).size !== value.length) throw invalid(); return value.map(id => id.toLowerCase()); }
 function omitted(value: unknown): boolean { if (typeof value !== 'boolean') throw invalid(); return value; }
 function reservationCeiling(get: DialogueDependencies['get']): number | null { const n = Number(get('AUTHORED_SYNTHESIS_MAX_RESERVATION_USD') ?? 1); return Number.isFinite(n) && n > 0 && n <= 1 ? n : null; }
-export function authoredDialogueCapability(get: DialogueDependencies['get']): boolean { return get('AUTHORED_DIALOGUE_ENABLED') === 'true' && get('AUTHORED_DIALOGUE_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null; }
+export function junoAuthoredDialogueCapability(get: DialogueDependencies['get']): boolean {
+  return get('JUNO_AUTHORED_DIALOGUE_ENABLED') === 'true' && get('JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null;
+}
+export function authoredDialogueCapability(get: DialogueDependencies['get'], companionId?: CompanionId): boolean {
+  return (get('AUTHORED_DIALOGUE_ENABLED') === 'true' && get('AUTHORED_DIALOGUE_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null) ||
+    (companionId === 'juno' && junoAuthoredDialogueCapability(get));
+}
+export function junoAuthoredVoiceConfiguration(get: DialogueDependencies['get']) {
+  return junoAuthoredDialogueCapability(get) ? { transport: protocol, streamed: true, policy_version: JUNO_AUTHORED_POLICY,
+    author_model: junoAuthorPolicy.model, author_reasoning: junoAuthorPolicy.effort, synthesis_model: SYNTHESIS_MODEL } : undefined;
+}
+function requireAuthoredCapability(get: DialogueDependencies['get'], companionId?: CompanionId) {
+  if (!(companionId === undefined ? authoredDialogueCapability(get) || junoAuthoredDialogueCapability(get) : authoredDialogueCapability(get, companionId))) {
+    throw new AppError(409, 'AUTHORED_DIALOGUE_DISABLED', 'This conversation option is not available.');
+  }
+}
+function authoredRuntime(session: DialogueSession, get: DialogueDependencies['get']) {
+  const configuration = session.companion_id === 'juno' ? junoAuthoredVoiceConfiguration(get) : undefined;
+  return { configuration, policy: configuration ? junoAuthorPolicy : reviewPolicy('session', get), version: configuration ? JUNO_AUTHORED_POLICY : AUTHORED_DIALOGUE_POLICY };
+}
 const scopeOf = (deps: DialogueDependencies, userId: string) => deps.supabase.replace(/\/$/, '') + '|' + userId;
 function ownerOf(value: unknown, deps: DialogueDependencies, userId: string): PlaybackOwner {
   const item = data(value); allowKeys(item, ['scope', 'sessionId', 'companionId', 'callEpoch', 'turnNonce', 'turnId', 'assistantEventId', 'authorityGeneration', 'expectedMemoryRevision', 'playbackEpoch']);
@@ -54,9 +75,17 @@ function stateOf(raw: any): Data {
 function turnOf(raw: any): Data { const turn = data(raw?.turn); if (!uuidPattern.test(turn.id) || !uuidPattern.test(turn.assistant_event_id) || !Number.isSafeInteger(turn.turn_generation) || turn.turn_generation < 1) throw rpcInvalid(); return turn; }
 function tuple(userId: string, owner: PlaybackOwner, generation: number): Data { return { p_user_id: userId, p_turn_id: owner.turnId, p_call_epoch: owner.callEpoch, p_authority_generation: owner.authorityGeneration, p_turn_generation: generation }; }
 async function approved(deps: DialogueDependencies, userId: string, sessionId: string) {
-  const session = await deps.session(userId, sessionId);
+  // Both reads independently enforce the same owned-session scope. Wait for
+  // both and retain the original session-before-authorization error priority.
+  const [sessionRead, authorizationRead] = await Promise.allSettled([
+    deps.session(userId, sessionId),
+    deps.rpc('conversation_context_authorized', { p_user_id: userId, p_session_id: sessionId }),
+  ]);
+  if (sessionRead.status === 'rejected') throw sessionRead.reason;
+  const session = sessionRead.value;
   if (session.status !== 'active') throw new AppError(409, 'SESSION_ENDED', 'This call has ended.');
-  if (await deps.rpc('conversation_context_authorized', { p_user_id: userId, p_session_id: sessionId }) !== true) throw new AppError(403, 'ACCOUNT_NOT_ALLOWED', 'This conversation is no longer available.');
+  if (authorizationRead.status === 'rejected') throw authorizationRead.reason;
+  if (authorizationRead.value !== true) throw new AppError(403, 'ACCOUNT_NOT_ALLOWED', 'This conversation is no longer available.');
   return session;
 }
 async function reserve(deps: DialogueDependencies, userId: string, sessionId: string, kind: string, key: string, allowCompleted = false): Promise<Run> {
@@ -144,10 +173,11 @@ function publicContext(raw: any, session: DialogueSession): Data {
 function makeOwner(turn: Data, deps: DialogueDependencies, userId: string): PlaybackOwner {
   return ownerOf({ scope: scopeOf(deps, userId), sessionId: turn.session_id, companionId: turn.companion_id, callEpoch: turn.call_epoch, turnNonce: turn.turn_nonce, turnId: turn.id ?? turn.turn_id, assistantEventId: turn.assistant_event_id, authorityGeneration: turn.authority_generation, expectedMemoryRevision: turn.memory_revision, playbackEpoch: turn.playback_epoch }, deps, userId);
 }
-async function publicTurn(raw: any, deps: DialogueDependencies, userId: string): Promise<Data> {
+async function publicTurn(raw: any, deps: DialogueDependencies, userId: string, configuration?: ReturnType<typeof junoAuthoredVoiceConfiguration>): Promise<Data> {
   const turn = turnOf(raw), event = data(raw?.assistant_event), text = event.text;
   if (!['text_complete', 'synthesizing', 'published', 'played'].includes(turn.status) || typeof text !== 'string' || !text.trim() || event.id !== turn.assistant_event_id || event.session_id !== turn.session_id || event.speaker !== 'assistant' || typeof event.event_key !== 'string' || !event.event_key.trim() || !Number.isFinite(Date.parse(event.timestamp)) || turn.written_text_sha256 !== await textDigest(text)) throw rpcInvalid();
   return { protocol, owner: makeOwner(turn, deps, userId), generation: turn.turn_generation, text, textSha256: turn.written_text_sha256,
+    ...(configuration ? { authored_dialogue: configuration } : {}),
     assistantEvent: { id: event.id, event_key: event.event_key, session_id: event.session_id, speaker: 'assistant', text, occurred_at: event.timestamp, storage: 'server' } };
 }
 const discardedReasons = ['stale_authority', 'stale_revision', 'cancelled', 'source_changed', 'session_ended', 'session_missing', 'source_missing'];
@@ -182,19 +212,25 @@ function acceptedSnapshot(raw: unknown, sessionId: string, currentIds: string[],
 export async function handleAuthoredDialogue(endpoint: string, userId: string, body: Data, deps: DialogueDependencies, signal?: AbortSignal): Promise<Data> {
   if (body.protocol !== protocol) throw invalid();
   const notAborted = () => { if (signal?.aborted) throw new AppError(409, 'DIALOGUE_CANCELLED', 'This conversation response was stopped.'); };
-  if (!authoredDialogueCapability(deps.get)) throw new AppError(409, 'AUTHORED_DIALOGUE_DISABLED', 'This conversation option is not available.');
+  // Cleanup receipts remain available after a rollout is disabled. Their
+  // existing owner/session/database checks still govern what can be recorded.
+  if (!['dialogue-cancel', 'dialogue-playback'].includes(endpoint)) requireAuthoredCapability(deps.get);
   if (endpoint === 'dialogue-voice') {
-    allowKeys(body, ['protocol', 'sessionId', 'sdp', 'speechSpeed']); await approved(deps, userId, requireUuid(body.sessionId));
+    allowKeys(body, ['protocol', 'sessionId', 'sdp', 'speechSpeed']); const session = await approved(deps, userId, requireUuid(body.sessionId));
+    requireAuthoredCapability(deps.get, session.companion_id);
+    const runtime = authoredRuntime(session, deps.get);
     const result = await deps.bootstrapVoice(userId, { sessionId: body.sessionId, sdp: body.sdp, speechSpeed: requireSpeechSpeed(body.speechSpeed), omitLearningContext: true, turnControl: 'manual_turns_v1' });
-    return { ...result, protocol, authored_dialogue: { asr_only: true } };
+    return { ...result, protocol, authored_dialogue: { asr_only: true, ...runtime.configuration } };
   }
   if (endpoint === 'dialogue-context') {
     allowKeys(body, ['protocol', 'sessionId', 'callEpoch', 'omitLearningContext', 'reset']); const sessionId = requireUuid(body.sessionId), session = await approved(deps, userId, sessionId);
+    requireAuthoredCapability(deps.get, session.companion_id);
     const miaRoleplay = isMiaRoleplaySession(session), omitMemory = omitted(body.omitLearningContext) || miaRoleplay;
     const raw = await deps.rpc('authored_dialogue_context', { p_user_id: userId, p_session_id: sessionId, p_omit_memory: omitMemory, p_call_epoch: integer(body.callEpoch, 1), p_reset: body.reset === undefined ? false : omitted(body.reset) });
     const context = publicContext(raw, session);
     if (miaRoleplay && context.memoryMode !== 'omitted') throw rpcInvalid();
-    return context;
+    const configuration = authoredRuntime(session, deps.get).configuration;
+    return { ...context, ...(configuration ? { authored_dialogue: configuration } : {}) };
   }
   if (endpoint === 'dialogue-cancel') {
     allowKeys(body, ['protocol', 'sessionId', 'callEpoch', 'authorityGeneration', 'turnNonce', 'generation', 'reason']);
@@ -215,6 +251,7 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
   }
   if (endpoint === 'dialogue-synthesis') {
     allowKeys(body, ['protocol', 'owner', 'generation']); const owner = ownerOf(body.owner, deps, userId), generation = integer(body.generation); const session = await approved(deps, userId, owner.sessionId);
+    requireAuthoredCapability(deps.get, session.companion_id);
     if (session.companion_id !== owner.companionId || (isMiaRoleplaySession(session) && owner.expectedMemoryRevision !== null)) throw invalid(); notAborted(); let run: Run | null = null, accounted = false;
     try {
       run = await reserve(deps, userId, session.id, 'dialogue_synthesis', 'dialogue-synthesis:' + owner.turnId + ':' + generation);
@@ -229,11 +266,13 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
       // A request-owned reader may have connected while the author ran. Its
       // readiness is resolved before the final cost/source dispatch boundary.
       await deps.beforeSynthesisDispatch?.({ nonce: owner.turnNonce, voice, speed, key: deps.key, signal });
+      requireAuthoredCapability(deps.get, session.companion_id);
       await cost(deps, run, SYNTHESIS_MODEL, { ...settings, pricing_policy: 'realtime-mini-text-input-audio-output-v1' }, reservation);
       notAborted();
       if (await deps.rpc('authored_dialogue_dispatch', { p_user_id: userId, p_session_id: session.id, p_call_epoch: owner.callEpoch, p_authority_generation: owner.authorityGeneration, p_expected_generation: generation,
         p_expected_memory_revision: owner.expectedMemoryRevision, p_turn_nonce: owner.turnNonce, p_turn_id: owner.turnId, p_stage: 'dialogue_synthesis', p_job_id: run.job_id, p_lease_token: run.lease_token, p_source_event_digests: data(turn.source_manifest).event_digests }) !== true) throw rpcInvalid();
       notAborted();
+      requireAuthoredCapability(deps.get, session.companion_id);
       const capture = await (deps.synthesize ?? createRealtimeReader())({ text, nonce: owner.turnNonce, voice, speed, key: deps.key, signal });
       const settlement = synthesisUsage(capture.usage);
       await account(deps, run, settlement.usage, settlement.estimatedUsd, settlement.estimatedUsd !== null && settlement.estimatedUsd > reservation ? 'reservation_exceeded' : 'generated_audio'); accounted = true;
@@ -251,6 +290,7 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
   if (endpoint !== 'dialogue-turn') throw new AppError(404, 'NOT_FOUND', 'This endpoint was not found.');
   allowKeys(body, ['protocol', 'sessionId', 'callEpoch', 'authorityGeneration', 'turnNonce', 'expectedGeneration', 'playbackEpoch', 'purpose', 'hint', 'currentUserEventIds', 'acceptedHistoryEventIds', 'expectedMemoryRevision', 'omitLearningContext', 'speechSpeed', 'pendingPlaybackReports']);
   const sessionId = requireUuid(body.sessionId), session = await approved(deps, userId, sessionId), callEpoch = integer(body.callEpoch, 1), authorityGeneration = integer(body.authorityGeneration, 1), expectedGeneration = integer(body.expectedGeneration), turnNonce = requireUuid(body.turnNonce), playbackEpoch = integer(body.playbackEpoch), isOmitted = omitted(body.omitLearningContext) || isMiaRoleplaySession(session), expectedRevision = revision(body.expectedMemoryRevision), speed = requireSpeechSpeed(body.speechSpeed);
+  requireAuthoredCapability(deps.get, session.companion_id);
   const roleplayPolicy = isMiaRoleplaySession(session) ? { roleplay_version: MIA_ROLEPLAY_VERSION } : {};
   const currentIds = ids(body.currentUserEventIds), historyIds = ids(body.acceptedHistoryEventIds);
   if (!['startup', 'reply', 'hint'].includes(body.purpose) || body.purpose === 'reply' && !currentIds.length || body.purpose !== 'reply' && currentIds.length || body.purpose === 'hint' && body.hint !== 'next_sentence' || body.purpose !== 'hint' && body.hint !== undefined || currentIds.some(id => historyIds.includes(id)) || isOmitted !== (expectedRevision === null)) throw invalid();
@@ -263,13 +303,23 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
       const report = data(body.pendingPlaybackReports[i]); playbackAck(acknowledged.results[i], ownerOf(report.owner, deps, userId), report.generation, report.receiptId, deps, userId);
     }
   }
-  const rawState = await deps.rpc('authored_dialogue_state', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: expectedGeneration, p_expected_memory_revision: expectedRevision, p_turn_nonce: turnNonce }), state = stateOf(rawState);
+  // Each RPC validates owned active authority and the requested generation.
+  // Neither read uses the other's result; final begin/dispatch guards still
+  // recheck their sources. Preserve state errors before history errors.
+  const [stateRead, historyRead] = await Promise.allSettled([
+    deps.rpc('authored_dialogue_state', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: expectedGeneration, p_expected_memory_revision: expectedRevision, p_turn_nonce: turnNonce }),
+    deps.rpc('authored_dialogue_history', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: expectedGeneration, p_current_user_ids: currentIds, p_history_ids: historyIds, p_expected_memory_revision: expectedRevision }),
+  ]);
+  if (stateRead.status === 'rejected') throw stateRead.reason;
+  const rawState = stateRead.value, state = stateOf(rawState);
   if (state.authority_generation !== authorityGeneration || state.turn_generation !== expectedGeneration || state.memory_revision !== expectedRevision) throw new AppError(409, 'MEMORY_CHANGED', 'The conversation context changed. Please retry.');
-  const snapshot = acceptedSnapshot(await deps.rpc('authored_dialogue_history', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: expectedGeneration, p_current_user_ids: currentIds, p_history_ids: historyIds, p_expected_memory_revision: expectedRevision }), sessionId, currentIds, historyIds);
+  if (historyRead.status === 'rejected') throw historyRead.reason;
+  const snapshot = acceptedSnapshot(historyRead.value, sessionId, currentIds, historyIds);
   const { history, current } = snapshot;
   const sourceDigests = (events: TranscriptEvent[]) => Object.fromEntries(events.map(event => [event.id, snapshot.digests[event.id]]));
   const dispatch = async (run: Run, stage: string, turn: Data | null, digests: Data) => {
     notAborted();
+    requireAuthoredCapability(deps.get, session.companion_id);
     if (await deps.rpc('authored_dialogue_dispatch', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: turn?.turn_generation ?? expectedGeneration,
       p_expected_memory_revision: expectedRevision, p_turn_nonce: turnNonce, p_turn_id: turn?.id ?? null, p_stage: stage, p_job_id: run.job_id, p_lease_token: run.lease_token, p_source_event_digests: digests }) !== true) throw rpcInvalid();
     notAborted();
@@ -299,12 +349,13 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
   }, storeCheckpoint);
   notAborted();
   const prepared = await deps.prepare(userId, session, isOmitted, body.purpose, compact.checkpoint);
-  const policy = reviewPolicy('session', deps.get), policyFingerprint = await fingerprint({ version: AUTHORED_DIALOGUE_POLICY, policy, hint: body.hint ?? null, speed, ...roleplayPolicy });
+  const runtime = authoredRuntime(session, deps.get), policy = runtime.policy;
+  const policyFingerprint = await fingerprint({ version: runtime.version, policy, hint: body.hint ?? null, speed, ...roleplayPolicy });
   const begun = await deps.rpc('authored_dialogue_begin', { p_user_id: userId, p_session_id: sessionId, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_expected_generation: expectedGeneration, p_turn_nonce: turnNonce, p_purpose: body.purpose, p_hint: body.hint ?? null,
     p_current_user_ids: currentIds, p_history_ids: historyIds, p_expected_memory_revision: expectedRevision, p_playback_epoch: playbackEpoch, p_context: prepared.context, p_opening: prepared.opening, p_policy_fingerprint: policyFingerprint,
     p_pending_playbacks: pending, p_speech_speed: speed, p_checkpoint_covered_ids: compact.checkpoint?.covered_ids ?? [], p_source_event_digests: snapshot.digests });
   const turn = turnOf(begun);
-  if (turn.status !== 'reserved') return publicTurn(begun, deps, userId);
+  if (turn.status !== 'reserved') return publicTurn(begun, deps, userId, runtime.configuration);
   let run: Run | null = null, accounted = false;
   try {
     run = await reserve(deps, userId, sessionId, 'dialogue', 'dialogue:' + (turn.id ?? turn.turn_id));
@@ -313,12 +364,14 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
       : '\nFor this response only: The caller requested an English next sentence for the current conversation. Give the useful expression directly.' : '');
     const modelInput = authoringRequest(instructions, [...compact.events, ...current], {}, policy, turnNonce, body.purpose);
     const reservation = spendReservation(bytes(JSON.stringify(modelInput)), policy.model, policy.maxOutput);
-    await cost(deps, run, policy.model, { version: AUTHORED_DIALOGUE_POLICY, ...policy }, reservation);
+    await cost(deps, run, policy.model, { version: runtime.version, ...policy,
+      ...(runtime.configuration ? { transport: protocol, synthesis_model: SYNTHESIS_MODEL } : {}) }, reservation);
     await prepared.verify();
     await dispatch(run, 'dialogue', turn, snapshot.digests);
     notAborted();
     deps.onAuthorDispatch?.({ nonce: turnNonce, voice: companionProfile(session.companion_id).voice, speed, key: deps.key, signal });
     notAborted();
+    requireAuthoredCapability(deps.get, session.companion_id);
     let result: TextProviderResult;
     try { result = await (deps.author ?? ((request, requestSignal) => defaultAuthor(deps, request, requestSignal)))(modelInput, signal); }
     catch (error) { await account(deps, run, null, null, 'transport_unknown'); accounted = true; throw error; }
@@ -328,7 +381,7 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
     notAborted();
     const output = authoredOutput(result.payload, policy.model, turnNonce, body.purpose); await prepared.verify(); notAborted();
     const completed = await deps.rpc('authored_dialogue_complete_text', { p_user_id: userId, p_turn_id: turn.id ?? turn.turn_id, p_call_epoch: callEpoch, p_authority_generation: authorityGeneration, p_turn_generation: turn.turn_generation, p_job_id: run.job_id, p_lease_token: run.lease_token, p_text: output.text, p_opaque_output: null });
-    return publicTurn(completed, deps, userId);
+    return publicTurn(completed, deps, userId, runtime.configuration);
   } catch (error) { if (run && !accounted) try { await account(deps, run, null, null, 'transport_unknown'); } catch { /* no reservation may exist */ } await fail(deps, run, error); throw error; }
 }
 
@@ -337,7 +390,7 @@ export async function handleAuthoredDialogue(endpoint: string, userId: string, b
 // unchanged synthesis handler's spend/source/lexical/closed-socket checks.
 export function authoredDialogueStream(userId: string, body: Data, deps: DialogueDependencies, signal?: AbortSignal): ReadableStream<Uint8Array> {
   if (body.protocol !== protocol) throw invalid();
-  if (!authoredDialogueCapability(deps.get)) throw new AppError(409, 'AUTHORED_DIALOGUE_DISABLED', 'This conversation option is not available.');
+  requireAuthoredCapability(deps.get);
   const aborter = new AbortController(), combined = signal ? AbortSignal.any([signal, aborter.signal]) : aborter.signal;
   const encoder = new TextEncoder(), started = performance.now();
   let prepared: PreparedSpeech | null = null, cancelled = false;
@@ -376,7 +429,8 @@ export function authoredDialogueStream(userId: string, body: Data, deps: Dialogu
           emit({ type: 'audio', result: audio });
           const totalMs = elapsed(), timings = { totalMs, authorMs, synthesisMs: Math.max(0, totalMs - synthesisStart) };
           emit({ type: 'done', timings });
-          try { console.info(JSON.stringify({ kind: 'authored_dialogue_server_ready', policy: AUTHORED_DIALOGUE_POLICY, ...timings })); } catch { /* optional numeric diagnostics cannot alter playback availability */ }
+          try { console.info(JSON.stringify({ kind: 'authored_dialogue_server_ready', policy: text.authored_dialogue?.policy_version ?? AUTHORED_DIALOGUE_POLICY,
+            ...(text.authored_dialogue ? { transport: text.authored_dialogue.transport, author_model: text.authored_dialogue.author_model, synthesis_model: text.authored_dialogue.synthesis_model } : {}), ...timings })); } catch { /* optional numeric diagnostics cannot alter playback availability */ }
         } catch (error) {
           if (!cancelled && !combined.aborted) {
             const code = error instanceof AppError && /^[A-Z][A-Z_0-9]{0,63}$/.test(error.code) ? error.code : 'DIALOGUE_UNAVAILABLE';

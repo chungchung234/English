@@ -29,8 +29,6 @@ const viewpoints = {
       reason: 'It gives me something unexpected to react to.', flexibility: 'Simple, elegant work can have its own surprise; oddness is not automatically better.' },
     { topic: 'music', preference: 'A small unexpected sound in a familiar kind of song can win me over.',
       reason: 'I like the moment when an ordinary pattern suddenly goes somewhere else.', flexibility: 'Sometimes a straightforward tune is exactly what the moment needs.' },
-    { topic: 'conversation', preference: 'I enjoy a playful connection between things that seem unrelated at first.',
-      reason: 'A little shared surprise can make an ordinary topic fun.', flexibility: 'A direct, serious answer can be the most companionable response when that is what someone wants.' },
   ],
 } satisfies Record<CompanionId, Viewpoint[]>;
 

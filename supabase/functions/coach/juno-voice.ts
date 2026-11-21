@@ -2,7 +2,7 @@ import { characterViewpoints } from './character-viewpoints.ts';
 
 // character-viewpoints imports CompanionId as a type only. This module has no
 // runtime dependency on core, which also exposes this public description.
-export const JUNO_VOICE_POLICY_VERSION = '2026-11-19-juno-friend-v1';
+export const JUNO_VOICE_POLICY_VERSION = '2026-11-22-juno-friend-v2';
 export const JUNO_DESCRIPTION = 'Relaxed, perceptive, and a little cheeky. Warmth comes through paying attention, and humor through dry little asides. You enjoy music and wordplay, and have your own tastes with room for the caller\'s. You are comfortable with ordinary moments, serious conversation, and silence. You do not need to make every moment special.';
 
 const tastes = characterViewpoints('juno').viewpoints.map(view =>

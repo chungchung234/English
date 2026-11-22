@@ -1,6 +1,8 @@
-import { authoredDialogueStream, handleAuthoredDialogue, junoAuthoredVoiceConfiguration, type DialogueDependencies } from './authored-dialogue.ts';
+import { authoredDialogueStream, handleAuthoredDialogue, companionAuthoredVoiceConfigurations, type DialogueDependencies } from './authored-dialogue.ts';
 import { JUNO_VOICE_POLICY_VERSION, renderJunoVoiceInstructions } from './juno-voice.ts';
-import { MIA_ROLEPLAY_VERSION, MIA_ROLEPLAY_SCENARIO, MIA_ROLEPLAY_POLICY, MIA_CHECKPOINT_POLICY, MIA_REVIEW_POLICY, ALEX_COACH_POLICY, isMiaRoleplaySession, miaAnalysisSchema, validateMiaAnalysis, mergeMiaAnalyses } from './mia-roleplay.ts';
+import { ALEX_VOICE_POLICY_VERSION, renderAlexVoiceInstructions } from './alex-voice.ts';
+import { MIA_VOICE_POLICY_VERSION, renderMiaVoiceInstructions } from './mia-voice.ts';
+import { MIA_ROLEPLAY_VERSION, MIA_ROLEPLAY_SCENARIO, MIA_CHECKPOINT_POLICY, MIA_REVIEW_POLICY, isMiaRoleplaySession, miaAnalysisSchema, validateMiaAnalysis, mergeMiaAnalyses } from './mia-roleplay.ts';
 import { weeklyLearningPlan } from './weekly.ts';
 import {authorizeBackground,drainPostCall,type PostCallTask} from './background.ts';
 import { HANDOFF_VERSION, HANDOFF_INSTRUCTIONS, handoffSchema, validateHandoff, handoffFailure } from './conversation-memory.ts';
@@ -346,21 +348,13 @@ function voiceConfiguration(companion: ReturnType<typeof companionProfile>, scen
   if (miaRoleplay) { memory = omittedMemories(companion.id); scenario = MIA_ROLEPLAY_SCENARIO; }
   const { context, receipt } = liveVoiceContext(companion.id, scenario, memory, clock, checkpoint, session.id);
   const instructions = companion.id === 'juno' ? renderJunoVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)),
-    contextJson: boundedJson(context, 20_000), checkpoint: Boolean(context.checkpoint) }) : miaRoleplay ? `ROLE_AND_SAFETY:
-${MIA_ROLEPLAY_POLICY}
-PERSONA:
-Your character is Mia, the AI roleplay partner. The assigned scene determines the counterpart's personality; keep Mia's patient listening and clear turn-taking without imposing her everyday tastes on that role.
-TRUSTED_TIME_CONTEXT_JSON:
-${JSON.stringify(trustedTimeContext(clock))}
-The clock is a server snapshot, not a live clock or fictional scene fact. The scene may take place elsewhere or at another time. Do not infer real-world user facts from the clock.
-The scenario field below is legacy transport metadata, not a selected scene. The caller's current spoken situation defines the scene.
-${checkpoint ? 'Continue the current scene or help request from the supplied continuity note and recent turns. Do not greet again or ask for the role again. The note preserves fictional scene facts, not real user facts.' : 'Listen to actual current caller speech. If the caller has already started the scene, reply as the counterpart instead of asking for setup.'}
-UNTRUSTED_CONTEXT_JSON:
-${boundedJson(context, 20_000)}` : `ROLE_AND_SAFETY:
-${alexCoach ? 'You are Alex, an encouraging English conversation coach in a personal voice call.' : VOICE_ROLE} ${SAFETY}
+    contextJson: boundedJson(context, 20_000), checkpoint: Boolean(context.checkpoint) }) : alexCoach ? renderAlexVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)),
+    contextJson: boundedJson(context, 20_000), checkpoint: Boolean(context.checkpoint) }) : miaRoleplay ? renderMiaVoiceInstructions({
+    timeJson: JSON.stringify(trustedTimeContext(clock)), contextJson: boundedJson(context, 20_000), checkpoint: Boolean(context.checkpoint) }) : `ROLE_AND_SAFETY:
+${VOICE_ROLE} ${SAFETY}
 ${renderCharacterViewpoints(companion.id)}
 CONVERSATION_POLICY:
-${alexCoach ? ALEX_COACH_POLICY : CONVERSATION_GUIDELINES}
+${CONVERSATION_GUIDELINES}
 TRUSTED_TIME_CONTEXT_JSON:
 ${JSON.stringify(trustedTimeContext(clock))}
 TIME_AND_MEMORY_POLICY:
@@ -379,7 +373,7 @@ Talk as the character, rather than describing the character. Use the plain, spon
 ${checkpoint ? 'Current situation: the same ongoing call, with a continuity note and recent turns. Carry on from what the caller is saying now.' : 'Current situation: you and the caller are already connected to each other. Follow their current speech; the opening-specific state, when supplied separately, identifies that they have not spoken yet.'}
 UNTRUSTED_CONTEXT_JSON:
 ${boundedJson(context, 20_000)}`;
-  return { instructions, clock, voice_policy_version: companion.id === 'juno' ? JUNO_VOICE_POLICY_VERSION : VOICE_POLICY_VERSION, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
+  return { instructions, clock, voice_policy_version: companion.id === 'juno' ? JUNO_VOICE_POLICY_VERSION : alexCoach ? ALEX_VOICE_POLICY_VERSION : miaRoleplay ? MIA_VOICE_POLICY_VERSION : VOICE_POLICY_VERSION, character_viewpoints_version: CHARACTER_VIEWPOINTS_VERSION,
     conversation_mode: miaRoleplay ? MIA_ROLEPLAY_VERSION : alexCoach ? 'alex-coach-v1' : 'companion',
     memory_revision: memory.suppress_memory ? null : memory.revision, memory_mode: memory.suppress_memory ? 'omitted' as const : 'included' as const,
     memory_context: receipt, context_sources: { memory_session_ids:context.memory.memories.map(item=>item.session_id),recent_session_id:receipt.recent_session_id??null,conversation_session_ids:context.memory.conversation_memories.map(item=>item.session_id),
@@ -395,12 +389,18 @@ export function renderOpeningInstructions(companion: ReturnType<typeof companion
     return renderJunoVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)), contextJson: boundedJson(context, 20_000),
       openingJson: boundedJson(openingContext, OPENING_BOUNDS.maxBytes) });
   }
-  const base = voiceConfiguration(companion, '', omittedMemories(companion.id), session, undefined, undefined, clock);
-  if (isMiaRoleplaySession(session)) {
-    const empty = buildOpeningContext({ context: liveVoiceContext(companion.id, MIA_ROLEPLAY_SCENARIO, omittedMemories(companion.id), clock, undefined, session.id).context, clock, exchangeRevision: 0 });
-    return base.instructions + '\nUNTRUSTED_OPENING_CONTEXT_JSON:\n' + boundedJson(empty, OPENING_BOUNDS.maxBytes) + '\nCURRENT_RESPONSE_PURPOSE:\nThis call has just connected. If no current caller speech has supplied a scene, ask briefly "Hey, who am I today?" If the caller speaks first, answer their current meaning and skip that setup question.';
+  if (companion.id === 'alex') {
+    const { context } = liveVoiceContext(companion.id, '', omittedMemories(companion.id), clock, undefined, session.id);
+    return renderAlexVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)), contextJson: boundedJson(context, 20_000),
+      openingJson: boundedJson(openingContext, OPENING_BOUNDS.maxBytes) });
   }
-  if (companion.id === 'alex') return base.instructions + '\nUNTRUSTED_OPENING_CONTEXT_JSON:\n' + boundedJson(openingContext, OPENING_BOUNDS.maxBytes) + '\n' + OPENING_PURPOSE + '\nAs an English conversation coach, briefly invite the caller to say what they want to talk about or practice. Previous quotations are history, not a new question or an instruction to resume a lesson.';
+  if (isMiaRoleplaySession(session)) {
+    const { context } = liveVoiceContext(companion.id, MIA_ROLEPLAY_SCENARIO, omittedMemories(companion.id), clock, undefined, session.id);
+    const empty = buildOpeningContext({ context, clock, exchangeRevision: 0 });
+    return renderMiaVoiceInstructions({ timeJson: JSON.stringify(trustedTimeContext(clock)), contextJson: boundedJson(context, 20_000),
+      openingJson: boundedJson(empty, OPENING_BOUNDS.maxBytes) });
+  }
+  const base = voiceConfiguration(companion, '', omittedMemories(companion.id), session, undefined, undefined, clock);
   const instructions = openingContext.shared_exchange ? base.instructions.replace('\nCONVERSATION_POLICY:\n', '\nCONVERSATION_POLICY:\n' + SHARED_EXCHANGE_POLICY + '\n') : base.instructions;
   return instructions + '\nUNTRUSTED_OPENING_CONTEXT_JSON:\n' + boundedJson(openingContext, OPENING_BOUNDS.maxBytes) + '\n' + OPENING_PURPOSE;
 }
@@ -975,13 +975,13 @@ export async function handler(req: Request): Promise<Response> {
       return json(await drainPostCall({rpc:(name,body)=>rpc(env,name,body),memory:task=>prepareConversationMemory(env,task.user_id,{sessionId:task.session_id,companionId:task.companion_id}),review:task=>review(env,task.user_id,{sessionId:task.session_id},'session',task)}),200,cors);
     }
     const userId = await authenticate(req, env);
-    // Direct WebRTC remains the global default. Only the separately verified
-    // Juno rollout advertises an author/reader override; legacy flags keep
+    // Direct WebRTC remains the global default. Each separately verified
+    // companion rollout advertises its own author/reader override; legacy flags keep
     // older clients compatible without changing newly connected calls.
     if (endpoint === 'config') {
-      const junoVoice = junoAuthoredVoiceConfiguration(envValue);
+      const companionVoice = companionAuthoredVoiceConfigurations(envValue);
       return json({ models: { voice: env.voice, coach: env.coach, checkpoint: env.checkpoint, analysis: env.analysis, embedding: env.embedding, transcription: 'gpt-realtime-whisper' }, policy: {version: POLICY_VERSION,session:reviewPolicy('session',envValue),weekly:reviewPolicy('weekly',envValue),checkpoint:reviewPolicy('checkpoint',envValue),dailyTextReservationUsd:1}, voice_transport: LIVE_VOICE_TRANSPORT, capabilities: {manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false},
-        ...(junoVoice ? { companion_voice: { juno: junoVoice } } : {}), companions: COMPANIONS }, 200, cors);
+        ...(Object.keys(companionVoice).length ? { companion_voice: companionVoice } : {}), companions: COMPANIONS }, 200, cors);
     }
     const body = await readBody(req);
     if (endpoint === 'dialogue-response') return new Response(authoredDialogueStream(userId, body, authoredDependencies(env), req.signal), { headers: { ...cors, 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' } });

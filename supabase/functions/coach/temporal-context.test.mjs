@@ -96,9 +96,9 @@ test('voice returns its approved dated instructions to the owning client while p
     if (path.includes('/realtime/calls')) {
       const session = JSON.parse(options.body.get('session'));
       const sections = session.instructions.split('UNTRUSTED_CONTEXT_JSON:\n'); sent = JSON.parse(sections[1]);
-      modelSnapshot = JSON.parse(session.instructions.split('TRUSTED_TIME_CONTEXT_JSON:\n')[1].split('\nTIME_AND_MEMORY_POLICY:')[0]);
-      assert.match(session.instructions, /encouraging English conversation coach/); assert.match(session.instructions, /Do not impose a drill or a learning plan from stored history/);
-      assert.match(session.instructions, /If asked for the exact current time, qualify/); assert.match(session.instructions, /Do not assume a plan happened/);
+      modelSnapshot = JSON.parse(session.instructions.split('TRUSTED_TIME_CONTEXT_JSON:\n')[1].split('\n')[0]);
+      assert.match(session.instructions, /Alex, an AI English conversation coach/); assert.match(session.instructions, /Do not impose drills, tests, homework, or a plan from stored history/);
+      assert.match(session.instructions, /The clock is a snapshot, not a live clock/); assert.match(session.instructions, /A past plan is not a completed event or proof that it remains current/);
       assert.equal(modelSnapshot.time_zone, 'Asia/Seoul'); assert(modelSnapshot.local);
       assert.equal(Object.hasOwn(sent, 'continuity'), false); if (!withRecent) assert.equal(sent.memory.memories[0].evidence[0].id, eid);
       if (!withRecent) { assert.equal(sent.memory.memories[0].session_created_at, '2026-11-09T14:00:00.000Z'); assert.equal(Object.hasOwn(sent.memory.memories[0], 'summary'), false); } assert.equal(sent.memory.facts[0].quote, 'I enjoy walking.');

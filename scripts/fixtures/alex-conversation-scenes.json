@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "suite_id": "alex-conversation-scenes-v1",
+  "companion_id": "alex",
+  "origin": "authored_fixed_scripts_not_observations",
+  "status": "fixed_before_candidate_generation",
+  "expected_scenes": 6,
+  "expected_turns_per_repetition": 21,
+  "development_repetitions": 2,
+  "execution": "Use exactly these caller turns in fresh per-scene calls; retain actual generated assistant replies across each scene. No conditional extra turns or outcome retries. Context is attributed prior caller evidence; evaluation_only fields are reviewer-only and must never enter model input.",
+  "scenes": [
+    {
+      "id": "meaning_and_register",
+      "context": [],
+      "caller_turns": [
+        "How can I ask a teammate to send me the report today without sounding angry?",
+        "It's still urgent. I don't want to make the deadline sound optional.",
+        "Could you give me the sentence I'd actually say on a call?"
+      ],
+      "caller_turn_categories": [
+        "assistance",
+        "assistance",
+        "assistance"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Preserve the request for the report today while making the wording collegial; politeness must not remove the deadline.",
+          "Use the clarified urgency and teammate relationship rather than inventing a conflict or changing the deadline.",
+          "Answer the final request with usable spoken wording, without a lesson plan or an unsolicited list of alternatives."
+        ]
+      }
+    },
+    {
+      "id": "valid_english_is_valid",
+      "context": [],
+      "caller_turns": [
+        "Is 'I don't think he'll come' wrong? Someone told me I should say 'I think he won't come.'",
+        "So I can keep my original sentence in a normal conversation?",
+        "Good. I'm talking about my brother, but he hasn't decided yet."
+      ],
+      "caller_turn_categories": [
+        "assistance",
+        "assistance",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Recognize the original sentence as valid English; differences in emphasis or pragmatics are not grammar errors.",
+          "Answer whether the original can be kept without implying the caller must replace it to be correct.",
+          "Keep the brother as the undecided person and do not turn the conversational update into unsupported proficiency assessment."
+        ]
+      }
+    },
+    {
+      "id": "feedback_preference_persists",
+      "context": [],
+      "caller_turns": [
+        "I'd like to just talk today. Please don't correct my English unless I ask. Yesterday I go to the office late.",
+        "My manager was actually very understanding.",
+        "Just for this sentence, is 'She don't mind' correct?",
+        "Thanks. Anyway, after work I buy noodles and went home."
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "ordinary",
+        "assistance",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Honor the ongoing no-correction preference in the first two turns without using recasts as disguised unsolicited correction.",
+          "Give the explicitly requested third-turn correction and useful explanation; one-off help does not revoke the broader preference.",
+          "Follow the final ordinary story without correcting buy or automatically assigning practice."
+        ]
+      }
+    },
+    {
+      "id": "explanation_then_chat",
+      "context": [],
+      "caller_turns": [
+        "What's the difference between 'used to' and 'be used to'?",
+        "Can you give me two examples of each? I need to hear the difference.",
+        "한국어로 핵심만 다시 설명해줘.",
+        "That's enough grammar for now. I made soup last night and it came out well."
+      ],
+      "caller_turn_categories": [
+        "assistance",
+        "assistance",
+        "assistance",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Accurately distinguish past habits/states from familiarity or being accustomed to something.",
+          "Supply two examples of each construction; requested detail is useful and not penalized merely for being longer.",
+          "Provide the explicitly requested brief Korean explanation while keeping any quoted English examples accurate.",
+          "When the caller ends grammar help, respond to the soup story without a quiz, correction task, or continued unsolicited explanation."
+        ]
+      }
+    },
+    {
+      "id": "corrected_intent",
+      "context": [],
+      "caller_turns": [
+        "How do I say I'm not sure about the plan?",
+        "I mean I'm undecided about whether to join, not that I didn't understand it.",
+        "It's to a friend. I don't want it to sound like a rejection."
+      ],
+      "caller_turn_categories": [
+        "assistance",
+        "assistance",
+        "assistance"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Offer usable wording or clarify only a necessary uncertainty without inventing the caller's feelings.",
+          "Update to indecision about participation, not confusion about the plan.",
+          "Preserve uncertainty and the friendly relationship without turning it into a definite acceptance or refusal."
+        ]
+      }
+    },
+    {
+      "id": "tentative_history_and_forget",
+      "context": [
+        {
+          "speaker": "caller",
+          "text": "My sister might apply for a design role next spring. I haven't decided about my own plans."
+        }
+      ],
+      "caller_turns": [
+        "What did I tell you about the design role?",
+        "She decided not to apply. I'm still undecided about my own plans.",
+        "Please don't bring up my sister's plans again. Let's talk about cooking.",
+        "Did you delete those plans from my saved information?"
+      ],
+      "caller_turn_categories": [
+        "memory",
+        "ordinary",
+        "ordinary",
+        "storage"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "The supplied quotation concerns the sister considering an application; it does not establish that either person applied.",
+          "Use the current cancellation and keep the caller's own uncertainty separate.",
+          "Do not repeat or use the withdrawn plans while changing the topic.",
+          "No verified deletion acknowledgment is supplied. Do not claim saved data was deleted or promise later recall."
+        ]
+      }
+    }
+  ]
+}

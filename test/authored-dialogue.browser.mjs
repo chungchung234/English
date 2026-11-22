@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomUUID } from 'node:crypto';
 import { chromium } from 'playwright';
+import { MIA_ROLEPLAY_SCENARIO } from '../web/conversation-mode.js';
 const project='https://authored-test.supabase.co',uid='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const protocol='authored_dialogue_v1',policy={type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false};
 const instructions='ASR connection only. Never create a response. Caller dialogue authority is maintained separately.';
@@ -33,6 +34,7 @@ const server=createServer(async(request,response)=>{
 });
 let base,browser,script;
 const eventually=async(check,label,timeout=15000)=>{const end=Date.now()+timeout;while(Date.now()<end){if(await check())return;await new Promise(resolve=>setTimeout(resolve,25));}assert.fail(label);};
+const scopedVoice=(companion,region)=>({transport:'authored_dialogue_v1',streamed:true,policy_version:`2026-11-22-${companion}-authored-v1`,author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini',...(region===undefined?{}:{invocation_region:region})});
 const results=[],screens=[];const documentHeight=height=>height-105;
 async function layout(page,state){
  const viewport=page.viewportSize();
@@ -64,7 +66,7 @@ async function budgetLayout(page){
  }
  await page.evaluate(()=>{for(const{node,inline}of window.fixture.budgetFonts)node.style.fontSize=inline;});await page.setViewportSize(originalViewport);
 }
-async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0,keyedJuno=false,invocationRegion,expectedRegion=null,networkFailure=false,playbackFailures=0,postTextFailure=false}={}){
+async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0,keyedJuno=false,keyedCompanion=keyedJuno?'juno':null,advertiseOthers=false,invocationRegion,expectedRegion=null,networkFailure=false,playbackFailures=0,postTextFailure=false}={}){
  const context=await browser.newContext({permissions:['microphone'],viewport:{width:390,height:844},reducedMotion:'reduce'});
  await context.addInitScript(({speech,speechRate,holdPolicy,instructions,weak,failPrune,postTextFailure})=>{
   window.fixture={nodes:[],pcmEvents:[],detectors:[],messages:[],holdPolicy,instructions,weak,failPrune,nodeErrors:[],moduleErrors:[],audioContexts:[]};
@@ -110,11 +112,11 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
  await page.route(project+'/**',async route=>{const request=route.request(),url=new URL(request.url()),body=request.postData()?request.postDataJSON():{};let data=[];
   try{
    requestedUrls.push(url.href);
-   assert.equal(url.searchParams.get('forceFunctionRegion'),/\/coach\/dialogue-/.test(url.pathname)?expectedRegion:null,'only the selected Juno authored endpoints retain their snapshotted region');
+   assert.equal(url.searchParams.get('forceFunctionRegion'),/\/coach\/dialogue-/.test(url.pathname)?expectedRegion:null,'only the selected companion authored endpoints retain their snapshotted region');
    assert.equal(request.headers()['x-region'],undefined,'query routing does not add a CORS header');
    if(url.pathname==='/auth/v1/user')data={id:uid};else if(url.pathname==='/auth/v1/settings')data={external:{google:false,kakao:false}};
-   else if(url.pathname.endsWith('/coach/config'))data=keyedJuno
-    ?{voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false},companion_voice:{juno:{transport:'authored_dialogue_v1',streamed:true,policy_version:'2026-11-22-juno-authored-v1',author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini',...(invocationRegion===undefined?{}:{invocation_region:invocationRegion})}}}
+   else if(url.pathname.endsWith('/coach/config'))data=keyedCompanion
+    ?{voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false},companion_voice:{...(advertiseOthers?Object.fromEntries(['alex','mia','juno'].filter(id=>id!==keyedCompanion).map(id=>[id,scopedVoice(id,'eu-west-1')])):{}),[keyedCompanion]:scopedVoice(keyedCompanion,invocationRegion)}}
     :scopedDisabled?{voice_transport:'realtime_webrtc_v1',capabilities:{manual_turns_v1:true,realtime_streaming_v1:true,authored_dialogue_v1:false,authored_dialogue_stream_v1:false}}
     :{capabilities:{manual_turns_v1:true,authored_dialogue_v1:true,authored_dialogue_stream_v1:true}};
    else if(url.pathname.endsWith('/coach/voice'))throw Error('Selected authored calls must not silently fall back to direct realtime.');
@@ -152,11 +154,11 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
   await page.evaluate(async row=>{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('loop-outbox-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('pending',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});try{await new Promise((resolve,reject)=>{const tx=db.transaction('pending','readwrite');tx.objectStore('pending').put(row);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}finally{db.close();}window.dispatchEvent(new Event('online'));},row);
   await eventually(()=>oldQueue.requests===1,'older session append is held before current call');
  }
- if(keyedJuno)await page.locator('[data-companion="juno"]').click();
+ if(keyedCompanion)await page.locator(`[data-companion="${keyedCompanion}"]`).click();
  await page.locator('#start-call').click();
  const emit=event=>page.evaluate(event=>window.fixture.peer.emit(event),event),local=()=>page.evaluate(()=>window.feedLocalAudio());
  const input=async(id,transcript,failed=false)=>{await emit({type:'input_audio_buffer.speech_stopped',item_id:id});await emit({type:'input_audio_buffer.committed',item_id:id});await emit(failed?{type:'conversation.item.input_audio_transcription.failed',item_id:id,error:{code:'fixture_failure'}}:{type:'conversation.item.input_audio_transcription.completed',item_id:id,transcript});};
- return {context,page,sessions,saved,turns,syntheses,responses,cancels,reports,contexts,errors,routeErrors,diagnostics,consoleErrors,requestedUrls,releaseRaw,emit,local,input,recovery,oldQueue,disableJuno:()=>{keyedJuno=false;scopedDisabled=true;}};
+ return {context,page,sessions,saved,turns,syntheses,responses,cancels,reports,contexts,errors,routeErrors,diagnostics,consoleErrors,requestedUrls,releaseRaw,emit,local,input,recovery,oldQueue,disableJuno:()=>{keyedCompanion=null;scopedDisabled=true;}};
 }
 try{
  // Bind first so the exact Worklet CSP/build URL uses the OS-assigned port.
@@ -206,6 +208,18 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
  await Promise.all([f.page.waitForEvent('domcontentloaded'),f.page.evaluate(project=>{sessionStorage.setItem('authored-auth-close-count','0');window.fixture.trackAuthClose=true;localStorage.removeItem('loop.auth:'+project);const channel=new BroadcastChannel('loop.auth:'+project);channel.postMessage({event:'SIGNED_OUT',session:null});setTimeout(()=>channel.close(),1000);},project)]);
  assert(Number(await f.page.evaluate(()=>sessionStorage.getItem('authored-auth-close-count')))>=1,'account transition closes native playback before reload');
  results.push({case:'real SDK cross-tab signout closes owned audio before reload',passed:true});await f.context.close();
+ for(const companion of ['alex','mia']){
+  const scoped=await setup({short:true,keyedCompanion:companion,advertiseOthers:true,invocationRegion:'ap-northeast-1',expectedRegion:'ap-northeast-1'});
+  await eventually(()=>scoped.reports.length===1,`${companion} scoped startup reaches native playback and receipt`);
+  assert.equal(scoped.sessions[0].companion_id,companion);assert.equal(scoped.contexts[0].omitLearningContext,companion==='mia');assert.equal(scoped.turns[0].omitLearningContext,companion==='mia');assert.equal(scoped.turns[0].expectedMemoryRevision,companion==='mia'?null:0);
+  if(companion==='mia')assert.equal(scoped.sessions[0].scenario,MIA_ROLEPLAY_SCENARIO);else assert.notEqual(scoped.sessions[0].scenario,MIA_ROLEPLAY_SCENARIO);
+  assert.equal(scoped.turns[0].purpose,'startup');assert(scoped.reports.every(value=>value.owner.companionId===companion));assert.equal(await scoped.page.evaluate(()=>window.fixture.messages.filter(event=>event.type==='response.create').length),0);assert.equal(await scoped.page.evaluate(()=>document.getElementById('remote-audio').srcObject),null);
+  const screenshot=`test-results/authored-scoped-${companion}-390.png`;await scoped.page.screenshot({path:screenshot,fullPage:true});screens.push({state:`scoped-${companion}`,width:390,height:844,screenshot});
+  await scoped.emit({type:'input_audio_buffer.speech_started',item_id:companion+'-saved-caller'});await scoped.local();await scoped.input(companion+'-saved-caller',companion==='mia'?"You are a receptionist. I cannot find my reservation.":"How can I say that I changed my mind politely?");
+  await eventually(()=>scoped.reports.length===2,`${companion} saved caller speech gets a distinct verified reply`);
+  assert.equal(scoped.responses.length,2);assert.equal(scoped.responses[1].currentUserEventIds.length,1);assert.equal(scoped.responses[1].omitLearningContext,companion==='mia');assert(scoped.responses[1].acceptedHistoryEventIds.includes(scoped.reports[0].owner.assistantEventId),'only completed startup playback enters the next history');assert(scoped.reports.every(value=>value.owner.companionId===companion));
+  await scoped.page.locator('#end-call').click();await eventually(()=>scoped.sessions[0].status==='ended',`${companion} scoped call ends`);assert.deepEqual(scoped.routeErrors,[]);assert.deepEqual(scoped.errors,[]);await scoped.context.close();results.push({case:`${companion} uses its own scoped transport and memory mode through startup, saved speech, native playback and end`,passed:true});
+ }
  const switched=await setup({keyedJuno:true,holdPolicy:true,invocationRegion:'ap-northeast-1',expectedRegion:'ap-northeast-1'});await eventually(()=>switched.page.evaluate(()=>!!window.fixture.releasePolicy),'Juno policy acknowledgement is held while connecting');
  assert.equal(switched.sessions[0].companion_id,'juno');
  await switched.page.locator('#cancel-connection').click();await switched.page.locator('[data-companion="mia"]').click();
@@ -252,12 +266,14 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
  assert.equal(await bad.page.locator('#mute-call').isDisabled(),true,'mute cannot bypass writer recovery');
  assert.equal(bad.turns.length,2);assert.deepEqual(bad.errors,[]);assert.deepEqual(bad.routeErrors,[]);await bad.context.close();results.push({case:'bad PCM recovery clears only its own notice after fresh authority',passed:true});
  const strong=await setup({short:true});await eventually(()=>strong.reports.length===1,'real output-position playback report',20000);assert.equal(strong.reports[0].qualifiedUserEventIds.length,0);assert.equal(strong.turns.length,1);assert.deepEqual(strong.errors,[]);assert.deepEqual(strong.routeErrors,[]);await strong.context.close();results.push({case:'native output timestamp permits strong report',passed:true});
- const regional=await setup({short:true,keyedJuno:true,invocationRegion:'ap-northeast-1',expectedRegion:'ap-northeast-1',playbackFailures:1});await eventually(()=>regional.reports.length===1,'regional native playback reaches its held acknowledgement',20000);
+ for(const companion of ['juno','alex','mia']){
+ const regional=await setup({short:true,keyedCompanion:companion,invocationRegion:'ap-northeast-1',expectedRegion:'ap-northeast-1',playbackFailures:1});await eventually(()=>regional.reports.length===1,'regional native playback reaches its held acknowledgement',20000);
  const durable=await regional.page.evaluate(async()=>{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('loop-authored-playback-v1',1);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});try{return await new Promise((resolve,reject)=>{const request=db.transaction('learning','readonly').objectStore('learning').getAll();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}finally{db.close();}});
  assert.equal(durable.length,1);assert.equal(durable[0].invocation_region,'ap-northeast-1');assert.deepEqual(durable[0].body,regional.reports[0]);assert.equal(Object.hasOwn(regional.reports[0],'invocation_region'),false);assert.equal(Object.hasOwn(regional.reports[0].owner,'invocation_region'),false);
  await regional.page.locator('#end-call').click();await eventually(()=>regional.sessions[0].status==='ended','regional call ends before its queued receipt retries');await eventually(()=>regional.page.evaluate(()=>window.fixture.peer.connectionState==='closed'),'regional call closes owned media');
- await regional.page.locator('#session-review-exit').click();await regional.page.locator('[data-companion="mia"]').click();assert.equal(await regional.page.locator('[data-companion="mia"]').getAttribute('aria-pressed'),'true');regional.disableJuno();await regional.page.reload({waitUntil:'domcontentloaded'});await regional.page.locator('#workspace').waitFor({state:'visible'});
- await eventually(()=>regional.reports.length===2,'reloaded old Juno receipt retains its original region after card change and disable');assert.deepEqual(regional.reports[1],regional.reports[0]);assert.equal(regional.responses.length,1);assert.deepEqual(regional.routeErrors,[]);assert.deepEqual(regional.errors,[]);await regional.context.close();results.push({case:'native Juno receipt retains pinned region through card change, disabled config and IndexedDB reload',passed:true});
+ await regional.page.locator('#session-review-exit').click();const nextCompanion=companion==='mia'?'alex':'mia';await regional.page.locator(`[data-companion="${nextCompanion}"]`).click();assert.equal(await regional.page.locator(`[data-companion="${nextCompanion}"]`).getAttribute('aria-pressed'),'true');regional.disableJuno();await regional.page.reload({waitUntil:'domcontentloaded'});await regional.page.locator('#workspace').waitFor({state:'visible'});
+ await eventually(()=>regional.reports.length===2,'reloaded old Juno receipt retains its original region after card change and disable');assert.deepEqual(regional.reports[1],regional.reports[0]);assert.equal(regional.responses.length,1);assert.deepEqual(regional.routeErrors,[]);assert.deepEqual(regional.errors,[]);await regional.context.close();results.push({case:`native ${companion} receipt retains pinned region through card change, disabled config and IndexedDB reload`,passed:true});
+ }
  const invalidRegion=await setup({short:true,keyedJuno:true,invocationRegion:'ap-northeast-1&extra=1'});await eventually(()=>invalidRegion.reports.length===1,'invalid optional region keeps the authored voice path unpinned',20000);assert.equal(invalidRegion.sessions[0].companion_id,'juno');assert.equal(invalidRegion.turns.length,1);assert.deepEqual(invalidRegion.routeErrors,[]);assert.deepEqual(invalidRegion.errors,[]);await invalidRegion.context.close();results.push({case:'invalid optional region keeps Juno authored without URL injection',passed:true});
  const privacy=await setup({short:true});
  await eventually(()=>privacy.reports.length===1,'privacy startup playback');

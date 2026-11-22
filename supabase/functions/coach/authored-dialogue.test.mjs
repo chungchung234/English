@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { handleAuthoredDialogue, authoredDialogueStream, authoredDialogueCapability, junoAuthoredDialogueCapability, junoAuthoredVoiceConfiguration, JUNO_AUTHORED_POLICY, AUTHORED_DIALOGUE_POLICY, authoredOutput, synthesisReservation, synthesisUsage, authoringRequest } from './authored-dialogue.ts';
+import { handleAuthoredDialogue, authoredDialogueStream, authoredDialogueCapability, companionAuthoredDialogueCapability, companionAuthoredVoiceConfiguration, companionAuthoredVoiceConfigurations, junoAuthoredDialogueCapability, junoAuthoredVoiceConfiguration, JUNO_AUTHORED_POLICY, ALEX_AUTHORED_POLICY, MIA_AUTHORED_POLICY, AUTHORED_DIALOGUE_POLICY, authoredOutput, synthesisReservation, synthesisUsage, authoringRequest } from './authored-dialogue.ts';
 import { FIDELITY_POLICY_VERSION, textDigest } from './verified-speech.ts';
 import { renderVoiceInstructions, renderOpeningInstructions, handler } from './index.ts';
 import { companionProfile, fingerprint } from './core.ts';
@@ -62,11 +62,110 @@ test('explicit protocol and disabled-by-default capability prevent all new provi
  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),e=>e.code==='AUTHORED_DIALOGUE_DISABLED');assert.deepEqual(f.trace,[]);assert.deepEqual(f.provider,[]);
  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody({protocol:'manual_turns_v1'}),f.deps));
 });
-function scopedJuno(f){
+function scopedCompanion(f,companionId){
  delete f.config.AUTHORED_DIALOGUE_ENABLED;delete f.config.AUTHORED_DIALOGUE_FIDELITY_VERIFIED;
- f.config.JUNO_AUTHORED_DIALOGUE_ENABLED='true';f.config.JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED='true';return f;
+ const prefix=companionId.toUpperCase()+'_AUTHORED_DIALOGUE';f.config[prefix+'_ENABLED']='true';f.config[prefix+'_FIDELITY_VERIFIED']='true';return f;
 }
+const scopedJuno=f=>scopedCompanion(f,'juno');
 const junoConfiguration={transport:protocol,streamed:true,policy_version:JUNO_AUTHORED_POLICY,author_model:'gpt-6.1-sol',author_reasoning:'low',synthesis_model:'gpt-realtime-2.1-mini'};
+const companionVersions={alex:ALEX_AUTHORED_POLICY,mia:MIA_AUTHORED_POLICY,juno:JUNO_AUTHORED_POLICY};
+const companionConfiguration=companionId=>({...junoConfiguration,policy_version:companionVersions[companionId]});
+const selectedFixture=companionId=>fixture({session:{...session,companion_id:companionId,...(companionId==='mia'?{scenario:MIA_ROLEPLAY_SCENARIO}:{})},omitted:companionId==='mia'});
+const selectedBody=companionId=>turnBody(companionId==='mia'?{expectedMemoryRevision:null}:{});
+
+test('scoped companions are independently disabled by default, require both exact flags, and keep legacy advertisement separate',()=>{
+ assert.deepEqual(companionAuthoredVoiceConfigurations(()=>undefined),{});
+ for(const companionId of ['alex','mia','juno']){
+  const f=scopedCompanion(fixture(),companionId),prefix=companionId.toUpperCase()+'_AUTHORED_DIALOGUE';
+  assert.equal(authoredDialogueCapability(f.deps.get),false,'a scoped flag must not advertise a global mode');
+  for(const other of ['alex','mia','juno'])assert.equal(authoredDialogueCapability(f.deps.get,other),other===companionId);
+  assert.deepEqual(companionAuthoredVoiceConfigurations(f.deps.get),{[companionId]:companionConfiguration(companionId)});
+  for(const suffix of ['_ENABLED','_FIDELITY_VERIFIED'])for(const value of [undefined,'false','TRUE','1']){
+   f.config[prefix+suffix]=value;assert.equal(companionAuthoredDialogueCapability(f.deps.get,companionId),false);assert.equal(companionAuthoredVoiceConfiguration(f.deps.get,companionId),undefined);f.config[prefix+suffix]='true';
+  }
+  for(const ceiling of ['0','-1','1.01','not-a-number']){f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD=ceiling;assert.deepEqual(companionAuthoredVoiceConfigurations(f.deps.get),{});}
+  f.config.AUTHORED_SYNTHESIS_MAX_RESERVATION_USD='1';assert.deepEqual(companionAuthoredVoiceConfiguration(f.deps.get,companionId),companionConfiguration(companionId));
+ }
+ for(const invalid of ['constructor','toString','__proto__','unknown']){assert.equal(companionAuthoredDialogueCapability(()=> 'true',invalid),false);assert.equal(companionAuthoredVoiceConfiguration(()=> 'true',invalid),undefined);}
+ const f=fixture();for(const companionId of ['alex','mia','juno'])scopedCompanion(f,companionId);
+ f.config.ALEX_AUTHORED_DIALOGUE_REGION='ap-northeast-1';f.config.MIA_AUTHORED_DIALOGUE_REGION='eu-west-1';f.config.JUNO_AUTHORED_DIALOGUE_REGION='us-west-2';
+ assert.deepEqual(companionAuthoredVoiceConfigurations(f.deps.get),{mia:{...companionConfiguration('mia'),invocation_region:'eu-west-1'},alex:{...companionConfiguration('alex'),invocation_region:'ap-northeast-1'},juno:{...junoConfiguration,invocation_region:'us-west-2'}});
+ assert.deepEqual(junoAuthoredVoiceConfiguration(f.deps.get),companionAuthoredVoiceConfiguration(f.deps.get,'juno'));
+ for(const companionId of ['alex','mia']){f.config[companionId.toUpperCase()+'_AUTHORED_DIALOGUE_REGION']='ap-northeast-1&extra=1';assert.deepEqual(companionAuthoredVoiceConfiguration(f.deps.get,companionId),companionConfiguration(companionId));}
+});
+
+test('each scoped flag authorizes only the actual owned session before context, ASR, text, synthesis or reader warmup',async()=>{
+ for(const enabled of ['alex','mia','juno'])for(const actual of ['alex','mia','juno'].filter(id=>id!==enabled)){
+  for(const endpoint of ['dialogue-context','dialogue-voice','dialogue-turn','dialogue-synthesis']){
+   const f=scopedCompanion(selectedFixture(actual),enabled);
+   const body=endpoint==='dialogue-context'?{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false}:
+    endpoint==='dialogue-voice'?{protocol,sessionId:sid,sdp:'fixture',speechSpeed:.85}:
+    endpoint==='dialogue-synthesis'?{protocol,owner:{...expectedOwner,companionId:enabled},generation:1}:selectedBody(actual);
+   await assert.rejects(handleAuthoredDialogue(endpoint,uid,body,f.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');
+   assert.deepEqual(f.provider,[]);assert.deepEqual(f.trace.map(row=>row.name),['conversation_context_authorized']);
+  }
+  const f=scopedCompanion(selectedFixture(actual),enabled);let warmed=0;f.deps.prepareSynthesis=()=>{warmed++;throw Error('must not warm');};
+  const frames=await remainder(authoredDialogueStream(uid,selectedBody(actual),f.deps).getReader());
+  assert.deepEqual(frames.map(row=>row.type),['error']);assert.equal(frames[0].error.code,'AUTHORED_DIALOGUE_DISABLED');assert.equal(warmed,0);assert.deepEqual(f.provider,[]);
+ }
+});
+
+test('Alex and roleplay Mia bind their own Sol policy, voice, source tuple and budget while keeping the exact prepared prompt',async()=>{
+ for(const companionId of ['alex','mia']){
+  const f=scopedCompanion(selectedFixture(companionId),companionId),configuration=companionConfiguration(companionId);f.config.COACH_MODEL='gpt-6-luna';f.config.COACH_REASONING='high';
+  const context=await handleAuthoredDialogue('dialogue-context',uid,{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false},f.deps);
+  const voice=await handleAuthoredDialogue('dialogue-voice',uid,{protocol,sessionId:sid,sdp:'fixture',speechSpeed:.85},f.deps);
+  assert.deepEqual(context.authored_dialogue,configuration);assert.deepEqual(voice.authored_dialogue,{asr_only:true,...configuration});
+  assert.equal(context.memoryMode,companionId==='mia'?'omitted':'included');assert.equal(context.memoryRevision,companionId==='mia'?null:7);
+  assert.equal(f.trace.find(row=>row.name==='authored_dialogue_context').body.p_omit_memory,companionId==='mia');
+  let originalPrompt;const prepare=f.deps.prepare;f.deps.prepare=async(...args)=>{const prepared=await prepare(...args);originalPrompt=prepared.instructions;return prepared;};
+  const reply=await handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),f.deps),request=f.provider[0],policy={model:'gpt-6.1-sol',effort:'low',maxOutput:6000,verbosity:'low'};
+  assert.equal(request.model,policy.model);assert.deepEqual(request.reasoning,{effort:'low'});assert.equal(request.max_output_tokens,6000);assert.equal(request.text.verbosity,'low');
+  assert.equal(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,configuration);assert.equal(reply.owner.companionId,companionId);
+  assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:companionVersions[companionId],policy,hint:null,speed:.85,...(companionId==='mia'?{roleplay_version:MIA_ROLEPLAY_VERSION}:{})}));
+  const reservation=f.trace.find(row=>row.name==='reserve_model_spend').body;
+  assert.equal(reservation.p_model,policy.model);assert.deepEqual(reservation.p_policy,{version:companionVersions[companionId],...policy,transport:protocol,synthesis_model:'gpt-realtime-2.1-mini'});assert.equal(reservation.p_reserved_usd,spendReservation(Buffer.byteLength(JSON.stringify(request)),policy.model,6000));
+  assert.equal(f.trace.find(row=>row.name==='record_model_spend').body.p_estimated_usd,usageEstimate({input_tokens:100,output_tokens:20},policy.model).estimated_usd);
+  const synthesize=f.deps.synthesize;let readerRequest;f.deps.synthesize=async request=>{readerRequest=request;return synthesize(request);};
+  const audio=await handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:reply.owner,generation:reply.generation},f.deps);
+  assert.equal(readerRequest.voice,companionProfile(companionId).voice);assert.equal(readerRequest.speed,.85);assert.equal(readerRequest.text,reply.text);
+  assert.deepEqual(audio.manifest.owner,reply.owner);assert.equal(audio.manifest.textSha256,reply.textSha256);assert.equal(audio.manifest.transcriptVerification.status,'matched');
+  assert.equal(reviewPolicy('session',f.deps.get).model,'gpt-6-luna');
+  const wrong=scopedCompanion(selectedFixture(companionId),companionId),author=wrong.deps.author;wrong.deps.author=async(...args)=>{const result=await author(...args);result.payload.model='gpt-6-luna';return result;};
+  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),wrong.deps),error=>error.code==='DIALOGUE_OUTPUT_INVALID');assert.equal(wrong.trace.some(row=>row.name==='authored_dialogue_complete_text'),false);
+ }
+});
+
+test('roleplay Mia refuses included memory state and non-null revision under her scoped rollout',async()=>{
+ const f=scopedCompanion(fixture({session:{...session,companion_id:'mia',scenario:MIA_ROLEPLAY_SCENARIO}}),'mia');
+ await assert.rejects(handleAuthoredDialogue('dialogue-context',uid,{protocol,sessionId:sid,callEpoch:1,omitLearningContext:false},f.deps),error=>error.code==='DIALOGUE_RPC_INVALID');
+ await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),error=>error.code==='INVALID_DIALOGUE_REQUEST');
+ assert.deepEqual(f.provider,[]);assert.equal(f.trace.some(row=>row.name==='reserve_run'),false);
+});
+
+test('Alex and Mia regions change only public delivery metadata, never author input, source fingerprint or spend policy',async()=>{
+ for(const companionId of ['alex','mia']){
+  const baseline=scopedCompanion(selectedFixture(companionId),companionId),regional=scopedCompanion(selectedFixture(companionId),companionId);regional.config[companionId.toUpperCase()+'_AUTHORED_DIALOGUE_REGION']='ap-northeast-1';
+  const first=await handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),baseline.deps),second=await handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),regional.deps);
+  assert.deepEqual(regional.provider,baseline.provider);for(const name of ['authored_dialogue_history','authored_dialogue_begin','reserve_model_spend'])assert.deepEqual(regional.trace.find(row=>row.name===name),baseline.trace.find(row=>row.name===name));
+  const {authored_dialogue:a,...firstReply}=first,{authored_dialogue:b,...secondReply}=second;assert.deepEqual(secondReply,firstReply);assert.deepEqual(b,{...a,invocation_region:'ap-northeast-1'});
+ }
+});
+
+test('revoking Alex or Mia blocks their final dispatch despite another enabled companion and preserves owned cleanup',async()=>{
+ for(const companionId of ['alex','mia']){
+  const prefix=companionId.toUpperCase()+'_AUTHORED_DIALOGUE',author=scopedCompanion(scopedJuno(selectedFixture(companionId)),companionId);
+  author.deps.onAuthorDispatch=()=>{delete author.config[prefix+'_ENABLED'];};
+  await assert.rejects(handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),author.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');assert.deepEqual(author.provider,[]);
+  const reader=scopedCompanion(scopedJuno(selectedFixture(companionId)),companionId),reply=await handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),reader.deps);
+  reader.deps.beforeSynthesisDispatch=async()=>{delete reader.config[prefix+'_FIDELITY_VERIFIED'];};
+  await assert.rejects(handleAuthoredDialogue('dialogue-synthesis',uid,{protocol,owner:reply.owner,generation:reply.generation},reader.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');assert.equal(reader.trace.some(row=>row.name==='synthesize'),false);
+  const owned=reader.deps.session;reader.deps.session=async(...args)=>({...await owned(...args),status:'ended',ended_at:clock.server_now_utc});reader.trace.length=0;
+  assert.equal((await handleAuthoredDialogue('dialogue-cancel',uid,{protocol,sessionId:sid,callEpoch:1,authorityGeneration:1,turnNonce:nonce,generation:1},reader.deps)).cancelled,true);
+  assert.equal((await handleAuthoredDialogue('dialogue-playback',uid,{protocol,owner:reply.owner,generation:reply.generation,receiptId:id(30),qualifiedUserEventIds:[currentId]},reader.deps)).status,'recorded');
+  assert.equal(reader.trace.some(row=>row.name==='reserve_run'),false);
+ }
+});
 test('the Juno override needs both scoped flags and a valid synthesis ceiling without enabling other companions',()=>{
  const f=scopedJuno(fixture());assert.equal(authoredDialogueCapability(f.deps.get),false);
  assert.equal(authoredDialogueCapability(f.deps.get,'juno'),true);assert.equal(authoredDialogueCapability(f.deps.get,'alex'),false);assert.equal(authoredDialogueCapability(f.deps.get,'mia'),false);
@@ -169,10 +268,10 @@ test('context and ASR-only bootstrap expose no private checkpoint and preserve l
 test('authoring keeps current raw speech, private phase/reasoning and immutable written source separate',async()=>{
  const f=fixture(),result=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps);
  assert.deepEqual(result.owner,expectedOwner);assert.equal(result.assistantEvent.storage,'server');assert.equal(result.assistantEvent.text,result.text);assert.equal(result.textSha256,createHash('sha256').update(result.text).digest('hex'));
- assert(f.provider[0].input[0].content.map(part=>part.text).join('').includes('Your character is Alex.'));assert.equal(f.provider[0].input.at(-1).content[0].text,input.text);
+ assert.equal(f.provider[0].input[0].content.map(part=>part.text).join(''),(await f.deps.prepare(uid,session,false,'reply')).instructions);assert.equal(f.provider[0].input.at(-1).content[0].text,input.text);
  assert.equal(f.provider[0].store,false);assert.deepEqual(f.provider[0].tools,[]);assert.equal(Object.hasOwn(f.provider[0],'include'),false);assert.equal(f.provider[0].max_output_tokens,reviewPolicy('session',f.deps.get).maxOutput);
  assert.equal(f.trace.find(x=>x.name==='authored_dialogue_complete_text').body.p_opaque_output,null);assert(!JSON.stringify(result).includes('PRIVATE_CANARY'));assert(!JSON.stringify(result).includes('response-private'));
- const startup=fixture();await handleAuthoredDialogue('dialogue-turn',uid,turnBody({purpose:'startup',currentUserEventIds:[]}),startup.deps);assert.equal(startup.provider[0].input.length,1);assert(startup.provider[0].input[0].content.map(part=>part.text).join('').includes('Previous quotations are history, not a new question'));
+ const startup=fixture();await handleAuthoredDialogue('dialogue-turn',uid,turnBody({purpose:'startup',currentUserEventIds:[]}),startup.deps);assert.equal(startup.provider[0].input.length,1);assert.equal(startup.provider[0].input[0].content.map(part=>part.text).join(''),(await startup.deps.prepare(uid,session,false,'startup')).instructions);
 });
 
 test('Mia roleplay forces omitted authority even when an older client requests memory',async()=>{

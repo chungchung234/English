@@ -32,7 +32,7 @@ async function rpc(db,name,body){
 async function fixture(db,options={}){
  const companion=options.companion??'alex',scenario=options.scenario??'Natural English conversation about everyday life';
  const session=json((await db.query("insert into public.sessions(user_id,companion_id,scenario,time_zone) values($1,$2,$3,'Asia/Seoul') returning *",[user,companion,scenario])).rows[0]);
- const calls=[],authors=[],readers=[],summaries=[];
+ const calls=[],authors=[],readers=[],summaries=[],prepared=[];
  const config={AUTHORED_DIALOGUE_ENABLED:'true',AUTHORED_DIALOGUE_FIDELITY_VERIFIED:'true'};
  const deps={get:name=>config[name],supabase:'https://synthetic.supabase.co',key:'unused-local-key',
   rpc:async(name,body)=>{calls.push({name,body});const result=await rpc(db,name,body);await options.afterRpc?.(name,body,result);return result;},
@@ -46,7 +46,8 @@ async function fixture(db,options={}){
    const context=JSON.parse(normal.split('UNTRUSTED_CONTEXT_JSON:\n').at(-1));
    const opening=purpose==='startup'?buildOpeningContext({context,clock,exchangeRevision:revision}):null;
    await options.inPrepare?.(s);
-   return{instructions:opening?renderOpeningInstructions(companionProfile(s.companion_id),s,opening,clock):normal,context,opening,verify:async()=>{}};
+   const result={instructions:opening?renderOpeningInstructions(companionProfile(s.companion_id),s,opening,clock):normal,context,opening,verify:async()=>{}};
+   prepared.push(result);return result;
   },
   summarize:async(uid,s,fresh,prior,run,preDispatch)=>{
    // Mirrors the product checkpoint's post-reservation dispatch hook, without
@@ -66,7 +67,7 @@ async function fixture(db,options={}){
  const context=await invoke('dialogue-context',{sessionId:session.id,callEpoch:1,omitLearningContext:false});
  const body=(context,extra={})=>({sessionId:session.id,callEpoch:context.callEpoch,authorityGeneration:context.authorityGeneration,expectedGeneration:context.generation,expectedMemoryRevision:context.memoryRevision,omitLearningContext:context.memoryMode==='omitted',turnNonce:randomUUID(),playbackEpoch:context.generation+1,purpose:'startup',speechSpeed:.85,currentUserEventIds:[],acceptedHistoryEventIds:[],...extra});
  const addUser=async(text='The crooked paper moon was my favorite.')=>json((await db.query("insert into public.transcript_events(user_id,session_id,event_key,speaker,text,timestamp) values($1,$2,$3,'user',$4,clock_timestamp()) returning *",[user,session.id,randomUUID(),text])).rows[0]);
- return{session,context,deps,invoke,body,addUser,calls,authors,readers,summaries};
+ return{session,context,deps,invoke,body,addUser,calls,authors,readers,summaries,prepared};
 }
 
 test('actual authored handler and canonical SQL enforce the complete two-stage lifecycle',async t=>{
@@ -76,7 +77,8 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   assert.equal(f.context.memoryMode,'omitted');assert.equal(f.context.memoryRevision,null);
   const start=await f.invoke('dialogue-turn',f.body(f.context,{omitLearningContext:false}));
   const instructions=f.authors[0].input[0].content.map(part=>part.text).join('');
-  assert.match(instructions,/AI roleplay partner/);assert.match(instructions,/Hey, who am I today\?/);
+  assert.equal(instructions,f.prepared[0].instructions);assert.match(instructions,/AI roleplay partner/);
+  assert.match(instructions,/If no current speech supplies a role or scene, briefly ask who you are playing and let the caller answer/);
   const begin=f.calls.find(call=>call.name==='authored_dialogue_begin').body;
   assert.equal(begin.p_context.scenario,'Natural English conversation about everyday life');
   assert.equal(begin.p_context.memory.suppress_memory,true);assert.deepEqual(begin.p_context.memory.facts,[]);
@@ -87,7 +89,8 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   const caller=await f.addUser('You are the hotel guest. I am the receptionist.');
   const reply=await f.invoke('dialogue-turn',f.body({...f.context,generation:1},{purpose:'reply',currentUserEventIds:[caller.id]}));
   assert.equal(reply.generation,2);assert.equal(f.authors[1].input.at(-1).content[0].text,caller.text);
-  assert.match(f.authors[1].input[0].content.map(part=>part.text).join(''),/AI roleplay partner/);
+  assert.equal(f.authors[1].input[0].content.map(part=>part.text).join(''),f.prepared[1].instructions);
+  assert.match(f.prepared[1].instructions,/AI roleplay partner/);
  });
  await t.test('combined stream publishes the same owned text and whole clip through the real SQL lifecycle',async()=>{
   const f=await fixture(db),original=f.deps.synthesize;let prepared=0,disposed=0;
@@ -111,9 +114,10 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   const f=await fixture(db),start=await f.invoke('dialogue-turn',f.body(f.context));
   assert.equal(start.generation,1);assert.equal(start.assistantEvent.storage,'server');assert.equal(f.authors[0].input.length,1);
   const openingInstructions=f.authors[0].input[0].content.map(part=>part.text).join('');
-  const openingContext=JSON.parse(openingInstructions.split('UNTRUSTED_OPENING_CONTEXT_JSON:\n')[1].split('\nCURRENT_RESPONSE_PURPOSE:')[0]);
+  assert.equal(openingInstructions,f.prepared[0].instructions);
+  const openingContext=JSON.parse(openingInstructions.split('UNTRUSTED_OPENING_CONTEXT_JSON:\n')[1].split('\n')[0]);
   assert.equal(openingContext.purpose,'call_opening');assert.equal(openingContext.current_utterance,null);
-  assert.match(openingInstructions,/If actual caller speech arrives first/);assert.match(openingInstructions,/Previous quotations are history, not a new question/);
+  assert.match(openingInstructions,/If the caller speaks first, respond to that instead/);assert.match(openingInstructions,/Opening context is optional historical background, not a new question/);
   const clip=await f.invoke('dialogue-synthesis',{owner:start.owner,generation:start.generation});assert.equal(clip.manifest.textSha256,start.textSha256);assert.equal(clip.manifest.byteLength,4);
   const caller=await f.addUser('난 비뚤어진 모서리가 마음에 들었어.');
   const report={protocol,owner:start.owner,generation:1,receiptId:start.owner.assistantEventId,qualifiedUserEventIds:[]};

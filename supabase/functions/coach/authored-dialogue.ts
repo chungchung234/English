@@ -10,8 +10,15 @@ import { createPreparedRealtimeReader, createRealtimeReader, FIDELITY_POLICY_VER
 export const AUTHORED_DIALOGUE_PROTOCOL = 'authored_dialogue_v1';
 export const AUTHORED_DIALOGUE_POLICY = '2026-11-14-authored-dialogue-v1';
 export const JUNO_AUTHORED_POLICY = '2026-11-22-juno-authored-v1';
+export const ALEX_AUTHORED_POLICY = '2026-11-22-alex-authored-v1';
+export const MIA_AUTHORED_POLICY = '2026-11-22-mia-authored-v1';
 const protocol = AUTHORED_DIALOGUE_PROTOCOL;
-const junoAuthorPolicy = Object.freeze({ model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, verbosity: 'low' as const });
+const companionAuthorPolicy = Object.freeze({ model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, verbosity: 'low' as const });
+const companionRollouts = Object.freeze({
+  juno: { prefix: 'JUNO_AUTHORED_DIALOGUE', version: JUNO_AUTHORED_POLICY },
+  alex: { prefix: 'ALEX_AUTHORED_DIALOGUE', version: ALEX_AUTHORED_POLICY },
+  mia: { prefix: 'MIA_AUTHORED_DIALOGUE', version: MIA_AUTHORED_POLICY },
+});
 // https://supabase.com/docs/guides/functions/regional-invocation
 const invocationRegions = new Set(['ap-northeast-1', 'ap-northeast-2', 'ap-south-1', 'ap-southeast-1', 'ap-southeast-2',
   'ca-central-1', 'us-east-1', 'us-west-1', 'us-west-2', 'eu-central-1', 'eu-central-2', 'eu-west-1', 'eu-west-2', 'eu-west-3', 'sa-east-1']);
@@ -43,27 +50,42 @@ function revision(value: unknown): number | null { return value === null ? null 
 function ids(value: unknown): string[] { if (!Array.isArray(value) || value.length > 3000 || value.some(id => typeof id !== 'string' || !uuidPattern.test(id)) || new Set(value.map(id => id.toLowerCase())).size !== value.length) throw invalid(); return value.map(id => id.toLowerCase()); }
 function omitted(value: unknown): boolean { if (typeof value !== 'boolean') throw invalid(); return value; }
 function reservationCeiling(get: DialogueDependencies['get']): number | null { const n = Number(get('AUTHORED_SYNTHESIS_MAX_RESERVATION_USD') ?? 1); return Number.isFinite(n) && n > 0 && n <= 1 ? n : null; }
+export function companionAuthoredDialogueCapability(get: DialogueDependencies['get'], companionId: CompanionId): boolean {
+  if (!Object.hasOwn(companionRollouts, companionId)) return false;
+  const { prefix } = companionRollouts[companionId];
+  return get(prefix + '_ENABLED') === 'true' && get(prefix + '_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null;
+}
 export function junoAuthoredDialogueCapability(get: DialogueDependencies['get']): boolean {
-  return get('JUNO_AUTHORED_DIALOGUE_ENABLED') === 'true' && get('JUNO_AUTHORED_DIALOGUE_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null;
+  return companionAuthoredDialogueCapability(get, 'juno');
 }
 export function authoredDialogueCapability(get: DialogueDependencies['get'], companionId?: CompanionId): boolean {
   return (get('AUTHORED_DIALOGUE_ENABLED') === 'true' && get('AUTHORED_DIALOGUE_FIDELITY_VERIFIED') === 'true' && reservationCeiling(get) !== null) ||
-    (companionId === 'juno' && junoAuthoredDialogueCapability(get));
+    (companionId !== undefined && companionAuthoredDialogueCapability(get, companionId));
+}
+export function companionAuthoredVoiceConfiguration(get: DialogueDependencies['get'], companionId: CompanionId) {
+  if (!companionAuthoredDialogueCapability(get, companionId)) return undefined;
+  const { prefix, version } = companionRollouts[companionId], region = get(prefix + '_REGION');
+  return { transport: protocol, streamed: true, policy_version: version,
+    author_model: companionAuthorPolicy.model, author_reasoning: companionAuthorPolicy.effort, synthesis_model: SYNTHESIS_MODEL,
+    ...(region && invocationRegions.has(region) ? { invocation_region: region } : {}) };
+}
+export function companionAuthoredVoiceConfigurations(get: DialogueDependencies['get']) {
+  return Object.fromEntries(COMPANIONS.flatMap(({ id }) => {
+    const configuration = companionAuthoredVoiceConfiguration(get, id);
+    return configuration ? [[id, configuration]] : [];
+  }));
 }
 export function junoAuthoredVoiceConfiguration(get: DialogueDependencies['get']) {
-  const region = get('JUNO_AUTHORED_DIALOGUE_REGION');
-  return junoAuthoredDialogueCapability(get) ? { transport: protocol, streamed: true, policy_version: JUNO_AUTHORED_POLICY,
-    author_model: junoAuthorPolicy.model, author_reasoning: junoAuthorPolicy.effort, synthesis_model: SYNTHESIS_MODEL,
-    ...(region && invocationRegions.has(region) ? { invocation_region: region } : {}) } : undefined;
+  return companionAuthoredVoiceConfiguration(get, 'juno');
 }
 function requireAuthoredCapability(get: DialogueDependencies['get'], companionId?: CompanionId) {
-  if (!(companionId === undefined ? authoredDialogueCapability(get) || junoAuthoredDialogueCapability(get) : authoredDialogueCapability(get, companionId))) {
+  if (!(companionId === undefined ? authoredDialogueCapability(get) || COMPANIONS.some(({ id }) => companionAuthoredDialogueCapability(get, id)) : authoredDialogueCapability(get, companionId))) {
     throw new AppError(409, 'AUTHORED_DIALOGUE_DISABLED', 'This conversation option is not available.');
   }
 }
 function authoredRuntime(session: DialogueSession, get: DialogueDependencies['get']) {
-  const configuration = session.companion_id === 'juno' ? junoAuthoredVoiceConfiguration(get) : undefined;
-  return { configuration, policy: configuration ? junoAuthorPolicy : reviewPolicy('session', get), version: configuration ? JUNO_AUTHORED_POLICY : AUTHORED_DIALOGUE_POLICY };
+  const configuration = companionAuthoredVoiceConfiguration(get, session.companion_id);
+  return { configuration, policy: configuration ? companionAuthorPolicy : reviewPolicy('session', get), version: configuration?.policy_version ?? AUTHORED_DIALOGUE_POLICY };
 }
 const scopeOf = (deps: DialogueDependencies, userId: string) => deps.supabase.replace(/\/$/, '') + '|' + userId;
 function ownerOf(value: unknown, deps: DialogueDependencies, userId: string): PlaybackOwner {

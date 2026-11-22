@@ -37,7 +37,6 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
   const memory = new Map(), routes = new Map(), attemptedRoutes = new Map(), unconfirmedRoutes = new Set(), routeConflicts = new Set(), writes = new Set(), flights = new Map(), retries = new Map(), accountRetries = new Map();
   const store = () => storage ??= createLearningOutbox('loop-authored-playback-v1');
   const identity = value => value.owner.scope + '|' + value.receiptId;
-  const regionOf = (value, region) => value.owner.companionId === 'juno' ? validInvocationRegion(region) : undefined;
   const retainRoute = (id, region) => {
     // If a memory-only receipt was already sent, a later conflicting durable
     // route cannot turn its backoff into a retry in another region.
@@ -57,7 +56,7 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
     let durable = [];
     try {
       const rows = (await store().list(scope)).map(row => ({ value: report(row.body), region: row.invocation_region }));
-      durable = rows.map(({ value, region }) => { retainRoute(identity(value), regionOf(value, region)); return value; });
+      durable = rows.map(({ value, region }) => { retainRoute(identity(value), validInvocationRegion(region)); return value; });
       // A completed read resolves both an existing row and its confirmed
       // absence. A failed read cannot change a previously pinned receipt.
       for (const [id, value] of memory) if (value.owner.scope === scope) unconfirmedRoutes.delete(id);
@@ -73,7 +72,7 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
   return {
     queue(value, options = {}) {
       const normalized = report(value), id = identity(normalized), old = memory.get(id);
-      const requestedRegion = regionOf(normalized, options.invocation_region);
+      const requestedRegion = validInvocationRegion(options.invocation_region);
       if (old && JSON.stringify(old) !== JSON.stringify(normalized)) throw new TypeError('Playback report identity changed.');
       const prior = [...writes];
       const work = Promise.allSettled(prior).then(async () => {
@@ -82,12 +81,12 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
         let durable, region = routes.has(id) ? routes.get(id) : requestedRegion;
         try { durable = await store().list(normalized.owner.scope); }
         catch {
-          if (normalized.owner.companionId === 'juno' && !routes.has(id)) unconfirmedRoutes.add(id);
+          if (!routes.has(id)) unconfirmedRoutes.add(id);
           memory.set(id, normalized); retainRoute(id, region); return;
-        } // Optional persistence unavailable; preserve evidence while resolving any unknown Juno route before delivery.
+        } // Optional persistence unavailable; preserve evidence while resolving any unknown receipt route before delivery.
         const existing = durable.find(row => row.id === normalized.receiptId);
         if (existing && JSON.stringify(report(existing.body)) !== JSON.stringify(normalized)) throw new TypeError('Playback report identity changed.');
-        if (existing) region = regionOf(normalized, existing.invocation_region);
+        if (existing) region = validInvocationRegion(existing.invocation_region);
         let writeError;
         try {
           await store().put(normalized.owner.scope, { id: normalized.receiptId, kind: 'event',
@@ -101,11 +100,11 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
         try { confirmed = (await store().list(normalized.owner.scope)).find(row => row.id === normalized.receiptId); }
         catch(error) {
           if (writeError) throw error;
-          if (normalized.owner.companionId === 'juno') unconfirmedRoutes.add(id);
+          unconfirmedRoutes.add(id);
           memory.set(id, normalized); retainRoute(id, region); return;
         }
         if(confirmed&&JSON.stringify(report(confirmed.body))!==JSON.stringify(normalized))throw writeError || new TypeError('Playback report identity changed.');
-        if(confirmed)region=regionOf(normalized,confirmed.invocation_region);
+        if(confirmed)region=validInvocationRegion(confirmed.invocation_region);
         unconfirmedRoutes.delete(id);
         memory.set(id, normalized); retainRoute(id, region);
       }).finally(() => writes.delete(work));

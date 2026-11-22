@@ -457,9 +457,10 @@ test('durable report identity survives reload, duplicate queue timestamps, and c
   assert.equal((await reloaded.flush()).delivered, 1);
 });
 
-test('Juno playback keeps its local region through reload, scope changes and network retries without modifying report authority', async () => {
+test('each companion playback keeps its local region through reload, scope changes and network retries without modifying report authority', async () => {
+ for (const companion of ['alex', 'mia', 'juno']) {
   const storage = storageFixture(), value = playbackReport(), otherScope = `https://service.example|${uid(99)}`;
-  value.owner.companionId = 'juno';
+  value.owner.companionId = companion;
   const options = { invocation_region: 'ap-northeast-1' }, original = clone(value), sent = []; let active = scope, time = 0;
   const first = createAuthoredPlaybackDelivery({ storage, getScope: () => active, send: async body => ack(body) });
   const queued = first.queue(value, options); options.invocation_region = 'us-west-2'; await queued;
@@ -472,10 +473,11 @@ test('Juno playback keeps its local region through reload, scope changes and net
   active = scope; await reloaded.flush(); assert.equal(sent.length, 1); await reloaded.flush(); assert.equal(sent.length, 1, 'network failure cannot immediately retry or drop the pin');
   time = 10_000; assert.equal((await reloaded.flush()).delivered, 1);
   assert.deepEqual(sent, [1, 2].map(() => ({ body: original, owner: scope, region: 'ap-northeast-1' })));
+ }
 });
 
-test('old, invalid-region and non-Juno playback rows retain their unpinned legacy route', async () => {
-  for (const [companion, region] of [['juno', undefined], ['juno', 'any'], ['juno', 'ap-northeast-1&x=y'], ['mia', 'ap-northeast-1'], ['alex', 'ap-northeast-1']]) {
+test('old and invalid-region playback rows retain their unpinned legacy route for all companions', async () => {
+  for (const [companion, region] of ['alex', 'mia', 'juno'].flatMap(companion => [undefined, 'any', 'ap-northeast-1&x=y'].map(region => [companion, region]))) {
     const storage = storageFixture(), value = playbackReport(); value.owner.companionId = companion;
     await storage.put(scope, { id: value.receiptId, kind: 'event', created_at: new Date().toISOString(), body: value, ...(region === undefined ? {} : { invocation_region: region }) });
     const sent = [], delivery = createAuthoredPlaybackDelivery({ storage, getScope: () => scope, send: async (body, owner, selectedRegion) => {
@@ -485,8 +487,9 @@ test('old, invalid-region and non-Juno playback rows retain their unpinned legac
   }
 });
 
-test('a concurrent identical receipt keeps its first durable region when put ignores local metadata differences', async () => {
-  const value = playbackReport(); value.owner.companionId = 'juno';
+test('each companion concurrent receipt keeps its first durable region when put ignores metadata differences', async () => {
+ for (const companion of ['alex', 'mia', 'juno']) {
+  const value = playbackReport(); value.owner.companionId = companion;
   let row, readable = true, time = 0; const regions = [];
   const storage = {
     async list() { if (!readable) throw Error('Temporary IndexedDB read failure'); return row ? [clone(row)] : []; },
@@ -502,10 +505,12 @@ test('a concurrent identical receipt keeps its first durable region when put ign
   assert.deepEqual(regions, [], 'an ambiguous successful put cannot send an unconfirmed region');
   readable = true; await delivery.flush(); assert.deepEqual(regions, ['ap-northeast-1']);
   time = 10_000; await delivery.flush(); assert.deepEqual(regions, ['ap-northeast-1', 'ap-northeast-1']);
+ }
 });
 
-test('a later durable region conflict cannot move a previously sent memory-only receipt to another region', async () => {
-  const storage = storageFixture(), value = playbackReport(), regions = []; value.owner.companionId = 'juno';
+test('each companion later durable region conflict cannot move a sent memory-only receipt to another region', async () => {
+ for (const companion of ['alex', 'mia', 'juno']) {
+  const storage = storageFixture(), value = playbackReport(), regions = []; value.owner.companionId = companion;
   const put = storage.put; storage.put = async () => { throw Error('Quota unavailable'); }; let time = 0;
   const delivery = createAuthoredPlaybackDelivery({ storage, getScope: () => scope, now: () => time, send: async (body, owner, region) => { regions.push(region); throw TypeError('Network unavailable'); } });
   await delivery.queue(value, { invocation_region: 'us-west-2' }); await delivery.flush(); assert.deepEqual(regions, ['us-west-2']);
@@ -513,6 +518,7 @@ test('a later durable region conflict cannot move a previously sent memory-only 
   await storage.put(scope, { id: value.receiptId, kind: 'event', created_at: new Date().toISOString(), body: value, invocation_region: 'ap-northeast-1' });
   time = 10_000; await delivery.flush(); assert.deepEqual(regions, ['us-west-2'], 'conflicting routing defers this sender instead of failing over');
   assert.deepEqual(await delivery.pending(scope, pendingAuthority), [value], 'the immutable report remains available for its source-bound transaction');
+ }
 });
 
 test('a rejected legacy report backs off without blocking later completion reports or changing its immutable owner', async () => {
@@ -587,12 +593,15 @@ test('recovered durable identity wins over conflicting memory captured while sto
 });
 
 test('concurrent changed payloads cannot overwrite the first immutable report when disk reads are unavailable', async () => {
-  const storage = { async list() { throw Error('disk unavailable'); }, async put() { throw Error('must not write without an identity check'); }, async remove() {} };
+  let readable = false;
+  const storage = { async list() { if (!readable) throw Error('disk unavailable'); return []; }, async put() { throw Error('must not write without an identity check'); }, async remove() {} };
   const sent = [], delivery = createAuthoredPlaybackDelivery({ storage, getScope: () => scope, send: async body => { sent.push(clone(body)); return ack(body); } });
   const first = delivery.queue(playbackReport()), changed = delivery.queue({ ...playbackReport(), generation: 77 });
   const settled = await Promise.allSettled([first, changed]);
   assert.equal(settled[0].status, 'fulfilled'); assert.equal(settled[1].status, 'rejected');
   const pending = await delivery.pending(scope, pendingAuthority); assert.equal(pending.length, 1); assert.equal(pending[0].generation, 1);
+  assert.equal((await delivery.flush()).delivered, 0); assert.equal(sent.length, 0, 'an unreadable prior route cannot authorize an unpinned send');
+  readable = true;
   assert.equal((await delivery.flush()).delivered, 1); assert.equal(sent[0].generation, 1);
 });
 

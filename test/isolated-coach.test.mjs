@@ -11,7 +11,8 @@ test('isolated deployment packages the transitive coach modules and cleans only 
   const parsed=new URL(url);seen.push({path:parsed.pathname,method:options.method});
   if(parsed.pathname.endsWith('/functions/deploy')){
    const files=options.body.getAll('file'),names=files.map(file=>file.name);
-   for(const [name,source] of sources){assert(names.includes(name),'Missing transitive TypeScript module');const text=await files.find(f=>f.name===name).text();if(name==='index.ts'){assert(text.includes(user));assert(text.includes("const mode='public'"));}else assert.equal(text,source);}
+   assert.deepEqual(names.sort(),[...sources.keys()].sort(),'Upload must contain exactly the transitive TypeScript modules');
+   for(const [name,source] of sources){const text=await files.find(f=>f.name===name).text();if(name==='index.ts'){assert(text.includes(user));assert(text.includes("const mode='public'"));}else assert.equal(text,source);}
    return new Response(JSON.stringify({status:'ACTIVE'}),{status:200});
   }
   if(parsed.pathname.endsWith('/database/query')){const body=JSON.parse(options.body);assert(body.query.includes("email like '%@example.invalid'"));assert(!body.query.includes('ACCESS_MODE'));return new Response('[]',{status:200});}

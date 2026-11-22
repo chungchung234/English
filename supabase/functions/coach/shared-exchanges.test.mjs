@@ -50,7 +50,8 @@ test('normal and selected opening instructions deliver shared context without co
   threads:[{note:'Found a small bakery on a side street.',state:'stated',when:null,follow_up:null,evidence_ids:[id(2)]}],turns:[{id:id(2),speaker:'user',text:pair().caller.quote,timestamp:pair().caller.timestamp}]}});
  const session={id:id(10),user_id:id(11),companion_id:'alex',scenario:'Natural English conversation about everyday life',status:'active',ended_at:null,created_at:clock.session_created_at,time_zone:'Asia/Seoul'};
  const normal=renderVoiceInstructions(companionProfile('alex'),session,m,undefined,clock);
- assert(normal.indexOf('CHARACTER_POINT_OF_VIEW:')<normal.indexOf('CONVERSATION_POLICY:'));
+ assert.match(normal, /Alex's quotations establish only what Alex said, never caller facts, agreement/);
+ assert.match(normal, /A recorded playback does not prove that a person heard or agreed with it/);
  const context=JSON.parse(normal.split('UNTRUSTED_CONTEXT_JSON:\n')[1]);assert.deepEqual(context.memory.shared_exchanges,[pair()]);assert.deepEqual(context.memory.facts,[]);
  const opening=buildOpeningContext({context,clock,exchangeRevision:7});assert.equal(opening.current_utterance,null);assert.deepEqual(opening.shared_exchange,pair());assert(bytes(JSON.stringify(opening))<=OPENING_BOUNDS.maxBytes);
  const rendered=renderOpeningInstructions(companionProfile('alex'),session,opening,clock);

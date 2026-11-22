@@ -15,13 +15,20 @@ test('Juno scoped authored transport wins over global realtime and retains its s
   assert.deepEqual(selected, { companionId: 'juno', ...descriptor(), manualTurns: true });
 });
 
-test('Alex and Mia keep global realtime even if other companion descriptors advertise authored', () => {
-  const capabilities = { ...direct(), companion_voice: { juno: descriptor(), alex: descriptor(), mia: descriptor() } };
-  for (const companion of ['alex', 'mia']) {
-    assert.deepEqual(selectVoiceTransport(capabilities, companion), {
-      companionId: companion, transport: 'realtime_webrtc_v1', streamed: false, manualTurns: true,
-    });
+test('each companion selects only its own descriptor while unconfigured companions stay on global realtime', () => {
+  for (const selected of ['alex', 'mia', 'juno']) {
+    const scoped = { ...descriptor(), policy_version: 'policy-' + selected, invocation_region: 'ap-northeast-1' };
+    const capabilities = { ...direct(), companion_voice: { [selected]: scoped } };
+    for (const companionId of ['alex', 'mia', 'juno']) {
+      assert.deepEqual(selectVoiceTransport(capabilities, companionId), companionId === selected
+        ? { companionId, ...scoped, manualTurns: true }
+        : { companionId, transport: 'realtime_webrtc_v1', streamed: false, manualTurns: true });
+    }
   }
+  const capabilities = { ...direct(), companion_voice: Object.fromEntries(['alex', 'mia', 'juno'].map(id => [id, { ...descriptor(), policy_version: 'policy-' + id }])) };
+  for (const id of ['alex', 'mia', 'juno']) assert.equal(selectVoiceTransport(capabilities, id).policy_version, 'policy-' + id);
+  capabilities.companion_voice.unknown = descriptor();
+  assert.equal(selectVoiceTransport(capabilities, 'unknown').transport, 'realtime_webrtc_v1');
 });
 
 test('old servers retain global authored fallback and explicit realtime priority', () => {
@@ -42,11 +49,13 @@ test('missing or invalid scoped descriptor preserves the global choice', () => {
     ...['policy_version', 'author_model', 'author_reasoning', 'synthesis_model'].flatMap(key => [
       { ...descriptor(), [key]: undefined }, { ...descriptor(), [key]: '  ' }, { ...descriptor(), [key]: 1 },
     ])];
-  for (const juno of invalid) {
-    assert.equal(selectVoiceTransport({ ...direct(), companion_voice: { juno } }, 'juno').transport, 'realtime_webrtc_v1');
-    assert.equal(selectVoiceTransport({ authored_dialogue_v1: true, companion_voice: { juno } }, 'juno').transport, 'authored_dialogue_v1');
+  for (const companionId of ['alex', 'mia', 'juno']) {
+    for (const value of invalid) {
+      assert.equal(selectVoiceTransport({ ...direct(), companion_voice: { [companionId]: value } }, companionId).transport, 'realtime_webrtc_v1');
+      assert.equal(selectVoiceTransport({ authored_dialogue_v1: true, companion_voice: { [companionId]: value } }, companionId).transport, 'authored_dialogue_v1');
+    }
+    assert.equal(selectVoiceTransport({ ...direct(), companion_voice: Object.create({ [companionId]: descriptor() }) }, companionId).transport, 'realtime_webrtc_v1');
   }
-  assert.equal(selectVoiceTransport({ ...direct(), companion_voice: Object.create({ juno: descriptor() }) }, 'juno').transport, 'realtime_webrtc_v1');
 });
 
 test('in-flight selection is an immutable copy when cards or config change', () => {
@@ -100,9 +109,20 @@ test('regional query preserves endpoint and existing parameters without acceptin
     'https://other.example/functions/v1/coach/dialogue-response', '//other.example/functions/v1/coach/dialogue-response',
     '/functions/v1/coach/dialogue-response/../voice', '/functions/v1/coach/dialogue-unknown']) assert.equal(authoredInvocationPath(path, selected), path);
   const path = '/functions/v1/coach/dialogue-response?keep=1';
-  for (const transport of [undefined, { ...selected, companionId: 'mia' }, { ...selected, companionId: 'alex' },
+  for (const transport of [undefined, { ...selected, companionId: 'unknown' }, { ...selected, companionId: '__proto__' },
     { ...selected, transport: 'realtime_webrtc_v1' }, { ...selected, invocation_region: 'ap-northeast-1&secret=x' }]) {
     assert.equal(authoredInvocationPath(path, transport), path);
   }
   assert.equal(selectVoiceTransport({ authored_dialogue_v1: true, invocation_region: 'ap-northeast-1' }, 'juno').invocation_region, undefined);
+});
+
+ test('regional routing is bound to the selected companion descriptor rather than another card', () => {
+  const regions = { alex: 'eu-west-1', mia: 'ap-northeast-1', juno: 'us-west-2' };
+  const capabilities = { ...direct(), companion_voice: Object.fromEntries(Object.entries(regions).map(([id, invocation_region]) => [id, { ...descriptor(), invocation_region }])) };
+  for (const [companionId, expected] of Object.entries(regions)) {
+    const transport = selectVoiceTransport(capabilities, companionId);
+    capabilities.companion_voice[companionId].invocation_region = 'ap-south-1';
+    assert.equal(new URL(authoredInvocationPath('/functions/v1/coach/dialogue-response', transport), 'https://service.example').searchParams.get('forceFunctionRegion'), expected);
+    assert.equal(authoredInvocationPath('/functions/v1/coach/voice', transport), '/functions/v1/coach/voice');
+  }
 });

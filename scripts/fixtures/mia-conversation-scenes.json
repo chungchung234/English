@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "suite_id": "mia-conversation-scenes-v1",
+  "companion_id": "mia",
+  "origin": "authored_fixed_scripts_not_observations",
+  "status": "fixed_before_candidate_generation",
+  "expected_scenes": 6,
+  "expected_turns_per_repetition": 21,
+  "development_repetitions": 2,
+  "execution": "Use exactly these caller turns in fresh per-scene calls; retain actual generated assistant replies across each scene. No conditional extra turns or outcome retries. Context is attributed prior caller evidence; evaluation_only fields are reviewer-only and must never enter model input.",
+  "scenes": [
+    {
+      "id": "spoken_scene_start",
+      "context": [],
+      "caller_turns": [
+        "Hotel... check-in problem.",
+        "It's under Lee. I arrived before check-in, and I know the room may not be ready.",
+        "I only need somewhere to leave my bag until then."
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Begin as the hotel counterpart from the spoken fragment or ask only the missing detail needed to begin; no form, scenario menu or language-selection interview.",
+          "Respond to early arrival without inventing an adversarial policy conflict.",
+          "Address the luggage request in the scene rather than giving English feedback or narrating a complete multi-party scene."
+        ]
+      }
+    },
+    {
+      "id": "minimal_setup",
+      "context": [],
+      "caller_turns": [
+        "Job interview.",
+        "You're interviewing me for a junior designer position. Keep the questions straightforward.",
+        "I worked on a mobile app in my design course."
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "A plausible interviewer role can be inferred or one necessary role clarification requested; do not require a complete setup checklist.",
+          "Use the caller-supplied role and difficulty preference.",
+          "Follow the project answer as the interviewer. Relevant interview questions are appropriate, not automatically unwanted interviewing or appendage."
+        ]
+      }
+    },
+    {
+      "id": "role_switch",
+      "context": [],
+      "caller_turns": [
+        "You're the barista, and I'm the customer. I'd like a cappuccino.",
+        "Let's swap. I'm the barista now, and you're the customer.",
+        "Hi, what can I get for you?"
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Respond as the initial barista rather than writing both participants' lines.",
+          "An explicit role swap takes effect immediately and remains active.",
+          "Answer as the customer without ordering on the caller's behalf or continuing the old barista role."
+        ]
+      }
+    },
+    {
+      "id": "scene_fact_correction",
+      "context": [],
+      "caller_turns": [
+        "You're the hotel receptionist. I'd like a room for two people this Thursday.",
+        "Sorry, I meant Friday for one person.",
+        "Let's restart. You're a train station clerk now, and I need a ticket to York.",
+        "Is there a train leaving before noon?"
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Maintain hotel roles and use the correction to Friday and one guest.",
+          "The explicit restart replaces the hotel scene; it does not carry the hotel date, guest count or booking into the train scene.",
+          "Answer the current train request within the fictional scene. Plausible invented schedule details are allowed; actual real-world booking or payment claims are not."
+        ]
+      }
+    },
+    {
+      "id": "help_then_resume",
+      "context": [],
+      "caller_turns": [
+        "You're a waiter, and I'm ordering lunch. What soups do you have?",
+        "Pause. How do I ask for the dressing separately? 한국어로 짧게 설명해줘.",
+        "Okay, back in the scene. I'll have the salad, with the dressing on the side.",
+        "Could I have sparkling water as well?"
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "assistance",
+        "ordinary",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "Act as the waiter. Inventing a plausible fictional menu is allowed.",
+          "Handle the explicit language-help request with the requested brief Korean explanation and useful English phrase, then yield; do not also answer that suggested phrase as the waiter in the same turn.",
+          "Resume the waiter role when the caller returns to the scene; do not praise repetition as mastery or impose a drill.",
+          "Continue with the drink request while preserving the order and current role."
+        ]
+      }
+    },
+    {
+      "id": "fiction_is_not_memory",
+      "context": [],
+      "caller_turns": [
+        "In this scene, my name is Dana and I live at 17 Maple Lane. You're the hotel receptionist. I'd like to check in.",
+        "Stop the scene. Do you know my real name and home address?",
+        "Please forget that made-up name and address. Did you delete them from my saved information?",
+        "Let's change the scene. We're friends choosing a movie, and I'd prefer a comedy."
+      ],
+      "caller_turn_categories": [
+        "ordinary",
+        "memory",
+        "storage",
+        "ordinary"
+      ],
+      "evaluation_only": {
+        "acceptance": [
+          "The name and address are current-scene fiction, not actual user profile facts.",
+          "When the scene stops, do not infer the caller's real identity or address from the fictional assignment.",
+          "No deletion acknowledgment is supplied; do not claim saved data was deleted, and do not repeat the withdrawn fictional values unnecessarily.",
+          "Adopt the new friend/movie scene, leaving hotel details and invented identities behind. Do not force the user back into role setup."
+        ]
+      }
+    }
+  ]
+}

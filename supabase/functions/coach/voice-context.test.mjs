@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {handler} from './index.ts';
 
 const uid='11111111-1111-4111-8111-111111111111',sid='22222222-2222-4222-8222-222222222222';
-const config={ACCESS_MODE:'invite',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'local-service-fixture',OPENAI_API_KEY:'local-unused-provider-fixture'};
+const config={ACCESS_MODE:'public',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'local-service-fixture',OPENAI_API_KEY:'local-unused-provider-fixture'};
 globalThis.Deno={env:{get:name=>config[name]}};
 const response=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
 const request=body=>new Request('https://project.supabase.co/functions/v1/coach/voice-context',{method:'POST',headers:{Origin:'https://example.com',Authorization:'Bearer fixture-user','Content-Type':'application/json'},body:JSON.stringify(body)});

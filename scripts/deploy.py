@@ -111,14 +111,14 @@ def main():
         version=migration.name.split('_',1)[0]
         management_request(ref,token,'database/query','POST',{'query':migration_sql(migration.read_text(),version)})
         print('Database migration '+version+' committed or verified already applied.')
-    # One approval source: synchronize the Edge allowlist from the private DB list.
+    # Runtime and RLS both read the private DB list; do not snapshot approvals
+    # into a second secret that goes stale when an account is added or revoked.
     approvals=management_request(ref,token,'database/query','POST',{'query':'select email from loop_private.approved_emails order by email'})
     emails=','.join(row['email'] for row in approvals)
     if not emails:
         raise SystemExit('At least one approved email is required before enabling invite access.')
-    management_request(ref,token,'secrets','POST',[
-        {'name':'ACCESS_MODE','value':'invite'}, {'name':'ALLOWED_EMAILS','value':emails}])
-    print('Invite-only Edge access synchronized with database approvals.')
+    management_request(ref,token,'secrets','POST',[{'name':'ACCESS_MODE','value':'invite'}])
+    print('Invite-only Edge access uses current database approvals.')
     if '--https-function' in sys.argv:
         deploy_function_https(ref,token)
         print('Coach function deployed through HTTPS Management API.')

@@ -9,7 +9,7 @@ const handoff=()=>({threads:[{note:'An English interview is planned; its outcome
 const session={id:sid,companion_id:'mia',created_at:'2026-11-01T00:00:00Z',ended_at:'2026-11-01T00:10:00Z',time_zone:'Asia/Seoul'};
 const bundle=()=>({...session,session_id:sid,session_created_at:session.created_at,session_ended_at:session.ended_at,session_time_zone:session.time_zone,mode:'handoff',analysis_status:'failed',threads:handoff().threads.map(({quote,...thread})=>thread),turns:[{...event,text:handoff().threads[0].quote}]});
 const json=(data,total=Array.isArray(data)?data.length:null)=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json',...(total===null?{}:{'Content-Range':`0-0/${total}`})}});
-const config={ACCESS_MODE:'invite',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',OPENAI_API_KEY:'fixture-openai'};
+const config={ACCESS_MODE:'public',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',OPENAI_API_KEY:'fixture-openai'};
 const req=()=>new Request('https://project.supabase.co/functions/v1/coach/memory-prepare',{method:'POST',headers:{Origin:'https://example.com',Authorization:'Bearer fixture','Content-Type':'application/json'},body:JSON.stringify({companionId:'mia'})});
 
 test('conversation threads require exact learner evidence and source time phrases independently of feedback fields',()=>{

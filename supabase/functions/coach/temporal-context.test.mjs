@@ -78,7 +78,7 @@ test('generic opening spends no query embedding and continued retrieval uses onl
 });
 
 const json = (value, count = Array.isArray(value) ? value.length : null) => new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', ...(count === null ? {} : { 'Content-Range': `0-${Math.max(0, count - 1)}/${count}` }) } });
-const config = { ACCESS_MODE: 'invite', ALLOWED_EMAILS: 'owner@example.com', ALLOWED_ORIGINS: 'https://example.com', SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'fixture-service', OPENAI_API_KEY: 'fixture-openai' };
+const config = { ACCESS_MODE: 'public', ALLOWED_EMAILS: 'owner@example.com', ALLOWED_ORIGINS: 'https://example.com', SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'fixture-service', OPENAI_API_KEY: 'fixture-openai' };
 const req = (endpoint, body) => new Request(`https://project.supabase.co/functions/v1/coach/${endpoint}`, { method: 'POST', headers: { Origin: 'https://example.com', Authorization: 'Bearer fixture-user', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 test('voice returns its approved dated instructions to the owning client while persistent receipts omit private memory text', async () => {

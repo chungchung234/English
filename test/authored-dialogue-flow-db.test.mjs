@@ -141,6 +141,30 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   current=await f.addUser('SOURCE_SNAPSHOT_CANARY');
   await assert.rejects(f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[current.id]})),/SOURCE_CHANGED/);assert.equal(f.authors.length,0);assert.equal(f.readers.length,0);
  });
+ await t.test('speech from a request cancelled before admission can continue as current input, never as accepted history',async()=>{
+  const f=await fixture(db,{companion:'juno'});
+  const first=await f.addUser('I have an important conference');
+  const abandoned=f.body(f.context,{purpose:'reply',currentUserEventIds:[first.id]});
+  const cancelled=await f.invoke('dialogue-cancel',{sessionId:f.session.id,callEpoch:1,authorityGeneration:1,turnNonce:abandoned.turnNonce,reason:'accepted_turn'});
+  assert.equal(cancelled.generation,0,'a cancellation before begin cannot attest that the input was admitted');
+  const second=await f.addUser('today'),third=await f.addUser('I am the presenter.');
+  await db.query("update public.transcript_events set timestamp=(select timestamp from public.transcript_events where id=$1)+case when id=$2 then interval '1 millisecond' else interval '2 milliseconds' end where id=any($3)",[first.id,second.id,[second.id,third.id]]);
+  await assert.rejects(f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[second.id,third.id],acceptedHistoryEventIds:[first.id]})),/DIALOGUE_UNQUALIFIED_HISTORY/);
+  assert.equal(f.authors.length,0,'an unadmitted source cannot silently become historical evidence');
+  const continued=await f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[first.id,second.id,third.id]}));
+  assert.equal(continued.generation,1);
+  assert.deepEqual(f.authors[0].input.slice(1).map(item=>item.content[0].text),[first.text,second.text,third.text]);
+  const row=(await db.query('select current_user_ids,history_ids from public.authored_dialogue_turns where id=$1',[continued.owner.turnId])).rows[0];
+  assert.deepEqual(row.current_user_ids,[first.id,second.id,third.id]);assert.deepEqual(row.history_ids,[]);
+  const reset=await f.invoke('dialogue-context',{sessionId:f.session.id,callEpoch:1,omitLearningContext:true,reset:true});
+  const fresh=await f.addUser('Can we discuss the presentation now?');
+  await assert.rejects(f.invoke('dialogue-turn',f.body(reset,{purpose:'reply',currentUserEventIds:[fresh.id],acceptedHistoryEventIds:[first.id]})),/DIALOGUE_RETIRED_HISTORY/);
+  await assert.rejects(f.invoke('dialogue-turn',f.body(reset,{purpose:'reply',currentUserEventIds:[first.id,fresh.id]})),/DIALOGUE_INVALID_CURRENT_SPEECH/);
+  const recovered=await f.invoke('dialogue-turn',f.body(reset,{purpose:'reply',currentUserEventIds:[fresh.id]}));
+  assert.equal(recovered.generation,2);
+  assert.deepEqual(f.authors[1].input.slice(1).map(item=>item.content[0].text),[fresh.text]);
+  assert.equal((await db.query('select text from public.transcript_events where id=$1',[first.id])).rows[0].text,first.text,'reset never deletes the saved original speech');
+ });
  await t.test('cost-await cancellation and source mutation fail the final writer and reader dispatch guards',async()=>{
   for(const [stage,mutation] of [['dialogue','cancel'],['dialogue_synthesis','cancel'],['dialogue','edit'],['dialogue_synthesis','edit']]){
    let caller;

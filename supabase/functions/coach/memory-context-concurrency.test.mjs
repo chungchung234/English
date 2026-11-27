@@ -47,6 +47,7 @@ async function withFixture(options, inspect) {
   globalThis.fetch = async (url, options_) => {
     const path = String(url), body = typeof options_?.body === 'string' ? JSON.parse(options_.body) : null;
     if (path.includes('/auth/v1/user')) return response({ id: userId, email: options.denied ? 'other@example.com' : 'owner@example.com', email_confirmed_at: '2026-01-01T00:00:00Z' });
+    if (path.includes('/rpc/is_approved_user')) return response(!options.denied);
     if (path.includes('/sessions?')) return response(options.foreign ? [] : [{ id: sessionId, user_id: userId, companion_id: 'alex', scenario: options.scenario ?? '', status: 'active' }]);
     if (path.includes('/learning_usage_prepare')) return response({ targets: [], source_version: 'session-v1' });
     if (path.includes('/learning_voice_context')) return read('learning', ++state.learningReads, body);

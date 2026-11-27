@@ -620,11 +620,13 @@ function activateCall(current) {
 }
 function confirmInitialCallPolicy(current,attempt) {
   if(current.policyConfirmation)return current.policyConfirmation;
-  const desired={type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false};
+  // Preserve the server's latency policy. Hard-coding semantic/low here used
+  // to undo the advertised VAD settings as soon as the data channel opened.
+  const desired=current.manualTurnPolicy||{type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false};
   current.policyConfirmation=current.requests.request({type:'session.update',session:{type:'realtime',audio:{input:{turn_detection:desired}}}},
     {stateAck:true,match:event=>{
       const policy=event.type==='session.updated'&&event.session?.audio?.input?.turn_detection;
-      return policy?.type===desired.type&&policy.create_response===false&&policy.interrupt_response===false;
+      return policy&&Object.entries(desired).every(([key,value])=>policy[key]===value);
     }}).then(()=>{
       if(call!==current||current.ending||attempt.controller.signal.aborted)return;
       current.manualPolicyConfirmed=true;activateCall(current);
@@ -1031,8 +1033,15 @@ async function startCall() {
     // Their immutable outbox and ACK checks continue in the background.
     void sync().catch(()=>{if(scope===callScope)void updatePending().catch(()=>{});});
     checkAttempt();
-    await waitForAttempt(learning.prepareCall());
-    const omitLearningContext=selectedCompanion==='mia'||learning.hasPendingExclusions();
+    // Keep the full exclusion/flush preflight intact, but do not spend the
+    // connection deadline on an optional learning-screen refresh. Until that
+    // preflight finishes, this call omits learning context altogether.
+    let learningTimer,learningPrepared;
+    try{learningPrepared=await waitForAttempt(Promise.race([
+      learning.prepareCall().then(()=>true),
+      new Promise(resolve=>{learningTimer=setTimeout(()=>resolve(false),750);})
+    ]));}finally{clearTimeout(learningTimer);}
+    const omitLearningContext=!learningPrepared||selectedCompanion==='mia'||learning.hasPendingExclusions();
     $('call-status').textContent='마이크 사용을 허용해 주세요';
     stream=await waitForAttempt(navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(value=>{
       // Permission can resolve after cancellation; never leak that late mic.
@@ -1172,6 +1181,11 @@ async function startCall() {
     if(answer.voice_instructions?.trim())current.instructionState.initialize({instructions:answer.voice_instructions,openingInstructions:answer.opening_instructions,policyVersion:answer.voice_policy_version??null,memoryRevision:answer.memory_revision??null});
     if(manualRequested){
       if(answer.audio_policy?.turn_control!=='manual_turns_v1'||!answer.voice_instructions?.trim()||!answer.opening_instructions?.trim())throw Object.assign(Error('음성 설정을 확인하지 못했어요. 새로고침한 뒤 다시 연결해 주세요.'),{code:'VOICE_POLICY_UNCONFIRMED'});
+      const policy=answer.audio_policy.turn_detection;
+      if(policy!==undefined){
+        if(!['semantic_vad','server_vad'].includes(policy?.type)||policy.create_response!==false||policy.interrupt_response!==false)throw Object.assign(Error('음성 설정을 확인하지 못했어요.'),{code:'VOICE_POLICY_UNCONFIRMED'});
+        current.manualTurnPolicy={...policy};
+      }
       current.turnControl='manual_turns_v1';
       if(!authoredRequested){current.floor.dispose();current.floor=createQualifiedTurnControls({...floorOptions(current),instructions:()=>current.voiceInstructions,openingInstructions:()=>current.openingInstructions,hasRecentVoice:since=>Boolean(current.localVoice?.recentVoice(since))});}
     }

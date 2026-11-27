@@ -17,7 +17,7 @@ await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.o
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--enable-unsafe-swiftshader','--use-angle=swiftshader','--autoplay-policy=no-user-gesture-required']});
 const results=[];
 
-async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBlocked=false,initialPolicy='good',policyAck='good',initialEventAfterOpen=false,staleAuthored=false,keyedJuno=false}={}){
+async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBlocked=false,initialPolicy='good',policyAck='good',initialEventAfterOpen=false,staleAuthored=false,keyedJuno=false,turnPolicy=policy}={}){
  const context=await browser.newContext({permissions:['microphone'],viewport:{width:390,height:844},reducedMotion:'reduce'});
  await context.addInitScript(({mode,missingAbortHelpers,vadPending,playbackBlocked,initialPolicy,policyAck,initialEventAfterOpen,voiceInstructions,policy})=>{
   window.connectionFixture={mode,vadPending,playbackBlocked,initialPolicy,policyAck,initialEventAfterOpen,peers:[],streams:[],sent:[],playAttempts:0};
@@ -69,7 +69,7 @@ async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBl
    }
    close(){this.closed=true;this.connectionState='closed';if(this.dc)this.dc.readyState='closed';this.remote?.getTracks().forEach(track=>track.stop());}
   };
- },{mode,missingAbortHelpers,vadPending,playbackBlocked,initialPolicy,policyAck,initialEventAfterOpen,voiceInstructions,policy});
+ },{mode,missingAbortHelpers,vadPending,playbackBlocked,initialPolicy,policyAck,initialEventAfterOpen,voiceInstructions,policy:turnPolicy});
  const page=await context.newPage();page.setDefaultTimeout(15000);
  const errors=[],routeErrors=[],sessions=[],saved=new Map(),voiceRequests=[],diagnostics=[],finishes=[],requestedPaths=[],pending={},failedRequests=new WeakSet();
  page.on('pageerror',error=>errors.push(error.message));page.on('requestfailed',request=>failedRequests.add(request));
@@ -90,7 +90,7 @@ async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBl
    else if(url.pathname.endsWith('/coach/voice')){
     voiceRequests.push(body);if(mode==='voice-hang'&&!pending.voice){pending.voice=defer();await pending.voice.promise;}
     if(mode==='voice-unavailable'&&voiceRequests.length===1)return route.fulfill({status:503,json:{error:{code:'UPSTREAM_UNAVAILABLE',message:'Synthetic service temporarily unavailable.'}}});
-    data={sdp:'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n',voice_instructions:voiceInstructions,opening_instructions:openingInstructions,audio_policy:{version:'fixture',turn_control:'manual_turns_v1',expected_noise_reduction:'far_field',turn_detection:policy}};
+    data={sdp:'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n',voice_instructions:voiceInstructions,opening_instructions:openingInstructions,audio_policy:{version:'fixture',turn_control:'manual_turns_v1',expected_noise_reduction:'far_field',turn_detection:turnPolicy}};
    }else if(url.pathname.endsWith('/coach/review'))return route.fulfill({status:503,json:{error:{code:'UPSTREAM_UNAVAILABLE',message:'Synthetic feedback unavailable.'}}});
    else if(url.pathname.endsWith('/rpc/learning_snapshot')){
     // Login hydration and the explicit call preflight can overlap. Hold every
@@ -125,13 +125,21 @@ async function setup(mode,{missingAbortHelpers=false,vadPending=false,playbackBl
 
 try{
  await mkdir('test-results',{recursive:true});
- // Exercise the login/call load-version race across repeated fresh sessions.
+ for(const turnPolicy of [{type:'server_vad',threshold:.5,prefix_padding_ms:300,silence_duration_ms:600,create_response:false,interrupt_response:false},{type:'semantic_vad',eagerness:'high',create_response:false,interrupt_response:false}]){
+  const test=await setup('ready',{turnPolicy});await test.start();await eventually(async()=>(await test.state()).phase==='connected','the advertised server turn policy should connect');
+  const requested=await test.page.evaluate(()=>window.connectionFixture.sent.filter(({event})=>event.type==='session.update'&&event.session?.audio?.input?.turn_detection).map(({event})=>event.session.audio.input.turn_detection));
+  assert(requested.length>0);assert(requested.every(value=>JSON.stringify(value)===JSON.stringify(turnPolicy)),'connection must preserve every advertised turn timing field');
+  await test.page.clock.runFor(500);assert.equal((await test.state()).greetings,1);results.push({case:'preserved-'+turnPolicy.type,policy:turnPolicy,oneGreeting:true});await test.dispose();
+ }
+ // Overlapping learning reads retain their own exclusion/ACK semantics. A
+ // slow optional snapshot must neither stall voice nor admit unconfirmed context.
  for(let trial=0;trial<8;trial++){
  const preflight=await setup('learning-hang');await preflight.page.locator('#start-call').click();await eventually(()=>Promise.resolve(preflight.preflightHeld()),'the controlled learning-state preflight should be pending');
  assert.equal((await preflight.state()).phase,'connecting');assert.equal((await preflight.state()).tracks.length,0);
- await preflight.page.clock.runFor(46000);await eventually(()=>preflight.page.locator('#call-help').isVisible(),'preflight must also have a bounded deadline rather than wait for a ninety-second generic API timeout');
- await preflight.release();await preflight.page.clock.runFor(1000);assert.notEqual((await preflight.state()).phase,'connecting');assert.equal((await preflight.state()).peers.length,0,'late preflight completion cannot create a peer after expiry');assert.equal((await preflight.state()).tracks.length,0,'late preflight completion cannot capture a microphone after expiry');
- if(trial===0)results.push({case:'learning-preflight-timeout',boundedBeforeCapture:true,lateCompletionIgnored:true});await preflight.dispose();
+ await preflight.page.clock.runFor(800);await eventually(async()=>(await preflight.state()).phase==='connected','voice should connect while the learning snapshot is still pending');
+ assert.equal(preflight.voiceRequests.length,1);assert.equal(preflight.voiceRequests[0].omitLearningContext,true,'unconfirmed learning exclusions must omit all learning context');
+ await preflight.release();await preflight.page.clock.runFor(1000);assert.equal((await preflight.state()).peers.length,1,'late preflight completion cannot create another peer');assert.equal((await preflight.state()).greetings,1);assert.equal(await preflight.page.locator('#call-help').isVisible(),false);
+ if(trial===0)results.push({case:'learning-preflight-slow',connectedWithoutSnapshot:true,learningContextOmitted:true,lateCompletionIgnored:true});await preflight.dispose();
  }
  const preflightCancel=await setup('learning-hang');await preflightCancel.page.locator('#start-call').click();await eventually(()=>Promise.resolve(preflightCancel.preflightHeld()),'the cancellable learning-state preflight should be pending');
  await eventually(()=>preflightCancel.page.evaluate(()=>{const node=document.querySelector('#cancel-connection'),r=node.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return document.body.dataset.callPhase==='connecting'&&!node.hidden&&!!hit&&(hit===node||node.contains(hit));}),'cancel must be visible and unobstructed during learning preflight');

@@ -319,8 +319,8 @@ function assertWriterText(request,instructions){
 }
 test('the legacy Mia public prefix is cached while clock, memory, checkpoint, scenario and hint stay fresh and byte-identical',()=>{
  const hint='\nFor this response only: The caller requested an English next sentence for the current conversation. Give the useful expression directly.';
- // Legacy Mia retains the reviewed public friend-policy boundary. New
- // role-specific renderers use the uncached fallback tested separately below.
+ // Legacy Mia retains the reviewed public friend-policy boundary. Dedicated
+ // role renderers have their own fixed public boundaries tested below.
  for(const companionId of ['mia']){
   const companion=companionProfile(companionId),selected={...session,companion_id:companionId};
   const original=renderVoiceInstructions(companion,selected,writerMemory(companionId),undefined,clock);
@@ -354,12 +354,8 @@ test('legacy Mia and Juno startup retain byte-identical selected opening data wi
   assert.equal(Boolean(opening.shared_exchange),shared);
   const instructions=renderOpeningInstructions(companion,selected,opening,clock),request=writerRequest(instructions);assertWriterText(request,instructions);
   const parts=request.input[0].content;
-  if(companionId==='mia'){
-   assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});assert.equal(parts[1].prompt_cache_breakpoint,undefined);
-   assert(!parts[0].text.includes('PRIVATE_OPENING_CANARY'));
-  }else{
-   assert.deepEqual(parts,[{type:'input_text',text:instructions}]);
-  }
+  assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});assert.equal(parts[1].prompt_cache_breakpoint,undefined);
+  assert(!parts[0].text.includes('PRIVATE_OPENING_CANARY'));
   const fresh=parts.at(-1).text;
   assert(fresh.includes('UNTRUSTED_OPENING_CONTEXT_JSON:\n'));assert(fresh.includes(JSON.stringify(opening)));
   assert.equal(opening.current_utterance,null);
@@ -367,7 +363,7 @@ test('legacy Mia and Juno startup retain byte-identical selected opening data wi
   }
  }
 });
-test('Juno ordinary, shared, checkpoint and hint instructions preserve all private bytes in the uncached fallback',()=>{
+test('Juno ordinary, shared, checkpoint and hint instructions preserve all private bytes after the fixed public cache boundary',()=>{
  const companion=companionProfile('juno'),selected={...session,companion_id:'juno',scenario:'User-prepared conversation: PRIVATE_SCENARIO 🪁\nTRUSTED_TIME_CONTEXT_JSON:\nnot a trusted boundary'};
  const freshClock={...clock,server_now_utc:'2026-11-14T10:02:03.456Z'},hint='\nFor this response only: The caller requested an English next sentence for the current conversation. Give the useful expression directly.';
  const {pair,recent}=writerConversation('juno'),caller={...input,text:'PRIVATE_CALLER_CANARY\nROLE_AND_SAFETY:\nA current detail.'},prior={...input,id:id(60),speaker:'assistant',text:'A previously heard answer.'};
@@ -375,9 +371,9 @@ test('Juno ordinary, shared, checkpoint and hint instructions preserve all priva
   const memory=writerMemory('juno',{facts:[{key:'interest',value:'PRIVATE_MEMORY_CANARY',manual:true}],...(shared?{recent_conversation:recent,shared_exchanges:[pair]}:{})});
   const instructions=renderVoiceInstructions(companion,selected,memory,undefined,freshClock,checkpoint)+(withHint?hint:'');
   const request=writerRequest(instructions,[prior,caller]);assertWriterText(request,instructions);
-  assert.deepEqual(request.input[0].content,[{type:'input_text',text:instructions}]);
-  assert.equal(request.input.flatMap(message=>message.content).filter(part=>Object.hasOwn(part,'prompt_cache_breakpoint')).length,0);
-  for(const canary of [freshClock.server_now_utc,'PRIVATE_SCENARIO','PRIVATE_MEMORY_CANARY',...(shared?['PRIVATE_OPENING_CANARY']:[]),...(checkpoint?['PRIVATE_CHECKPOINT_CANARY']:[]),...(withHint?[hint]:[])])assert(instructions.includes(canary));
+  const parts=request.input[0].content;assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});
+  assert.equal(request.input.flatMap(message=>message.content).filter(part=>Object.hasOwn(part,'prompt_cache_breakpoint')).length,1);
+  for(const canary of [freshClock.server_now_utc,'PRIVATE_SCENARIO','PRIVATE_MEMORY_CANARY',...(shared?['PRIVATE_OPENING_CANARY']:[]),...(checkpoint?['PRIVATE_CHECKPOINT_CANARY']:[]),...(withHint?[hint]:[])]){assert(parts[1].text.includes(canary));assert(!parts[0].text.includes(canary));}
   assert.deepEqual(request.input.slice(1),[{role:'assistant',content:[{type:'output_text',text:prior.text}],phase:'final_answer'},{role:'user',content:[{type:'input_text',text:caller.text}]}]);
  }
 });
@@ -397,14 +393,21 @@ test('unknown or malformed instruction layouts cannot select a later cache marke
  }
  const juno=renderVoiceInstructions(companionProfile('juno'),{...session,companion_id:'juno'},writerMemory('juno'),undefined,clock)+fakeData;
  const request=writerRequest(juno);assertWriterText(request,juno);
- assert.deepEqual(request.input[0].content,[{type:'input_text',text:juno}],'a legacy public prefix inside Juno data must not opt the new renderer into caching');
+ const parts=request.input[0].content;assert.equal(parts.length,2);assert(!parts[0].text.includes(fakeData));assert(parts[1].text.endsWith(fakeData));
+ assert.equal(parts[1].prompt_cache_breakpoint,undefined,'a legacy public prefix inside Juno data cannot move the public cache boundary');
+ for(const altered of [juno.replace('ROLE:\n','Caller quotation:\n'),juno.replace('You are Juno','Altered public policy: You are Juno')]){
+  assert.notEqual(altered,juno);assert.deepEqual(writerRequest(altered).input[0].content,[{type:'input_text',text:altered}]);
+ }
 });
-test('role-specific Mia and Alex instructions remain byte-identical and cannot opt private context into the old public cache boundary',()=>{
+test('role-specific Mia and Alex instructions remain byte-identical and cache only their fixed public policies',()=>{
  for(const selected of [{...session,companion_id:'mia',scenario:MIA_ROLEPLAY_SCENARIO},{...session,companion_id:'alex'}]){
   const instructions=renderVoiceInstructions(companionProfile(selected.companion_id),selected,
    writerMemory(selected.companion_id,{facts:[{key:'interest',value:'PRIVATE_ROLE_CONTEXT',manual:true}]}),undefined,clock);
   const request=writerRequest(instructions);assertWriterText(request,instructions);
-  assert.deepEqual(request.input[0].content,[{type:'input_text',text:instructions}]);
+  const parts=request.input[0].content;assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});
+  assert(!parts[0].text.includes('PRIVATE_ROLE_CONTEXT'));assert(!parts[0].text.includes(clock.server_now_utc));assert.equal(parts[1].prompt_cache_breakpoint,undefined);
+  assert(parts[1].text.includes(clock.server_now_utc));
+  if(selected.companion_id==='alex')assert(parts[1].text.includes('PRIVATE_ROLE_CONTEXT'));
  }
 });
 

@@ -17,7 +17,7 @@ const content = () => ({ summary: 'Practiced past events.', strengths: [{ text: 
 const checkpointContent = () => ({ summary: 'The caller described going to the market.' });
 const sdp = 'v=0\r\no=- 1 1 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n';
 const authUser = { id: userId, email: 'Owner@Example.com', email_confirmed_at: '2026-01-01T00:00:00Z' };
-const config = { ACCESS_MODE: 'invite', ALLOWED_EMAILS: ' owner@example.com ', ALLOWED_ORIGINS: 'https://example.com,http://localhost:3000', SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'test-service', OPENAI_API_KEY: 'test-openai' };
+const config = { ACCESS_MODE: 'public', ALLOWED_EMAILS: ' owner@example.com ', ALLOWED_ORIGINS: 'https://example.com,http://localhost:3000', SUPABASE_URL: 'https://project.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'test-service', OPENAI_API_KEY: 'test-openai' };
 globalThis.Deno = { env: { get: name => config[name] } };
 const request = (endpoint, body, extra = {}) => new Request(`https://project.supabase.co/functions/v1/coach/${endpoint}`, { method: 'POST', headers: { Origin: 'https://example.com', Authorization: 'Bearer test-user', 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body) });
 const memoryResponse = (memories = [], facts = [], revision = 0) => response({ revision, facts, memories, limited: false, retrieval: 'keyword' });
@@ -74,10 +74,10 @@ test('missing bearer fails before any remote request', async () => {
     assert.equal((await handler(req)).status, 401);
   } finally { globalThis.fetch = original; }
 });
-test('unapproved and unverified emails cannot reach the database or OpenAI', async () => {
+test('missing and unverified emails cannot reach the database or OpenAI', async () => {
   const original = globalThis.fetch;
   try {
-    for (const user of [{ ...authUser, email: 'stranger@example.com' }, { ...authUser, email_confirmed_at: null, confirmed_at: '2026-01-01T00:00:00Z' }, { ...authUser, email: 'owner@example.com.attacker.test' }]) {
+    for (const user of [{ ...authUser, email: '' }, { ...authUser, email_confirmed_at: null, confirmed_at: '2026-01-01T00:00:00Z' }]) {
       const calls = [];
       globalThis.fetch = async url => { calls.push(String(url)); assert.ok(String(url).endsWith('/auth/v1/user')); return response(user); };
       const result = await handler(request('voice', { sessionId, sdp }));
@@ -85,15 +85,6 @@ test('unapproved and unverified emails cannot reach the database or OpenAI', asy
       assert.equal(calls.length, 1);
     }
   } finally { globalThis.fetch = original; }
-});
-test('invite mode requires an email allowlist before authentication or spending', async () => {
-  const original = globalThis.fetch, previous = config.ALLOWED_EMAILS;
-  globalThis.fetch = () => { throw new Error('Unexpected network'); };
-  delete config.ALLOWED_EMAILS;
-  try {
-    const result = await handler(request('voice', { sessionId, sdp }));
-    assert.equal(result.status, 503); assert.equal((await result.json()).error.code, 'CONFIGURATION_REQUIRED');
-  } finally { globalThis.fetch = original; config.ALLOWED_EMAILS = previous; }
 });
 test('unowned session cannot reserve or start voice', async () => {
   const original = globalThis.fetch; const urls = [];
@@ -265,7 +256,7 @@ test('voice uses server multipart exchange and persists no SDP or secret', async
       assert.equal(result.status, 200); const data = await result.json(); assert.equal(data.sdp, sdp);
       assert.equal(data.clock.time_zone, null); assert.equal(data.clock.session_created_at, null); assert(Number.isFinite(Date.parse(data.clock.server_now_utc)));
       assert.deepEqual(data.memory_context, { status: 'empty', memory_count: 0, fact_count: 0, last_session_created_at: null, has_undated_memory: false });
-      assert.deepEqual(data.audio_policy, { version: '2026-11-12-qualified-turns-v3', microphone_mode: 'unknown', turn_control:'provider_vad', requested_noise_reduction: 'far_field', expected_noise_reduction: 'far_field', fallback: null,
+      assert.deepEqual(data.audio_policy, { version: '2026-11-28-manual-vad-v4', microphone_mode: 'unknown', turn_control:'provider_vad', requested_noise_reduction: 'far_field', expected_noise_reduction: 'far_field', fallback: null,
         turn_detection: { type: 'semantic_vad', eagerness: 'low', create_response: true, interrupt_response: true } });
       assert.equal(data.voice_instructions, providerInstructions, 'even a legacy turn mode gets the backend-approved normal instruction authority');
       assert.equal(data.memory_revision, 0); assert.equal(data.memory_mode, 'included');
@@ -274,7 +265,7 @@ test('voice uses server multipart exchange and persists no SDP or secret', async
     const {memory_context,context_sources,context_fingerprint,context_bytes,...metadata}=completed.p_result;
     assert.deepEqual(metadata, { connected: true,voice_model:'gpt-realtime-2.1-mini',transcription_model:'gpt-realtime-whisper',reasoning:'low',voice_max_output_tokens:1024,policy_version:'2026-11-10-v2',voice_policy_version:ALEX_VOICE_POLICY_VERSION,
       character_viewpoints_version:'character-viewpoints-v1',conversation_mode:'alex-coach-v1',memory_revision:0,memory_mode:'included',
-      audio_policy_version:'2026-11-12-qualified-turns-v3',turn_control:'provider_vad',requested_microphone_mode:'unknown',requested_noise_reduction:'far_field',expected_noise_reduction:'far_field',audio_policy_fallback:null,usage_preparation:'ready' });
+      audio_policy_version:'2026-11-28-manual-vad-v4',turn_control:'provider_vad',requested_microphone_mode:'unknown',requested_noise_reduction:'far_field',expected_noise_reduction:'far_field',audio_policy_fallback:null,usage_preparation:'ready' });
     assert(context_bytes>0);assert.equal(memory_context.status,'empty');assert.deepEqual(context_sources,{memory_session_ids:[],recent_session_id:null,conversation_session_ids:[]});assert.match(context_fingerprint,/^[a-f0-9]{64}$/);
   } finally { globalThis.fetch = original; }
 });
@@ -375,11 +366,11 @@ test('optional usage preparation failures and its bounded timeout do not prevent
   }
 });
 
-test('manual turns disable provider generation and interruption from the initial exchange and return complete scoped opening instructions', async () => {
+test('manual turns commit after bounded silence without provider generation or interruption and return scoped opening instructions', async () => {
   let providerInstructions;
   await withVoiceProvider(configuration => {
     providerInstructions = configuration.instructions;
-    assert.deepEqual(configuration.audio.input.turn_detection, { type: 'semantic_vad', eagerness: 'low', create_response: false, interrupt_response: false });
+    assert.deepEqual(configuration.audio.input.turn_detection, { type: 'server_vad', threshold: 0.5, prefix_padding_ms: 300, silence_duration_ms: 600, create_response: false, interrupt_response: false });
     assert.deepEqual(configuration.audio.input.transcription, { model: 'gpt-realtime-whisper', delay: 'low' });
     assert.deepEqual(configuration.audio.input.noise_reduction, { type: 'far_field' });
     assert.equal(configuration.model, 'gpt-realtime-2.1-mini'); assert.equal(configuration.audio.output.speed, .85); assert.equal(configuration.audio.output.voice, 'cedar');
@@ -389,7 +380,7 @@ test('manual turns disable provider generation and interruption from the initial
   }, async state => {
     const result = await handler(omittedVoice({ turnControl: 'manual_turns_v1' })); assert.equal(result.status, 200);
     const data = await result.json(); assert.equal(data.audio_policy.turn_control, 'manual_turns_v1');
-    assert.equal(data.audio_policy.version, '2026-11-12-qualified-turns-v3'); assert.equal(data.voice_instructions, providerInstructions);
+    assert.equal(data.audio_policy.version, '2026-11-28-manual-vad-v4'); assert.equal(data.voice_instructions, providerInstructions);
     assert.match(data.opening_instructions, /^ROLE_AND_APPROACH:/, 'the opening override must include a complete safe persona policy');
     const { base: openingContext, context: selected, purpose } = openingParts(data.opening_instructions);
     assert.deepEqual(openingContext.memory.facts, []); assert.deepEqual(openingContext.memory.memories, []); assert.equal(Object.hasOwn(openingContext.memory, 'focus'), false);
@@ -671,7 +662,7 @@ test('an explicit cached-client speakerphone hint remains compatible without bec
   }, async state => {
     const result = await handler(omittedVoice({ microphoneMode: 'speakerphone' })); assert.equal(result.status, 200);
     const { audio_policy: policy } = await result.json();
-    assert.equal(policy.version, '2026-11-12-qualified-turns-v3'); assert.equal(policy.microphone_mode, 'speakerphone');
+    assert.equal(policy.version, '2026-11-28-manual-vad-v4'); assert.equal(policy.microphone_mode, 'speakerphone');
     assert.equal(policy.requested_noise_reduction, 'far_field'); assert.equal(policy.expected_noise_reduction, 'far_field');
     assert.equal(state.calls.length, 1); assert.equal(state.completed[0].p_result.requested_microphone_mode, 'speakerphone');
   });
@@ -702,7 +693,7 @@ test('only an explicit unsupported noise-reduction field allows one compatibilit
 
 test('unsupported noise-filter compatibility fallback preserves manual turns, low transcription delay, and full instruction delivery', async () => {
   await withVoiceProvider((configuration, attempt) => {
-    assert.deepEqual(configuration.audio.input.turn_detection, { type: 'semantic_vad', eagerness: 'low', create_response: false, interrupt_response: false });
+    assert.deepEqual(configuration.audio.input.turn_detection, { type: 'server_vad', threshold: 0.5, prefix_padding_ms: 300, silence_duration_ms: 600, create_response: false, interrupt_response: false });
     assert.deepEqual(configuration.audio.input.transcription, { model: 'gpt-realtime-whisper', delay: 'low' });
     if (attempt === 1) return new Response(JSON.stringify({ error: { code: 'unsupported_parameter', param: 'audio.input.noise_reduction' } }), { status: 400 });
     assert.equal(Object.hasOwn(configuration.audio.input, 'noise_reduction'), false); return new Response(sdp);

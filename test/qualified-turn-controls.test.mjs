@@ -587,9 +587,47 @@ test('authored provider pruning preserves qualified saved context and manual app
  f.utter('saved-user');assert(f.control.prunableProviderItemIds().includes('saved-user'));
  f.emit({type:'conversation.item.deleted',item_id:'saved-user'});
  assert(!f.control.prunableProviderItemIds().includes('saved-user'));assert(f.control.acceptedItemIds().includes('saved-user'));
- assert(f.control.contextItemIds().includes('saved-user'),'provider buffer deletion is not source/privacy retirement');
+ assert(!f.control.contextItemIds().includes('saved-user'),'local qualification is not a server admission receipt');
  f.utter('manual-user',{qualified:false});f.emit({type:'conversation.item.deleted',item_id:'manual-user'});
  f.lifecycle('text_ready',{turnId:'second',itemId:'second-item'});f.lifecycle('started');f.lifecycle('played_through');
+ assert(f.control.contextItemIds().includes('saved-user'),'admitted source survives provider-buffer deletion');
  assert.equal(f.control.forceReply(),true);assert.deepEqual(f.requests.at(-1).userItemIds,['manual-user']);
  f.emit({type:'input_audio_buffer.speech_started',item_id:'unfinished'});f.voice();assert(!f.control.prunableProviderItemIds().includes('unfinished'));
+});
+
+test('authored caller fragments cancelled before admission stay current input, never premature history',t=>{
+ const f=authoredFixture(t);f.utter('fragment-one');f.control.start();
+ const first=f.requests[0];assert.deepEqual(first.userItemIds,['fragment-one']);assert.deepEqual(first.contextItemIds,[]);
+ f.utter('fragment-two');assert.equal(f.cancels[0].reason,'accepted_turn');f.lifecycle('terminal',{},first);
+ const second=f.requests[1];assert.deepEqual(second.userItemIds,['fragment-one','fragment-two']);assert.deepEqual(second.contextItemIds,[]);
+ f.utter('fragment-three');f.lifecycle('terminal',{},second);
+ assert.deepEqual(f.requests[2].userItemIds,['fragment-one','fragment-two','fragment-three']);assert.deepEqual(f.requests[2].contextItemIds,[]);
+ f.ready('admitted');f.lifecycle('played_through');f.utter('follow-up');
+ assert.deepEqual(f.requests[3].userItemIds,['follow-up']);assert.deepEqual(f.requests[3].contextItemIds,['fragment-one','fragment-two','fragment-three','admitted-item']);
+ assert.deepEqual(f.control.acceptedItemIds(),['fragment-one','fragment-two','fragment-three','admitted-item','follow-up'],'raw qualified speech remains available to the evidence ledger');
+});
+
+test('authored explicit stop before admission never automatically retries the stopped question',t=>{
+ const f=authoredFixture(t);f.utter('question');f.control.start();f.control.stop();f.lifecycle('terminal');
+ assert.equal(f.requests.length,1);assert.equal(f.control.state.needsManualReply,true);assert.deepEqual(f.control.contextItemIds(),[]);
+ assert.equal(f.control.forceReply(),true);assert.deepEqual(f.requests[1].userItemIds,['question']);assert.deepEqual(f.requests[1].contextItemIds,[]);
+});
+
+test('authored authority reset retires failed and pending sources without deleting their saved evidence',t=>{
+ const f=authoredFixture(t);f.utter('failed-question');f.control.start();const old=f.requests[0];
+ f.lifecycle('failed',{code:'HISTORY_CHANGED'});f.utter('pending-fragment');
+ f.control.retireContext();f.control.authoredAuthorityAccepted();
+ assert.equal(f.requests.length,1,'pre-reset speech cannot auto-retry against the new authority');assert.equal(f.control.forceReply(),false);assert.deepEqual(f.control.contextItemIds(),[]);
+ assert.deepEqual(f.control.acceptedItemIds(),['failed-question','pending-fragment'],'retirement does not remove the original saved speech');
+ assert.equal(f.lifecycle('text_ready',{turnId:'stale',itemId:'stale-item'},old),false);
+ f.utter('fresh-question');assert.deepEqual(f.requests[1].userItemIds,['fresh-question']);assert.deepEqual(f.requests[1].contextItemIds,[]);
+});
+
+test('authored reset does not wait for old unfinished ASR or let its late receipt interrupt fresh speech',t=>{
+ const f=authoredFixture(t);f.control.start();f.ready();
+ f.emit({type:'input_audio_buffer.speech_started',item_id:'old-open-input'});f.voice();
+ f.control.retireContext();f.control.authoredAuthorityAccepted();assert.equal(f.control.state.inputBusy,false);
+ f.utter('fresh');assert.deepEqual(f.requests.at(-1).userItemIds,['fresh']);const requestCount=f.requests.length,cancelCount=f.cancels.length;
+ f.voice();f.emit({type:'input_audio_buffer.committed',item_id:'old-open-input'});f.emit({type:'conversation.item.input_audio_transcription.completed',item_id:'old-open-input',transcript:'An old source arriving after recovery.'});
+ assert.equal(f.requests.length,requestCount);assert.equal(f.cancels.length,cancelCount);assert(!f.control.contextItemIds().includes('old-open-input'));assert(f.control.acceptedItemIds().includes('old-open-input'));
 });

@@ -67,7 +67,7 @@ export function installRealtimeSmokeObserver({ base, session }) {
   let voiceInstructions = null, openingInstructions = null, pendingVoiceInstructions = null, liveInstructionsValid = () => false;
   const requests = new Map(), responses = new Map(), items = new Set(), transcribedUsers = new Set();
   const empty = value => Array.isArray(value) && value.length === 0;
-  const policyIsManual = policy => policy?.type === 'semantic_vad' && policy.eagerness === 'low' && policy.create_response === false && policy.interrupt_response === false;
+  const policyIsManual = policy => policy?.type === 'server_vad' && policy.threshold === .5 && policy.prefix_padding_ms === 300 && policy.silence_duration_ms === 600 && policy.create_response === false && policy.interrupt_response === false;
   const fetchOriginal = globalThis.fetch;
   globalThis.fetch = async function (input, options) {
     const result = await fetchOriginal.call(this, input, options);

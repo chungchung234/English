@@ -1,6 +1,9 @@
 import { AppError, allowKeys, bytes, COMPANIONS, companionProfile, CONVERSATION_GUIDELINES, fingerprint, requireSpeechSpeed, requireUuid, transcriptFingerprint, uuidPattern, type CompanionId, type TranscriptEvent } from './core.ts';
 import { renderCharacterViewpoints } from './character-viewpoints.ts';
 import { SHARED_EXCHANGE_POLICY } from './shared-exchanges.ts';
+import { JUNO_PUBLIC_INSTRUCTIONS } from './juno-voice.ts';
+import { ALEX_PUBLIC_INSTRUCTIONS } from './alex-voice.ts';
+import { MIA_PUBLIC_INSTRUCTIONS } from './mia-voice.ts';
 import { POLICY_VERSION, reviewPolicy, spendReservation, usageEstimate } from './policy.ts';
 import { CONVERSATION_CHECKPOINT_VERSION } from './live-context.ts';
 import { isMiaRoleplaySession, MIA_ROLEPLAY_VERSION } from './mia-roleplay.ts';
@@ -9,9 +12,9 @@ import { createPreparedRealtimeReader, createRealtimeReader, FIDELITY_POLICY_VER
 
 export const AUTHORED_DIALOGUE_PROTOCOL = 'authored_dialogue_v1';
 export const AUTHORED_DIALOGUE_POLICY = '2026-11-14-authored-dialogue-v1';
-export const JUNO_AUTHORED_POLICY = '2026-11-22-juno-authored-v1';
-export const ALEX_AUTHORED_POLICY = '2026-11-22-alex-authored-v1';
-export const MIA_AUTHORED_POLICY = '2026-11-22-mia-authored-v1';
+export const JUNO_AUTHORED_POLICY = '2026-11-28-juno-authored-v2';
+export const ALEX_AUTHORED_POLICY = '2026-11-28-alex-authored-v2';
+export const MIA_AUTHORED_POLICY = '2026-11-28-mia-authored-v2';
 const protocol = AUTHORED_DIALOGUE_PROTOCOL;
 const companionAuthorPolicy = Object.freeze({ model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, verbosity: 'low' as const });
 const companionRollouts = Object.freeze({
@@ -144,6 +147,15 @@ export function synthesisUsage(raw: unknown): { usage: unknown; estimatedUsd: nu
 
 function authoringContent(instructions: string): Data[] {
   const content = [{ type: 'input_text', text: instructions }];
+  // Dedicated role renderers have stable public prefixes too. Match the exact
+  // trusted module value at offset zero, never a delimiter from caller data.
+  // Keep the clock, current purpose and every private history byte uncached.
+  for (const prefix of [JUNO_PUBLIC_INSTRUCTIONS, ALEX_PUBLIC_INSTRUCTIONS, MIA_PUBLIC_INSTRUCTIONS]) {
+    if (instructions.startsWith(prefix + '\nTRUSTED_TIME_CONTEXT_JSON:\n')) {
+      return [{ type: 'input_text', text: prefix, prompt_cache_breakpoint: { mode: 'explicit' } },
+        { type: 'input_text', text: instructions.slice(prefix.length) }];
+    }
+  }
   // Recognition only: this is the existing renderer's public line, never text
   // substituted into the request. A changed renderer falls back uncached until
   // its new public boundary is reviewed; caller-bearing lines cannot opt in.

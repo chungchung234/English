@@ -14,7 +14,7 @@ const question={...event,id:qid,text:'How do I ask for a refund?'};
 const learning=(quote=event.text,asked=false)=>({focus:'grammar',form:'general',source_quote:quote,source_is_question:asked,usage:'지난 예약을 설명할 때',register:'neutral',example:{prompt:'',response:''},alternative:''});
 const content=()=>({summary:'호텔 예약 확인을 연습했습니다.',strengths:[],corrections:[{original:'I book',improved:'I booked',reason:'지난 예약이므로 과거형을 씁니다.',category:'error',meaning:'예약했어요',learning:learning(),quote:event.text,speech_context:'scene',evidence_ids:[eid]}],practice:[{expression:"I'd like a refund.",reason:'환불을 요청할 때',meaning:'환불을 받고 싶어요',learning:learning(question.text,true),quote:question.text,speech_context:'expression_request',evidence_ids:[qid]}],next_scenario:'',memory_facts:[],roleplay:{version:MIA_ROLEPLAY_VERSION,scenes:[{title:'호텔 예약 확인',quote:setup.text,evidence_ids:[hid]}]}});
 const sdp='v=0\r\no=- 1 1 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n';
-const config={ACCESS_MODE:'invite',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',OPENAI_API_KEY:'fixture-unused'};
+const config={ACCESS_MODE:'public',ALLOWED_EMAILS:'owner@example.com',ALLOWED_ORIGINS:'https://example.com',SUPABASE_URL:'https://project.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',OPENAI_API_KEY:'fixture-unused'};
 globalThis.Deno={env:{get:name=>config[name]}};
 const req=(endpoint,body)=>new Request('https://project.supabase.co/functions/v1/coach/'+endpoint,{method:'POST',headers:{Origin:'https://example.com',Authorization:'Bearer fixture-user','Content-Type':'application/json'},body:JSON.stringify(body)});
 const response=value=>new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json',...(Array.isArray(value)?{'Content-Range':`0-${Math.max(0,value.length-1)}/${value.length}`}:{})}});
@@ -86,7 +86,7 @@ test('Mia live bootstrap and context refresh force omission independently of the
   if(path==='/rest/v1/sessions')return response([{...session,status:'active',ended_at:null}]);
   if(path.endsWith('/conversation_context_authorized'))return response(true);
   if(path.endsWith('/reserve_run'))return response({reserved:true,job_id:sid,lease_token:eid});
-  if(path==='/v1/realtime/calls'){const value=JSON.parse(options.body.get('session'));assert.equal(value.model,'gpt-realtime-2.1-mini');assert.equal(value.audio.output.voice,'marin');assert.equal(value.audio.input.transcription.model,'gpt-realtime-whisper');assert.equal(value.audio.input.turn_detection.type,'semantic_vad');assert(value.instructions.includes('AI roleplay partner'));return new Response(sdp);}
+  if(path==='/v1/realtime/calls'){const value=JSON.parse(options.body.get('session'));assert.equal(value.model,'gpt-realtime-2.1-mini');assert.equal(value.audio.output.voice,'marin');assert.equal(value.audio.input.transcription.model,'gpt-realtime-whisper');assert.equal(value.audio.input.turn_detection.type,'server_vad');assert(value.instructions.includes('AI roleplay partner'));return new Response(sdp);}
   if(path.endsWith('/complete_run')){stored=JSON.parse(options.body).p_result;return response(true);}
   throw Error('Unexpected history, profile, embedding or learning call: '+path);
  };

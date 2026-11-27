@@ -120,7 +120,7 @@ test('Juno opening passes only the selected typed opening context and keeps ordi
 
 test('authorized Juno memory-free recovery returns the new policy and renderer without accessing history or a provider', async () => {
   const originalFetch = globalThis.fetch, originalDeno = globalThis.Deno, calls = [];
-  const config = { ACCESS_MODE: 'invite', ALLOWED_EMAILS: 'owner@example.com', ALLOWED_ORIGINS: 'https://example.com', SUPABASE_URL: 'https://project.supabase.co',
+  const config = { ACCESS_MODE: 'public', ALLOWED_EMAILS: 'owner@example.com', ALLOWED_ORIGINS: 'https://example.com', SUPABASE_URL: 'https://project.supabase.co',
     SUPABASE_SERVICE_ROLE_KEY: 'local-service-fixture', OPENAI_API_KEY: 'local-unused-provider-fixture' };
   const response = data => new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
   globalThis.Deno = { env: { get: name => config[name] } };

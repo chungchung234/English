@@ -42,7 +42,7 @@ test('post-call evidence rejects assistant attribution and rewritten or invented
 });
 
 const base = 'https://synthetic-smoke.supabase.co';
-const policy = { type: 'semantic_vad', eagerness: 'low', create_response: false, interrupt_response: false };
+const policy = { type: 'server_vad', threshold: .5, prefix_padding_ms: 300, silence_duration_ms: 600, create_response: false, interrupt_response: false };
 const emptyContext = () => ({ companionId: 'alex', scenario: 'Natural English conversation about everyday life',
   memory: { facts: [], memories: [], conversation_memories: [], recent_conversation: null, suppress_memory: true }, checkpoint: null });
 const conversationContext = () => ({ ...emptyContext(), memory: { ...emptyContext().memory, suppress_memory: false, memories: [{

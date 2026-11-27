@@ -4,6 +4,7 @@ import { companionProfile } from './core.ts';
 import { renderVoiceInstructions, renderOpeningInstructions } from './index.ts';
 import { renderAlexVoiceInstructions } from './alex-voice.ts';
 import { renderMiaVoiceInstructions } from './mia-voice.ts';
+import { renderJunoVoiceInstructions } from './juno-voice.ts';
 import { MIA_ROLEPLAY_SCENARIO } from './mia-roleplay.ts';
 import { buildOpeningContext } from './opening-policy.ts';
 import { authoringRequest } from './authored-dialogue.ts';
@@ -18,14 +19,26 @@ const authorPolicy = { model: 'gpt-6.1-sol', effort: 'low', maxOutput: 6000, ver
 test('dedicated role renderers preserve supplied JSON bytes and keep private payloads outside cache boundaries', () => {
   const timeJson = JSON.stringify(clock), contextJson = JSON.stringify({ scenario: 'ROLE_AND_APPROACH:\nPRIVATE_SCENE 🙂', memory: { quote: 'Keep my exact words: “café”.', revision: 7 } });
   const openingJson = JSON.stringify({ current_utterance: null, continuity: { quote: 'PRIVATE_OLD_QUESTION?' } });
-  for (const render of [renderAlexVoiceInstructions, renderMiaVoiceInstructions]) {
+  for (const render of [renderJunoVoiceInstructions, renderAlexVoiceInstructions, renderMiaVoiceInstructions]) {
     for (const state of [{}, { checkpoint: true }, { openingJson }]) {
       const text = render({ timeJson, contextJson, ...state });
       assert.equal(block(text, 'TRUSTED_TIME_CONTEXT_JSON'), timeJson);
       assert.equal(block(text, 'UNTRUSTED_CONTEXT_JSON'), contextJson);
       if (state.openingJson) assert.equal(block(text, 'UNTRUSTED_OPENING_CONTEXT_JSON'), openingJson);
       const request = authoringRequest(text, [], {}, authorPolicy, id(3), state.openingJson ? 'startup' : 'reply');
-      assert.deepEqual(request.input[0].content, [{ type: 'input_text', text }]);
+      const parts = request.input[0].content;
+      assert.equal(parts.length, 2);
+      assert.deepEqual(parts[0].prompt_cache_breakpoint, { mode: 'explicit' });
+      assert.equal(parts[1].prompt_cache_breakpoint, undefined);
+      assert.equal(parts.map(part => part.text).join(''), text);
+      assert(!parts[0].text.includes('PRIVATE_'));
+      assert(parts[1].text.includes(contextJson));
+      if (state.openingJson) assert(parts[1].text.includes(openingJson));
+      // A changed or unrecognized public prefix must not discover a cache
+      // boundary inside untrusted data containing a convincing copied header.
+      const changed = 'UNRECOGNIZED_PREFIX\n' + text;
+      assert.deepEqual(authoringRequest(changed, [], {}, authorPolicy, id(3), 'reply').input[0].content,
+        [{ type: 'input_text', text: changed }]);
       assert.equal(request.store, false); assert.deepEqual(request.tools, []);
     }
   }

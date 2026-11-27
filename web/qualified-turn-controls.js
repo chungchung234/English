@@ -26,16 +26,17 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
 
   // Unconfirmed server VAD may stay open on background noise. It cannot claim
   // the floor; only locally qualified speech can delay an opening/reply.
-  const inputBusy = () => [...inputs.values()].some(item => !item.deleted && item.qualified &&
+  const inputBusy = () => [...inputs.values()].some(item => !item.deleted && item.qualified && (!authored || !history.get(item.id)?.contextRetired) &&
     ((item.speaking && item.id === activeInputId) || (!item.timedOut && (item.awaitingCommit || (item.committed && !item.final)))));
   // A manual click approves the latest current candidate, never every noisy
   // transcript accumulated during the call. Server item order, rather than ASR
   // completion order, prevents a delayed old transcript becoming current.
   const manualCandidates = () => [...inputs.values()].filter(item => item.committed && item.final && item.nonempty &&
     (!item.qualified || item.retryRequired) && !item.consumed && !item.deleted &&
+    (!authored || !history.get(item.id)?.contextRetired) &&
     (item.order > approvalBoundary || (item.retryRequired && item.order === approvalBoundary)));
   const uncertain = () => manualCandidates().length > 0;
-  const pendingUsers = () => [...inputs.values()].filter(item => item.committed && item.final && item.nonempty && item.qualified && !item.retryRequired && !item.consumed && !item.deleted);
+  const pendingUsers = () => [...inputs.values()].filter(item => item.committed && item.final && item.nonempty && item.qualified && !item.retryRequired && !item.consumed && !item.deleted && !history.get(item.id)?.contextRetired);
   const phase = () => fault ? 'error' : desiredHold ? (current ? 'holding-pending' : 'holding') :
     current?.cancelled ? 'interrupting' : current ? (current.id ? 'responding' : 'thinking') :
       !startupResolved && started ? 'startup' : 'listening';
@@ -70,7 +71,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     if (typeof id !== 'string' || !id) return null;
     if (!inputs.has(id)) {
       const item = { id, order: sequence++, startedAt: now(), sawSpeech: false, speaking: false,
-        awaitingCommit: false, committed: false, final: false, nonempty: false, qualified: false, timedOut: false, retryRequired: false, consumed: false, deleted: false, timer: null,
+        awaitingCommit: false, committed: false, final: false, nonempty: false, qualified: false, timedOut: false, retryRequired: false, consumed: false, authoredAdmitted: false, deleted: false, timer: null,
         interruptionVoiceStart: null, interruptionVoiceEnd: null, interruptionResponse: null };
       inputs.set(id, item); history.set(id, { id, role: 'user', order: item.order });
     }
@@ -146,6 +147,9 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     });
   }
   const references = () => acceptedItems().map(item => ({ type: 'item_reference', id: item.id }));
+  // Local speech qualification does not prove that an authored request reached
+  // the server. Only text_ready acknowledges admission into its history ledger.
+  const authoredContext = () => acceptedItems().filter(item => item.role !== 'user' || inputs.get(item.id)?.authoredAdmitted);
   function fullInstructions(opening = false) {
     try { const value = opening ? openingInstructions() : instructions(); return nonempty(value) ? value : null; }
     catch { return null; }
@@ -168,7 +172,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
   function cancelCurrent(reason = 'explicit_stop', candidate = null) {
     if (!current) return false;
     const response = current;
-    response.cancelled = true; output(true);
+    response.cancelled = true; response.cancelReason ||= reason; output(true);
     if (authored) {
       armResponse(response, '답변 중지를 확인하지 못했어요. 통화를 다시 시작해 주세요.');
       try { outputTransport.cancel({ turnNonce: response.nonce, reason, ...(candidate ? { candidateId: candidate.candidateId, decisionEpoch: candidate.decisionEpoch } : {}) }); }
@@ -203,7 +207,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
       if (authored) {
         authoredRequested = true;
         outputTransport.create({ turnNonce: response.nonce, purpose, userItemIds: [...response.users],
-          contextItemIds: acceptedItems().map(item => item.id), ...(hint ? { hint: 'next_sentence' } : {}) });
+          contextItemIds: authoredContext().map(item => item.id), ...(hint ? { hint: 'next_sentence' } : {}) });
         publish(); return true;
       }
       transmit({ type: 'response.create', response: { conversation: 'auto',
@@ -303,6 +307,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
       if (event.kind === 'text_ready' && !response.cancelled && nonempty(event.turnId) && nonempty(event.itemId)) {
         if (response.id && response.id !== event.turnId) return false;
         response.id = event.turnId; responses.set(event.turnId, response); response.generationDone = true; response.status = 'completed';
+        for (const id of response.users) { const item=inputs.get(id);if(item)item.authoredAdmitted=true; }
         if (!history.has(event.itemId)) { response.items.add(event.itemId); history.set(event.itemId, { id: event.itemId, role: 'assistant', responseId: event.turnId, order: sequence++ }); }
         if (!response.pauses.size && !response.playbackBlocked) armResponse(response, '음성을 준비하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', playbackTimeoutMs);
       } else if (event.kind === 'started' && !response.cancelled) response.audioStarted = true;
@@ -321,7 +326,16 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
         if (!response.pauses.size) armResponse(response, '음성 종료를 확인하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', playbackTimeoutMs);
       } else if (['played_through', 'estimated_drain'].includes(event.kind) && !response.cancelled) {
         response.audioEnded = true; response.playedThrough = event.kind === 'played_through';
-      } else if (event.kind === 'terminal') { response.cancelled = true; response.generationDone = true; response.audioEnded = true; response.status = 'cancelled'; }
+      } else if (event.kind === 'terminal') {
+        // A caller can keep talking while the first fragment is saving or
+        // generating. Re-send unacknowledged fragments as current input with
+        // the new fragment, never as server-approved conversation history.
+        for (const id of response.users) {
+          const item=inputs.get(id);
+          if(item&&!item.authoredAdmitted&&!history.get(id)?.contextRetired){item.consumed=false;item.retryRequired=response.cancelReason!=='accepted_turn';}
+        }
+        response.cancelled = true; response.generationDone = true; response.audioEnded = true; response.status = 'cancelled';
+      }
       else if (event.kind === 'failed') {
         for (const id of response.users) { const item=inputs.get(id);if(item&&!item.deleted){item.consumed=false;item.retryRequired=true;} }
         fail('답변을 준비하지 못했어요. 대화를 다시 연결하거나 통화를 마쳐 주세요.'); return true; }
@@ -340,13 +354,17 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     },
     shutdownPolicy() { return policy ? { ...clone(policy), create_response: false, interrupt_response: false } : null; },
     // A freshly acknowledged history-free context must not regain the old
-    // references. Preserve the evidence ledger and pending caller speech; only
-    // model references already consumed in an earlier response are retired.
+    // references. Preserve the evidence ledger. Realtime preserves pending
+    // caller speech; authored authority reset retires every pre-reset source.
     // Mark response objects too so late output-item receipts cannot restore an
     // old response after the context transition. This never edits transcripts.
     retireContext() {
       if (disposed) return false;
-      for (const item of history.values()) if (item.role === 'user' && inputs.get(item.id)?.consumed) item.contextRetired = true;
+      for (const item of history.values()) if (item.role === 'user' && (authored || inputs.get(item.id)?.consumed)) {
+        item.contextRetired = true;
+        if(authored){const source=inputs.get(item.id);if(source){source.consumed=true;source.retryRequired=false;clearTimeout(source.timer);}}
+      }
+      if(authored)activeInputId=null;
       for (const response of responses.values()) response.contextRetired = true;
       if (current) current.contextRetired = true;
       return true;
@@ -363,7 +381,8 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     // The separate acceptedItemIds ledger remains available for source/playback
     // receipts; it is not the authority for the next model context.
     contextItemIds() {
-      return acceptedItems(false).filter(item => !item.contextRetired && !responses.get(item.responseId)?.contextRetired).map(item => item.id);
+      return acceptedItems(false).filter(item => !item.contextRetired && !responses.get(item.responseId)?.contextRetired &&
+        (!authored || item.role!=='user' || inputs.get(item.id)?.authoredAdmitted)).map(item => item.id);
     },
     ignoresTranscript(event) {
       if (event?.type !== 'response.output_audio_transcript.done') return false;

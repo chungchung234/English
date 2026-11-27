@@ -278,6 +278,11 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
       // Advance before awaiting cancellation receipts so a second click cannot
       // resurrect an older candidate while this approved reply is queued.
       approvalBoundary = Math.max(approvalBoundary, item.order);
+      // Retry the same already-qualified question, including fragments merged
+      // before its explicit stop. This never approves unrelated/noisy input.
+      if(authored&&item.retryRequired&&item.retryGroup)for(const sibling of inputs.values()){
+        if(sibling.retryGroup===item.retryGroup&&sibling.qualified&&sibling.retryRequired&&!sibling.consumed&&!sibling.deleted&&sibling.committed&&sibling.final&&sibling.nonempty&&!history.get(sibling.id)?.contextRetired)sibling.retryRequired=false;
+      }
       item.qualified = true; item.retryRequired = false;
       const entry = history.get(item.id); if (entry) entry.contextRetired = false;
       startupResolved = true; clearTimeout(startupTimer); startupTimer = null;
@@ -332,7 +337,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
         // the new fragment, never as server-approved conversation history.
         for (const id of response.users) {
           const item=inputs.get(id);
-          if(item&&!item.authoredAdmitted&&!history.get(id)?.contextRetired){item.consumed=false;item.retryRequired=response.cancelReason!=='accepted_turn';}
+          if(item&&!item.authoredAdmitted&&!history.get(id)?.contextRetired){item.consumed=false;item.retryRequired=response.cancelReason!=='accepted_turn';item.retryGroup=item.retryRequired?response.nonce:null;}
         }
         response.cancelled = true; response.generationDone = true; response.audioEnded = true; response.status = 'cancelled';
       }

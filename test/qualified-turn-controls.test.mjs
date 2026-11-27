@@ -613,6 +613,15 @@ test('authored explicit stop before admission never automatically retries the st
  assert.equal(f.control.forceReply(),true);assert.deepEqual(f.requests[1].userItemIds,['question']);assert.deepEqual(f.requests[1].contextItemIds,[]);
 });
 
+test('authored explicit retry preserves the qualified fragments of one stopped request without approving old noise',t=>{
+ const f=authoredFixture(t);f.utter('old-noise',{qualified:false});f.utter('presentation',{transcript:'I have a presentation.'});f.control.start();
+ const first=f.requests[0];f.utter('question',{transcript:'What should I say first?'});f.lifecycle('terminal',{},first);
+ assert.deepEqual(f.requests[1].userItemIds,['presentation','question']);
+ f.control.stop();f.lifecycle('terminal');assert.equal(f.requests.length,2,'stop cannot automatically restart the question');
+ assert.equal(f.control.forceReply(),true);assert.deepEqual(f.requests[2].userItemIds,['presentation','question']);assert.deepEqual(f.requests[2].contextItemIds,[]);
+ assert.equal(f.control.forceReply(),false);assert.equal(f.requests.length,3);assert(!f.control.acceptedItemIds().includes('old-noise'));
+});
+
 test('authored authority reset retires failed and pending sources without deleting their saved evidence',t=>{
  const f=authoredFixture(t);f.utter('failed-question');f.control.start();const old=f.requests[0];
  f.lifecycle('failed',{code:'HISTORY_CHANGED'});f.utter('pending-fragment');

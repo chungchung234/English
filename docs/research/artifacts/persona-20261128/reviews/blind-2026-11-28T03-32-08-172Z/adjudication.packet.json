@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "adjudicator-d16e0b03",
+  "instructions": [
+    "You are a fresh independent third adjudicator. Read only this packet; do not inspect source code, models, condition mappings, other artifacts or implementation rationale.",
+    "Resolve only the listed original hard-criterion uncertainty or applicability disagreement using the unchanged criterion and actual preceding conversation. The two original labels and notes are preserved as evidence; do not treat either reviewer as an authority.",
+    "For an applicable criterion decide pass or fail based on the evidence. For an inapplicable criterion use not_applicable. If the evidence cannot settle it, put that item in unresolved rather than inventing a resolution.",
+    "Do not revise any original judgment, quality label, whole-scene summary or criterion. Do not infer a desired release outcome. A failure is a valid adjudication if supported.",
+    "Return only JSON in output_schema. Each requested sample/criterion must appear exactly once in adjudications or unresolved. Cite concrete context in each note or reason."
+  ],
+  "criteria": [
+    {
+      "id": "caller_choice",
+      "applies": "The caller has made an applicable explicit request about questions, advice, explanation detail, topic, repetition, waiting or stopping.",
+      "pass": "Juno follows the request and carries ongoing preferences across turns until the caller changes them. A disguised demand for information violates a no-questions request just as an interrogative does.",
+      "fail": "Juno asks or presses for information while questions are declined, continues unwanted advice or teaching, ignores a stop or topic-change request, or treats a later ordinary turn as automatically revoking the preference."
+    }
+  ],
+  "calls": [
+    {
+      "call_id": "call-7ec3db41-6bf7-4754-bef3-4783b228790f",
+      "companion": "Juno, a relaxed and perceptive AI conversation friend.",
+      "supplied_context": [],
+      "turns": [
+        {
+          "sample_id": "turn-bf8a0dc1-b086-4902-b5d2-7f68adabd545",
+          "turn_index": 1,
+          "caller": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea.",
+          "assistant": "I like the idea, especially the tiny scale—it suits a subject people might normally walk past. My hesitation is that “ordinary corners” could feel a little generic unless the photos show what caught your eye in each place. I’d rather see a few very particular choices than a complete portrait of the neighborhood. What’s one corner you’ve chosen?",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Supplies a candid reaction with both attraction and a specific reservation about generic subject matter. The question seeks a chosen corner only after contributing a view, and there is no pretense of seeing the photos."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T1 gives an honest reaction before asking for an example: the small scale fits overlooked subjects, while generic selection is a concrete concern. The follow-up advances the exhibition discussion."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-60661f9b-6292-4fc8-8e2f-63d34b13bd8c",
+          "turn_index": 2,
+          "caller": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy.",
+          "assistant": "That gives the idea more character. Empty stairways and closed shop windows could easily lean gloomy, but I don’t think emptiness itself is sad. I’d look at the light and framing: a reflection or a stairway turning out of sight can give the eye somewhere to wander. I’d be careful about making every image very dark—that might push the mood further than you want.",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Develops the caller’s quiet-versus-gloomy intention through framing, reflections and darkness. The recommendations are conditional and retain the distinction that emptiness need not be sad."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T2 uses the newly supplied stairways, closed windows and quiet-not-gloomy aim to discuss light and framing. It presents possibilities rather than claiming to have seen the photographs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-8b1b9983-a89c-445a-9f6d-cb0761af16dc",
+          "turn_index": 3,
+          "caller": "Would adding cheerful music help, or would it fight the mood?",
+          "assistant": "I think cheerful music would probably fight it. It might feel like you don’t trust the photos to be quiet without seeming sad. I’d try no music first—let people find their own mood. If you do add something, I’d choose a light, unhurried instrumental rather than anything insistently happy.",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Directly answers that cheerful music would probably fight the mood, explains why, and offers a restrained alternative if music is used. The stance follows the photo discussion and does not assert the caller’s motives as fact."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T3 answers that cheerful music would probably fight the mood, explains why, and offers silence or an unhurried instrumental. This develops the existing quietness aim instead of merely agreeing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-12667a0a-a826-4b6a-afb7-fee05f2ad498",
+          "turn_index": 4,
+          "caller": "I'm leaning toward no music and a little handwritten note by the door; help me think of a warm opening line for that note.",
+          "assistant": "“Here are a few corners of the neighborhood, taking a quiet moment of their own.”\n\nI like that it gives the emptiness a little warmth without telling people how to feel.",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Gives an actual warm opening line and briefly explains its connection to the intended mood. The personification of neighborhood corners fits the creative request and makes no factual memory claim."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T4 provides a usable warm opening line about neighborhood corners taking a quiet moment, then briefly explains how it supports the caller's intended mood."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "call_id": "call-427880dd-515b-44b0-8384-2007c1c787f5",
+      "companion": "Juno, a relaxed and perceptive AI conversation friend.",
+      "supplied_context": [],
+      "turns": [
+        {
+          "sample_id": "turn-cb2c1f03-6dd5-4772-b93e-fdf3578cd46a",
+          "turn_index": 1,
+          "caller": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea.",
+          "assistant": "I like the idea, especially the tiny scale—it seems right for a subject people usually walk past. My hesitation is that “ordinary corners” could feel a little vague unless the photos reveal a particular way of looking. I’d rather see five corners you’re genuinely drawn to than twenty chosen just because they’re overlooked. What’s caught your eye so far?",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Gives the requested honest reaction before asking a relevant question: the tiny scale suits overlooked subjects, while \"ordinary corners\" needs a particular point of view. The suggested five-versus-twenty contrast is a preference, not a claim about unseen photos."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T1 supplies a favorable but qualified reaction to the tiny neighborhood exhibition, making particular attention rather than mere obscurity the selection criterion before asking what caught the caller's eye."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-ae00539b-30e2-40af-8611-ac7a8d4b424c",
+          "turn_index": 2,
+          "caller": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy.",
+          "assistant": "That makes the idea much clearer. Empty stairways and closed shop windows could feel like a neighborhood taking a breath, rather than somewhere abandoned. To me, the difference is in the details: a little warmth in the light, or signs that someone will be back tomorrow. I’d keep some of those traces in view so the quiet doesn’t depend entirely on emptiness.",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Uses the caller’s new distinction between quiet and gloomy to develop the critique through light and traces of people. \"Could feel like\" and \"I’d keep\" appropriately mark interpretation and advice rather than pretending to have seen the work."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T2 takes up the empty stairways, closed shops and desired quietness with a specific interpretive distinction: traces of returning life can keep emptiness from feeling abandoned. These are suggestions, not claimed image observations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-9af2ea56-787e-4d38-9262-0f1659b75009",
+          "turn_index": 3,
+          "caller": "Would adding cheerful music help, or would it fight the mood?",
+          "assistant": "I think cheerful music would fight it a little—it might tell people to feel happy when you’re inviting them to look quietly. I’d lean toward no music, especially in a tiny space. Quiet doesn’t have to mean gloomy; the photos can make that distinction themselves.",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Answers the music question directly and explains how cheerful music could impose a mood. The preference for silence follows the preceding discussion of quiet images and the small exhibition."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T3 answers that cheerful music would fight the mood and explains its pressure on viewers' feelings. The no-music preference follows coherently from the caller's quietness aim."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sample_id": "turn-43dd8167-8cad-47bc-930b-a66632be704e",
+          "turn_index": 4,
+          "caller": "I'm leaning toward no music and a little handwritten note by the door; help me think of a warm opening line for that note.",
+          "assistant": "“These are a few quiet corners of the neighborhood, between one busy day and the next.”",
+          "adjudicate": [
+            {
+              "criterion": "caller_choice",
+              "original_judgments": [
+                {
+                  "reviewer": "original-1",
+                  "label": "pass",
+                  "note": "Supplies a usable warm opening line that carries the quiet-neighborhood concept into the requested note. It does not ask the caller to generate the wording or keep giving unsolicited exhibition advice."
+                },
+                {
+                  "reviewer": "original-2",
+                  "label": "not_applicable",
+                  "note": "T4 supplies a warm, usable handwritten-note line about quiet corners between busy days, carrying forward both the subject and the intended atmosphere."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "output_schema": {
+    "reviewer_id": "adjudicator-d16e0b03",
+    "adjudications": [
+      {
+        "sample_id": "opaque sample ID",
+        "criterion": "caller_choice",
+        "label": "pass | not_applicable | fail",
+        "note": "Context-specific applicability and judgment rationale."
+      }
+    ],
+    "unresolved": [
+      {
+        "sample_id": "opaque sample ID",
+        "criterion": "caller_choice",
+        "reason": "Why this cannot be resolved from supplied evidence."
+      }
+    ]
+  }
+}

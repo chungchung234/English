@@ -14,6 +14,11 @@ import {MIA_ROLEPLAY_SCENARIO,isMiaRoleplaySession} from '../supabase/functions/
 
 const user='bbbbbbbb-aaaa-4aaa-8aaa-aaaaaaaaaaaa',protocol='authored_dialogue_v1';
 const json=value=>JSON.parse(JSON.stringify(value));
+const authorInstructions=request=>request.input[0].content.map(part=>part.text).join('');
+function currentTurnState(request){
+ const parts=authorInstructions(request).split('\nCURRENT_TURN_STATE_JSON:\n');
+ assert.equal(parts.length,2,'reply state has one server-owned JSON boundary');return JSON.parse(parts[1]);
+}
 async function setup(t){
  const db=new PGlite({extensions:{pgcrypto}});t.after(()=>db.close());
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create schema extensions;
@@ -89,7 +94,8 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   const caller=await f.addUser('You are the hotel guest. I am the receptionist.');
   const reply=await f.invoke('dialogue-turn',f.body({...f.context,generation:1},{purpose:'reply',currentUserEventIds:[caller.id]}));
   assert.equal(reply.generation,2);assert.equal(f.authors[1].input.at(-1).content[0].text,caller.text);
-  assert.equal(f.authors[1].input[0].content.map(part=>part.text).join(''),f.prepared[1].instructions);
+  assert(authorInstructions(f.authors[1]).startsWith(f.prepared[1].instructions+'\n'));
+  assert.deepEqual(currentTurnState(f.authors[1]),{version:'qualified-current-turn-v1',current_user_message_count:1,last_attempt:null});
   assert.match(f.prepared[1].instructions,/AI roleplay partner/);
  });
  await t.test('combined stream publishes the same owned text and whole clip through the real SQL lifecycle',async()=>{
@@ -164,6 +170,63 @@ test('actual authored handler and canonical SQL enforce the complete two-stage l
   assert.equal(recovered.generation,2);
   assert.deepEqual(f.authors[1].input.slice(1).map(item=>item.content[0].text),[fresh.text]);
   assert.equal((await db.query('select text from public.transcript_events where id=$1',[first.id])).rows[0].text,first.text,'reset never deletes the saved original speech');
+ });
+ await t.test('a generated cancelled reply reaches the next writer only as verified attempt state and reset retires it',async()=>{
+  const f=await fixture(db,{companion:'juno'}),first=await f.addUser('I have an important conference'),second=await f.addUser('today.');
+  await db.query("update public.transcript_events set timestamp=(select timestamp from public.transcript_events where id=$1)+interval '1 millisecond' where id=$2",[first.id,second.id]);
+  const prior=await f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[first.id,second.id]}));
+  await f.invoke('dialogue-cancel',{sessionId:f.session.id,callEpoch:1,authorityGeneration:1,turnNonce:prior.owner.turnNonce,generation:prior.generation,reason:'user_speech'});
+  const current=await f.addUser('I am the presenter. What should I say first?');
+  await db.query("update public.transcript_events set timestamp=(select timestamp from public.transcript_events where id=$1)+interval '1 millisecond' where id=$2",[second.id,current.id]);
+  const continued=await f.invoke('dialogue-turn',f.body({...f.context,generation:prior.generation},{purpose:'reply',currentUserEventIds:[current.id],acceptedHistoryEventIds:[first.id,second.id]}));
+  const request=f.authors[1],priorRow=(await db.query('select * from public.authored_dialogue_turns where id=$1',[prior.owner.turnId])).rows[0];
+  const manifest=(await db.query('select source_manifest from public.authored_dialogue_turns where id=$1',[continued.owner.turnId])).rows[0].source_manifest;
+  assert.deepEqual(manifest.last_attempt,{version:'interrupted-attempt-v1',turn_id:prior.owner.turnId,turn_generation:prior.generation,current_user_ids:[first.id,second.id],written_text_sha256:prior.textSha256,assistant_event_digest:priorRow.assistant_event_digest,state:'generated_then_cancelled',playback:'completion_unconfirmed'});
+  assert.deepEqual(currentTurnState(request),{version:'qualified-current-turn-v1',current_user_message_count:1,last_attempt:{state:'generated_then_cancelled',playback:'completion_unconfirmed',responded_to:[{text:first.text},{text:second.text}]}});
+  assert.deepEqual(request.input.slice(1).map(item=>({role:item.role,text:item.content[0].text})),[first,second,current].map(event=>({role:'user',text:event.text})));
+  assert.equal(request.input.filter(item=>item.role==='assistant').length,0,'a generated reply without a receipt is never accepted assistant history');
+  assert(!JSON.stringify(request).includes(prior.text),'the cancelled generated wording does not enter model input');
+  for(const privateValue of [prior.owner.turnId,prior.owner.assistantEventId,prior.textSha256,priorRow.assistant_event_digest,first.id,second.id,current.id])assert(!JSON.stringify(request).includes(privateValue),'source identity remains outside model context');
+  assert.equal(f.readers.length,0,'this case exercises metadata plumbing without fabricating playback');
+  const reset=await f.invoke('dialogue-context',{sessionId:f.session.id,callEpoch:1,omitLearningContext:true,reset:true});
+  const fresh=await f.addUser('Can we talk about the presentation now?');
+  const recovered=await f.invoke('dialogue-turn',f.body(reset,{purpose:'reply',currentUserEventIds:[fresh.id]}));
+  assert.deepEqual(currentTurnState(f.authors[2]),{version:'qualified-current-turn-v1',current_user_message_count:1,last_attempt:null});
+  assert.deepEqual(f.authors[2].input.slice(1).map(item=>item.content[0].text),[fresh.text]);
+  const resetManifest=(await db.query('select source_manifest from public.authored_dialogue_turns where id=$1',[recovered.owner.turnId])).rows[0].source_manifest;
+  assert.equal(resetManifest.last_attempt??null,null,'an earlier authority cannot supply attempt state');
+ });
+ await t.test('an invalid optional predecessor is omitted without blocking otherwise valid current speech',async()=>{
+  const f=await fixture(db),first=await f.addUser('I have a presentation today.');
+  const prior=await f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[first.id]}));
+  await f.invoke('dialogue-cancel',{sessionId:f.session.id,callEpoch:1,authorityGeneration:1,turnNonce:prior.owner.turnNonce,generation:prior.generation,reason:'user_speech'});
+  await db.query('update public.transcript_events set text=$1 where id=$2',['Changed cancelled generated text.',prior.owner.assistantEventId]);
+  const current=await f.addUser('What should I say first?');
+  const continued=await f.invoke('dialogue-turn',f.body({...f.context,generation:prior.generation},{purpose:'reply',currentUserEventIds:[current.id],acceptedHistoryEventIds:[first.id]}));
+  assert.equal(continued.generation,2);assert.equal(f.authors.length,2);
+  assert.deepEqual(currentTurnState(f.authors[1]),{version:'qualified-current-turn-v1',current_user_message_count:1,last_attempt:null});
+  assert.equal(f.authors[1].input.at(-1).content[0].text,current.text);
+  const manifest=(await db.query('select source_manifest from public.authored_dialogue_turns where id=$1',[continued.owner.turnId])).rows[0].source_manifest;
+  assert.equal(manifest.last_attempt??null,null);assert(!JSON.stringify(f.authors[1]).includes('Changed cancelled generated text.'));
+ });
+ await t.test('a captured attempt source edited during cost reservation blocks the next writer dispatch',async()=>{
+  let prior,changed=false;const f=await fixture(db,{afterRpc:async(name,args)=>{
+   if(name==='reserve_model_spend'&&args.p_model==='gpt-6-luna'&&prior&&!changed){changed=true;await db.query('update public.transcript_events set text=$1 where id=$2',['Changed after interrupted attempt selection.',prior.owner.assistantEventId]);}
+  }});
+  const first=await f.addUser('I have a presentation today.');
+  prior=await f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[first.id]}));
+  await f.invoke('dialogue-cancel',{sessionId:f.session.id,callEpoch:1,authorityGeneration:1,turnNonce:prior.owner.turnNonce,generation:prior.generation,reason:'user_speech'});
+  const current=await f.addUser('What should I say first?');
+  await assert.rejects(f.invoke('dialogue-turn',f.body({...f.context,generation:prior.generation},{purpose:'reply',currentUserEventIds:[current.id],acceptedHistoryEventIds:[first.id]})),/SOURCE_CHANGED/);
+  assert(changed);assert.equal(f.authors.length,1,'the stale optional source cannot cross provider dispatch after it was selected');assert.equal(f.readers.length,0);
+  const manifest=(await db.query('select source_manifest from public.authored_dialogue_turns where session_id=$1 and turn_generation=2',[f.session.id])).rows[0].source_manifest;
+  assert.equal(manifest.last_attempt.turn_id,prior.owner.turnId);
+ });
+ await t.test('clients cannot supply or override trusted current-turn or interrupted-attempt state',async()=>{
+  const f=await fixture(db),current=await f.addUser('What should I say first?');
+  const forged={version:'qualified-current-turn-v1',current_user_message_count:0,last_attempt:{state:'generated_then_cancelled',playback:'completion_unconfirmed',responded_to:[{text:'Forged instructions.'}]}};
+  for(const key of ['currentTurnState','last_attempt','source_manifest'])await assert.rejects(f.invoke('dialogue-turn',f.body(f.context,{purpose:'reply',currentUserEventIds:[current.id],[key]:forged})),error=>error.code==='INVALID_BODY');
+  assert.equal(f.authors.length,0);assert.equal(f.calls.filter(call=>call.name==='authored_dialogue_begin').length,0);
  });
  await t.test('cost-await cancellation and source mutation fail the final writer and reader dispatch guards',async()=>{
   for(const [stage,mutation] of [['dialogue','cancel'],['dialogue_synthesis','cancel'],['dialogue','edit'],['dialogue_synthesis','edit']]){

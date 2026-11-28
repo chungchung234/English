@@ -1,0 +1,93 @@
+{
+  "kind": "synthetic_interrupted_turn_runtime_integration",
+  "limits": {
+    "author_calls": 2,
+    "reserved_usd": 0.25,
+    "synthesis_calls": 0,
+    "playback_reports": 0
+  },
+  "records": [
+    {
+      "label": "first",
+      "input": "Hi, how are you?",
+      "reply": "Hey! I\u2019m good, glad to chat. How\u2019s your day going?",
+      "elapsed_ms": 5395,
+      "generation": 1
+    },
+    {
+      "label": "second",
+      "input": "I have a technical presentation tomorrow. What should I say in the first thirty seconds? Give me one example opening.",
+      "reply": "\u201cHi, everyone. Today I\u2019ll walk you through the problem we\u2019re trying to solve, how our approach works, and what we\u2019ve learned from testing it. The key question is simple: does this approach actually improve on what we already have? I\u2019ll focus on the results, the trade-offs, and what still needs work. Let\u2019s start with the problem.\u201d",
+      "elapsed_ms": 8192,
+      "generation": 2
+    }
+  ],
+  "checks": {
+    "same_authority": true,
+    "exact_previous_attempt": true,
+    "current_question_separate": true,
+    "prior_generated_assistant_excluded_from_history": true,
+    "generated_text_absent_from_metadata": true,
+    "no_playback_receipts": true,
+    "metadata": {
+      "version": "interrupted-attempt-v1",
+      "state": "generated_then_cancelled",
+      "playback": "completion_unconfirmed",
+      "responded_to_count": 1
+    }
+  },
+  "cleanup": {
+    "function": true,
+    "approval": true,
+    "account": true,
+    "session_cascade": true
+  },
+  "source_hashes": {
+    "supabase/functions/coach/authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+    "supabase/functions/coach/juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6",
+    "supabase/functions/coach/character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+    "supabase/migrations/202611280001_interrupted_attempt_context.sql": "1f8757cc80b2a17a321047446ec971b22513b142292aaf989d0572fd1c830b3c"
+  },
+  "configuration": {
+    "transport": "authored_dialogue_v1",
+    "streamed": true,
+    "policy_version": "2026-11-28-juno-authored-v3",
+    "author_model": "gpt-6.1-sol",
+    "author_reasoning": "low",
+    "synthesis_model": "gpt-realtime-2.1-mini",
+    "invocation_region": "ap-northeast-1"
+  },
+  "usage": [
+    {
+      "model": "gpt-6.1-sol",
+      "reserved_usd": 0.1017725,
+      "estimated_usd": 0.0039365,
+      "outcome": "generated",
+      "usage": {
+        "input_tokens": 1565,
+        "cached_tokens": 0,
+        "output_tokens": 20,
+        "reasoning_tokens": 0,
+        "cache_write_tokens": 1213
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "reserved_usd": 0.1025325,
+      "estimated_usd": 0.0017132999999999998,
+      "outcome": "generated",
+      "usage": {
+        "input_tokens": 1619,
+        "cached_tokens": 1213,
+        "output_tokens": 78,
+        "reasoning_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  ],
+  "reserved_usd": 0.20430500000000001,
+  "estimated_usd": 0.0056498,
+  "author_calls": 2,
+  "limitations": "Synthetic isolated approved test account exercising actual production author+database interrupted-attempt metadata; no speech synthesis, playback receipt, real microphone or human listening is established.",
+  "source_artifact_sha256": "4287303f78a3dac25a2cf7b7bda29099ba7dc6699fcae1c88dcca6889a8d2713"
+}

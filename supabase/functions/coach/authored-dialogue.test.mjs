@@ -72,6 +72,11 @@ const companionVersions={alex:ALEX_AUTHORED_POLICY,mia:MIA_AUTHORED_POLICY,juno:
 const companionConfiguration=companionId=>({...junoConfiguration,policy_version:companionVersions[companionId]});
 const selectedFixture=companionId=>fixture({session:{...session,companion_id:companionId,...(companionId==='mia'?{scenario:MIA_ROLEPLAY_SCENARIO}:{})},omitted:companionId==='mia'});
 const selectedBody=companionId=>turnBody(companionId==='mia'?{expectedMemoryRevision:null}:{});
+function assertCurrentPrompt(actual,prepared,count=1){
+ assert(actual.startsWith(prepared+'\nCURRENT_TURN_INTERPRETATION:\n'),'the prepared persona and private context stay byte-identical');
+ const tail=actual.slice(prepared.length);
+ assert.deepEqual(JSON.parse(tail.split('\nCURRENT_TURN_STATE_JSON:\n')[1]),{version:'qualified-current-turn-v1',current_user_message_count:count,last_attempt:null});
+}
 
 test('scoped companions are independently disabled by default, require both exact flags, and keep legacy advertisement separate',()=>{
  assert.deepEqual(companionAuthoredVoiceConfigurations(()=>undefined),{});
@@ -121,8 +126,8 @@ test('Alex and roleplay Mia bind their own Sol policy, voice, source tuple and b
   let originalPrompt;const prepare=f.deps.prepare;f.deps.prepare=async(...args)=>{const prepared=await prepare(...args);originalPrompt=prepared.instructions;return prepared;};
   const reply=await handleAuthoredDialogue('dialogue-turn',uid,selectedBody(companionId),f.deps),request=f.provider[0],policy={model:'gpt-6.1-sol',effort:'low',maxOutput:6000,verbosity:'low'};
   assert.equal(request.model,policy.model);assert.deepEqual(request.reasoning,{effort:'low'});assert.equal(request.max_output_tokens,6000);assert.equal(request.text.verbosity,'low');
-  assert.equal(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,configuration);assert.equal(reply.owner.companionId,companionId);
-  assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:companionVersions[companionId],policy,hint:null,speed:.85,...(companionId==='mia'?{roleplay_version:MIA_ROLEPLAY_VERSION}:{})}));
+  assertCurrentPrompt(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,configuration);assert.equal(reply.owner.companionId,companionId);
+  assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:companionVersions[companionId],turn_state_version:'qualified-current-turn-v1',policy,hint:null,speed:.85,...(companionId==='mia'?{roleplay_version:MIA_ROLEPLAY_VERSION}:{})}));
   const reservation=f.trace.find(row=>row.name==='reserve_model_spend').body;
   assert.equal(reservation.p_model,policy.model);assert.deepEqual(reservation.p_policy,{version:companionVersions[companionId],...policy,transport:protocol,synthesis_model:'gpt-realtime-2.1-mini'});assert.equal(reservation.p_reserved_usd,spendReservation(Buffer.byteLength(JSON.stringify(request)),policy.model,6000));
   assert.equal(f.trace.find(row=>row.name==='record_model_spend').body.p_estimated_usd,usageEstimate({input_tokens:100,output_tokens:20},policy.model).estimated_usd);
@@ -218,8 +223,8 @@ test('scoped Juno preserves the prepared prompt and consistently binds Sol to au
  const reply=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps),request=f.provider[0];
  const policy={model:'gpt-6.1-sol',effort:'low',maxOutput:6000,verbosity:'low'};
  assert.equal(request.model,policy.model);assert.deepEqual(request.reasoning,{effort:policy.effort});assert.equal(request.max_output_tokens,6000);assert.equal(request.text.verbosity,'low');
- assert.equal(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,junoConfiguration);assert.equal(reply.owner.companionId,'juno');
- assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:JUNO_AUTHORED_POLICY,policy,hint:null,speed:.85}));
+ assertCurrentPrompt(request.input[0].content.map(part=>part.text).join(''),originalPrompt);assert.deepEqual(reply.authored_dialogue,junoConfiguration);assert.equal(reply.owner.companionId,'juno');
+ assert.equal(f.trace.find(row=>row.name==='authored_dialogue_begin').body.p_policy_fingerprint,await fingerprint({version:JUNO_AUTHORED_POLICY,turn_state_version:'qualified-current-turn-v1',policy,hint:null,speed:.85}));
  const reservation=f.trace.find(row=>row.name==='reserve_model_spend').body;
  assert.equal(reservation.p_model,policy.model);assert.deepEqual(reservation.p_policy,{version:JUNO_AUTHORED_POLICY,...policy,transport:protocol,synthesis_model:'gpt-realtime-2.1-mini'});
  assert.equal(reservation.p_reserved_usd,spendReservation(Buffer.byteLength(JSON.stringify(request)),policy.model,policy.maxOutput));
@@ -268,7 +273,7 @@ test('context and ASR-only bootstrap expose no private checkpoint and preserve l
 test('authoring keeps current raw speech, private phase/reasoning and immutable written source separate',async()=>{
  const f=fixture(),result=await handleAuthoredDialogue('dialogue-turn',uid,turnBody(),f.deps);
  assert.deepEqual(result.owner,expectedOwner);assert.equal(result.assistantEvent.storage,'server');assert.equal(result.assistantEvent.text,result.text);assert.equal(result.textSha256,createHash('sha256').update(result.text).digest('hex'));
- assert.equal(f.provider[0].input[0].content.map(part=>part.text).join(''),(await f.deps.prepare(uid,session,false,'reply')).instructions);assert.equal(f.provider[0].input.at(-1).content[0].text,input.text);
+ assertCurrentPrompt(f.provider[0].input[0].content.map(part=>part.text).join(''),(await f.deps.prepare(uid,session,false,'reply')).instructions);assert.equal(f.provider[0].input.at(-1).content[0].text,input.text);
  assert.equal(f.provider[0].store,false);assert.deepEqual(f.provider[0].tools,[]);assert.equal(Object.hasOwn(f.provider[0],'include'),false);assert.equal(f.provider[0].max_output_tokens,reviewPolicy('session',f.deps.get).maxOutput);
  assert.equal(f.trace.find(x=>x.name==='authored_dialogue_complete_text').body.p_opaque_output,null);assert(!JSON.stringify(result).includes('PRIVATE_CANARY'));assert(!JSON.stringify(result).includes('response-private'));
  const startup=fixture();await handleAuthoredDialogue('dialogue-turn',uid,turnBody({purpose:'startup',currentUserEventIds:[]}),startup.deps);assert.equal(startup.provider[0].input.length,1);assert.equal(startup.provider[0].input[0].content.map(part=>part.text).join(''),(await startup.deps.prepare(uid,session,false,'startup')).instructions);
@@ -297,6 +302,7 @@ test('Mia authored startup, speech and help retain prepared roleplay policy with
   const written=f.provider[0].input[0].content.map(part=>part.text).join('');assert(written.startsWith(instructions));
   assert(!written.includes('friendly AI character'));assert(!written.includes('Speak only in English throughout'));
   if(purpose==='hint'){assert(written.includes('Preserve the current roles and scene'));assert(written.includes('then wait for the caller'));assert(written.includes('Do not answer that phrase as the counterpart'));}
+  else if(purpose==='reply')assertCurrentPrompt(written,instructions);
   else assert.equal(written,instructions);
  }
 });

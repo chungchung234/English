@@ -1,0 +1,36 @@
+{
+  "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+  "source_manifests": [
+    {
+      "manifest": "runs/baseline-2026-11-28T03-06-36-183Z/metadata.json",
+      "manifest_sha256": "aa8d1fe3efb28bc3aa0bbe883674c024e67ae088be27142ca42fa48f70b2edbc",
+      "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+      "condition": "baseline",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scene_sha256": "4d25b5593a171aa98784269dcc92cbf7290c687c0db7b469f5c3901b732aa3f3"
+    },
+    {
+      "manifest": "runs/redesigned-juno-development-2026-11-28T03-11-15-922Z/metadata.json",
+      "manifest_sha256": "91d304c4034259c4a368c8d0c1734e3a2214f31dfd3c8d9db45c121597cab759",
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "condition": "redesigned",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scene_sha256": "cf6094329f666c3a178559dfb613030dde9f4838dfa735e0eb437e6a08ae59f8"
+    }
+  ],
+  "original_review_files": [
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-1.result.json",
+      "sha256": "2e089202384f8f34df59f0e5ccf5f67cc3e8d77deec3d70c5416be4ce1415941",
+      "reviewer_id": "reviewer-e2e3481d"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-2.result.json",
+      "sha256": "329ca1c8e6fad6fc7b98b89437380e0a243d12db77990a513d37add03ff73428",
+      "reviewer_id": "reviewer-8f561c9e"
+    }
+  ],
+  "remapping": "Opaque IDs resolved only after both original independent reviews were saved; original labels/notes are unchanged.",
+  "provider_hash_limit": "Raw provider response hash was calculated at the isolated Edge boundary. Local integrity verification binds saved exact provider request, output text, and actual prior-response history; the full raw provider JSON was not persisted.",
+  "baseline_harness_limit": "Baseline manifest predates the harness_sha256 field. Original production module hashes and effective request artifacts are present, but no pre-run baseline harness hash is asserted."
+}

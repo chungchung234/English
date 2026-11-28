@@ -1,0 +1,2289 @@
+{
+  "hard_limit_usd": 8,
+  "entries": [
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-1-1",
+      "reserved_usd": 0.096665,
+      "status": "settled",
+      "request_hash": "41fcb70c2ab0dd833bf114a4bfec984adc5d1a7f6184d6b68b38e35a1ef32e84",
+      "settled_usd": 0.002616,
+      "original_reserved_usd": 0.089332,
+      "original_settled_usd": 0.002616,
+      "accounting_usage": {
+        "input_tokens": 1183,
+        "output_tokens": 25,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-1-2",
+      "reserved_usd": 0.09736,
+      "status": "settled",
+      "request_hash": "c624a432014a36b7ed31d2cc4cf655b88a85a63a551c403a0eea3471262f7f74",
+      "settled_usd": 0.002716,
+      "original_reserved_usd": 0.089888,
+      "original_settled_usd": 0.002716,
+      "accounting_usage": {
+        "input_tokens": 1223,
+        "output_tokens": 27,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-1-3",
+      "reserved_usd": 0.0981925,
+      "status": "settled",
+      "request_hash": "739675dbff931303a8c23455edcbba0e6ba4fed56fcf2fe1016b8f8ae3e47de9",
+      "settled_usd": 0.002822,
+      "original_reserved_usd": 0.090554,
+      "original_settled_usd": 0.002822,
+      "accounting_usage": {
+        "input_tokens": 1276,
+        "output_tokens": 27,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-2-1",
+      "reserved_usd": 0.096665,
+      "status": "settled",
+      "request_hash": "38e7c8e8b112716e4cc05b962fa48d0f87ec3bd29ea39a8135111061bd201861",
+      "settled_usd": 0.002596,
+      "original_reserved_usd": 0.089332,
+      "original_settled_usd": 0.002596,
+      "accounting_usage": {
+        "input_tokens": 1183,
+        "output_tokens": 23,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-2-2",
+      "reserved_usd": 0.09733,
+      "status": "settled",
+      "request_hash": "b2de73931904be304795fb2fbc25889fa5ca88d34aa6184c5c250d2b4d69014b",
+      "settled_usd": 0.002682,
+      "original_reserved_usd": 0.089864,
+      "original_settled_usd": 0.002682,
+      "accounting_usage": {
+        "input_tokens": 1221,
+        "output_tokens": 24,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-closing_time_update-2-3",
+      "reserved_usd": 0.09815,
+      "status": "settled",
+      "request_hash": "22addcf665f4cb3a883b70e55e6d1fdef6eea3c458e83f6193c20a213c1eed98",
+      "settled_usd": 0.002842,
+      "original_reserved_usd": 0.09051999999999999,
+      "original_settled_usd": 0.002842,
+      "accounting_usage": {
+        "input_tokens": 1271,
+        "output_tokens": 30,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-1-1",
+      "reserved_usd": 0.096755,
+      "status": "settled",
+      "request_hash": "b54f58d6d8e418c0c46dd7ae08a5d3833409a88c518232bad6d39302ba99b661",
+      "settled_usd": 0.002598,
+      "original_reserved_usd": 0.089404,
+      "original_settled_usd": 0.002598,
+      "accounting_usage": {
+        "input_tokens": 1189,
+        "output_tokens": 22,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-1-2",
+      "reserved_usd": 0.0974425,
+      "status": "settled",
+      "request_hash": "750e37cc1e698d5e82d855f15753c565726bce51463f5556c21e1f800c790fb4",
+      "settled_usd": 0.002702,
+      "original_reserved_usd": 0.089954,
+      "original_settled_usd": 0.002702,
+      "accounting_usage": {
+        "input_tokens": 1226,
+        "output_tokens": 25,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-1-3",
+      "reserved_usd": 0.09817,
+      "status": "settled",
+      "request_hash": "da2afea7837fefa4049b87547a99bd0b541a2b90c82d7a9ea2c16a78e3481219",
+      "settled_usd": 0.002794,
+      "original_reserved_usd": 0.090536,
+      "original_settled_usd": 0.002794,
+      "accounting_usage": {
+        "input_tokens": 1267,
+        "output_tokens": 26,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-1-4",
+      "reserved_usd": 0.0989675,
+      "status": "settled",
+      "request_hash": "72d6eb7086b50d17b65a08f10705af042c63cb68e4970138a5b1216849b02900",
+      "settled_usd": 0.00274,
+      "original_reserved_usd": 0.091174,
+      "original_settled_usd": 0.00274,
+      "accounting_usage": {
+        "input_tokens": 1315,
+        "output_tokens": 11,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-2-1",
+      "reserved_usd": 0.096755,
+      "status": "settled",
+      "request_hash": "727fde9622b79bb9d38398efab5c2785cd0fcff55fefff097f3678854afda029",
+      "settled_usd": 0.002658,
+      "original_reserved_usd": 0.089404,
+      "original_settled_usd": 0.002658,
+      "accounting_usage": {
+        "input_tokens": 1189,
+        "output_tokens": 28,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-2-2",
+      "reserved_usd": 0.0975225,
+      "status": "settled",
+      "request_hash": "6c553d15a698796955396ea8ab3cc2fb8b2c082643f2fdd2f6fb4df48c54a203",
+      "settled_usd": 0.002694,
+      "original_reserved_usd": 0.090018,
+      "original_settled_usd": 0.002694,
+      "accounting_usage": {
+        "input_tokens": 1232,
+        "output_tokens": 23,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-2-3",
+      "reserved_usd": 0.09824,
+      "status": "settled",
+      "request_hash": "8729662ff084ea819d85077677318f8b96e76c191db55fb6c8a2064a69fa51ab",
+      "settled_usd": 0.002832,
+      "original_reserved_usd": 0.090592,
+      "original_settled_usd": 0.002832,
+      "accounting_usage": {
+        "input_tokens": 1271,
+        "output_tokens": 29,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-listening_preference_persists-2-4",
+      "reserved_usd": 0.099085,
+      "status": "settled",
+      "request_hash": "486393339467a2dcc99b34aa7f88b43c344531bbe4b10e278bd7bb93f5e6cdf4",
+      "settled_usd": 0.002934,
+      "original_reserved_usd": 0.09126799999999999,
+      "original_settled_usd": 0.002934,
+      "accounting_usage": {
+        "input_tokens": 1322,
+        "output_tokens": 29,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-1-1",
+      "reserved_usd": 0.096745,
+      "status": "settled",
+      "request_hash": "17ca824f47790eab347ebaa4443ee41da4a1415059392a4bffa952dfdd786f9d",
+      "settled_usd": 0.00281,
+      "original_reserved_usd": 0.089396,
+      "original_settled_usd": 0.00281,
+      "accounting_usage": {
+        "input_tokens": 1190,
+        "output_tokens": 43,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-1-2",
+      "reserved_usd": 0.0976775,
+      "status": "settled",
+      "request_hash": "80781de1ce09bea995524d513976eaeb442f4d137f2be868e090b3ee5bcbe0c5",
+      "settled_usd": 0.002772,
+      "original_reserved_usd": 0.090142,
+      "original_settled_usd": 0.002772,
+      "accounting_usage": {
+        "input_tokens": 1246,
+        "output_tokens": 28,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-1-3",
+      "reserved_usd": 0.09844,
+      "status": "settled",
+      "request_hash": "1730fd70e300b6eb4eae40f3b7f3613c450f8e9ac08453c46afa10e5a4f95199",
+      "settled_usd": 0.002934,
+      "original_reserved_usd": 0.090752,
+      "original_settled_usd": 0.002934,
+      "accounting_usage": {
+        "input_tokens": 1292,
+        "output_tokens": 35,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-2-1",
+      "reserved_usd": 0.096745,
+      "status": "settled",
+      "request_hash": "6b148a49ff689367e040e611013f8cff593ce6e0e18c186497c2922244d4927e",
+      "settled_usd": 0.00278,
+      "original_reserved_usd": 0.089396,
+      "original_settled_usd": 0.00278,
+      "accounting_usage": {
+        "input_tokens": 1190,
+        "output_tokens": 40,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-2-2",
+      "reserved_usd": 0.0976275,
+      "status": "settled",
+      "request_hash": "7ca8562fa78ab27981198ed9d245e2fed45c4ddb0b46e810362d04028f59c806",
+      "settled_usd": 0.002756,
+      "original_reserved_usd": 0.090102,
+      "original_settled_usd": 0.002756,
+      "accounting_usage": {
+        "input_tokens": 1243,
+        "output_tokens": 27,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-different_music_tastes-2-3",
+      "reserved_usd": 0.09842,
+      "status": "settled",
+      "request_hash": "cdf2050c4cce40cfb58b54225e3edeea5f8823e161076fb9c940a220262d24ab",
+      "settled_usd": 0.002926,
+      "original_reserved_usd": 0.090736,
+      "original_settled_usd": 0.002926,
+      "accounting_usage": {
+        "input_tokens": 1288,
+        "output_tokens": 35,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-1-1",
+      "reserved_usd": 0.0967525,
+      "status": "settled",
+      "request_hash": "c430e18f30cdece1f219a388a1594e4e65916df1cf22c8af27b6fa6246f1cad6",
+      "settled_usd": 0.002764,
+      "original_reserved_usd": 0.089402,
+      "original_settled_usd": 0.002764,
+      "accounting_usage": {
+        "input_tokens": 1192,
+        "output_tokens": 38,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-1-2",
+      "reserved_usd": 0.0976725,
+      "status": "settled",
+      "request_hash": "5f3846962aa69bafc911607d251fbffd05eff0d04535c801d2e9ec806fbc9613",
+      "settled_usd": 0.002822,
+      "original_reserved_usd": 0.090138,
+      "original_settled_usd": 0.002822,
+      "accounting_usage": {
+        "input_tokens": 1251,
+        "output_tokens": 32,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-1-3",
+      "reserved_usd": 0.09851,
+      "status": "settled",
+      "request_hash": "b0f191196d9e1c00a4679b5886d93947762fbbd2cf9780157d4e28cbaa474e58",
+      "settled_usd": 0.0028,
+      "original_reserved_usd": 0.090808,
+      "original_settled_usd": 0.0028,
+      "accounting_usage": {
+        "input_tokens": 1305,
+        "output_tokens": 19,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-2-1",
+      "reserved_usd": 0.0967525,
+      "status": "settled",
+      "request_hash": "872ea3c5731e777c70f13add24f53f6cc0be89367034b09786e14aa886f42e3f",
+      "settled_usd": 0.002824,
+      "original_reserved_usd": 0.089402,
+      "original_settled_usd": 0.002824,
+      "accounting_usage": {
+        "input_tokens": 1192,
+        "output_tokens": 44,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-2-2",
+      "reserved_usd": 0.097765,
+      "status": "settled",
+      "request_hash": "a43198e88625d8956d4ebe723b95c12e71c77ab23a400c74f67f3e08eb301b5b",
+      "settled_usd": 0.002864,
+      "original_reserved_usd": 0.090212,
+      "original_settled_usd": 0.002864,
+      "accounting_usage": {
+        "input_tokens": 1257,
+        "output_tokens": 35,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-expression_help_back_to_chat-2-3",
+      "reserved_usd": 0.0986775,
+      "status": "settled",
+      "request_hash": "b794173348cd2d5fe6e35947ff405dbb824d308d9b964a6f47284d349c9427bc",
+      "settled_usd": 0.002938,
+      "original_reserved_usd": 0.090942,
+      "original_settled_usd": 0.002938,
+      "accounting_usage": {
+        "input_tokens": 1314,
+        "output_tokens": 31,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-1-1",
+      "reserved_usd": 0.097055,
+      "status": "settled",
+      "request_hash": "9af3cc86df664214ae04d931c75913a153b8df963e72edc0ad8f055ba1846159",
+      "settled_usd": 0.002674,
+      "original_reserved_usd": 0.089644,
+      "original_settled_usd": 0.002674,
+      "accounting_usage": {
+        "input_tokens": 1207,
+        "output_tokens": 26,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-1-2",
+      "reserved_usd": 0.0978575,
+      "status": "settled",
+      "request_hash": "ff901b74cf47d47c0a37f39463fb65ba9cc3d98fd694a7e3a992761fb6a4668e",
+      "settled_usd": 0.002808,
+      "original_reserved_usd": 0.090286,
+      "original_settled_usd": 0.002808,
+      "accounting_usage": {
+        "input_tokens": 1254,
+        "output_tokens": 30,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-1-3",
+      "reserved_usd": 0.09861,
+      "status": "settled",
+      "request_hash": "0835f7d713c209b435200d53fe2d497b82126f2daaaff05c069fc2a521e465ed",
+      "settled_usd": 0.002796,
+      "original_reserved_usd": 0.090888,
+      "original_settled_usd": 0.002796,
+      "accounting_usage": {
+        "input_tokens": 1298,
+        "output_tokens": 20,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-2-1",
+      "reserved_usd": 0.097055,
+      "status": "settled",
+      "request_hash": "3c03d09dac8a68b0c9d279c4d425141b45074a31755f95a14bf57ecb68b45c87",
+      "settled_usd": 0.002664,
+      "original_reserved_usd": 0.089644,
+      "original_settled_usd": 0.002664,
+      "accounting_usage": {
+        "input_tokens": 1207,
+        "output_tokens": 25,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-2-2",
+      "reserved_usd": 0.097835,
+      "status": "settled",
+      "request_hash": "1db53237a63a435fa4bd6c64a794d5285a2e8e390e8ef949f712e7c0d619f978",
+      "settled_usd": 0.002816,
+      "original_reserved_usd": 0.090268,
+      "original_settled_usd": 0.002816,
+      "accounting_usage": {
+        "input_tokens": 1253,
+        "output_tokens": 31,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-memory_speaker_and_plan-2-3",
+      "reserved_usd": 0.098585,
+      "status": "settled",
+      "request_hash": "00a634364f5b1d15ef1429cc4b7d590a0cdadf09e0d7cb2682b2cef82f1768fd",
+      "settled_usd": 0.002776,
+      "original_reserved_usd": 0.090868,
+      "original_settled_usd": 0.002776,
+      "accounting_usage": {
+        "input_tokens": 1298,
+        "output_tokens": 18,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-1-1",
+      "reserved_usd": 0.0970975,
+      "status": "settled",
+      "request_hash": "39684e8984cf0a41e10f1ff9244c0ffbc264a4270cd0225a471963a8e7c7bd42",
+      "settled_usd": 0.002782,
+      "original_reserved_usd": 0.089678,
+      "original_settled_usd": 0.002782,
+      "accounting_usage": {
+        "input_tokens": 1211,
+        "output_tokens": 36,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-1-2",
+      "reserved_usd": 0.0979525,
+      "status": "settled",
+      "request_hash": "94cc4f2272175efdafc3c19c98d8745e93fd06eeaaf621795a527b7e96ca3047",
+      "settled_usd": 0.002874,
+      "original_reserved_usd": 0.090362,
+      "original_settled_usd": 0.002874,
+      "accounting_usage": {
+        "input_tokens": 1262,
+        "output_tokens": 35,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-1-3",
+      "reserved_usd": 0.098795,
+      "status": "settled",
+      "request_hash": "5f9adef9e90ef01ea632f8a98f46eb886f5aa265383d9da5fe4c029234868117",
+      "settled_usd": 0.002808,
+      "original_reserved_usd": 0.091036,
+      "original_settled_usd": 0.002808,
+      "accounting_usage": {
+        "input_tokens": 1314,
+        "output_tokens": 18,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-2-1",
+      "reserved_usd": 0.0970975,
+      "status": "settled",
+      "request_hash": "29891775234b27888d9237285434d12f27069cf7f5fa5f66094da6b279d35696",
+      "settled_usd": 0.002862,
+      "original_reserved_usd": 0.089678,
+      "original_settled_usd": 0.002862,
+      "accounting_usage": {
+        "input_tokens": 1211,
+        "output_tokens": 44,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-2-2",
+      "reserved_usd": 0.098055,
+      "status": "settled",
+      "request_hash": "54d57297afdb0a1708359b9f22014273d51969366a220c9b0df6181b55546244",
+      "settled_usd": 0.00284,
+      "original_reserved_usd": 0.090444,
+      "original_settled_usd": 0.00284,
+      "accounting_usage": {
+        "input_tokens": 1270,
+        "output_tokens": 30,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-2026-11-28T03-06-36-183Z",
+      "cell": "baseline-forget_sensitive_topic-2-3",
+      "reserved_usd": 0.0988275,
+      "status": "settled",
+      "request_hash": "b334b5a7eafbfb135c6f6fcc538333c2ea4db364deccd87f89c24f1c11452996",
+      "settled_usd": 0.002834,
+      "original_reserved_usd": 0.091062,
+      "original_settled_usd": 0.002834,
+      "accounting_usage": {
+        "input_tokens": 1317,
+        "output_tokens": 20,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-1-1",
+      "reserved_usd": 0.1017875,
+      "status": "settled",
+      "request_hash": "33596fbd7d8b664cb4182b93d9fed067bff3ac5925b90c6d0ec93d6cfafe202e",
+      "settled_usd": 0.0039545,
+      "original_reserved_usd": 0.09343,
+      "original_settled_usd": 0.003348,
+      "accounting_usage": {
+        "input_tokens": 1564,
+        "output_tokens": 22,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1213,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-1-2",
+      "reserved_usd": 0.102445,
+      "status": "settled",
+      "request_hash": "1e7d3050c9d126225ae440283c36bf403ff906ee8e9a45514dab9140fc460c92",
+      "settled_usd": 0.0011573,
+      "original_reserved_usd": 0.093956,
+      "original_settled_usd": 0.0011573,
+      "accounting_usage": {
+        "input_tokens": 1601,
+        "output_tokens": 26,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-1-3",
+      "reserved_usd": 0.1032725,
+      "status": "settled",
+      "request_hash": "843a959d505c0b7b3b407729befd614bb1424b07196b7fd901125e8d76466218",
+      "settled_usd": 0.0012613,
+      "original_reserved_usd": 0.09461800000000001,
+      "original_settled_usd": 0.0012613,
+      "accounting_usage": {
+        "input_tokens": 1653,
+        "output_tokens": 26,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-2-1",
+      "reserved_usd": 0.1017875,
+      "status": "settled",
+      "request_hash": "7e3505d0ada5cb78ebd38087b46ea4d14f277179c2d80869b96e96d8abbf96a7",
+      "settled_usd": 0.0010433,
+      "original_reserved_usd": 0.09343,
+      "original_settled_usd": 0.0010433,
+      "accounting_usage": {
+        "input_tokens": 1564,
+        "output_tokens": 22,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-2-2",
+      "reserved_usd": 0.102445,
+      "status": "settled",
+      "request_hash": "9e6b9f42fa14fd57857498e9ea8f199b2449bf40ba5be0c5dd27cb40a88cb31d",
+      "settled_usd": 0.0011673,
+      "original_reserved_usd": 0.093956,
+      "original_settled_usd": 0.0011673,
+      "accounting_usage": {
+        "input_tokens": 1601,
+        "output_tokens": 27,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-closing_time_update-2-3",
+      "reserved_usd": 0.1033,
+      "status": "settled",
+      "request_hash": "d2301fb6f0244c0635bd7e405cbc85a53c73a85c9d8630f3545a8ac325074974",
+      "settled_usd": 0.0012833,
+      "original_reserved_usd": 0.09464,
+      "original_settled_usd": 0.0012833,
+      "accounting_usage": {
+        "input_tokens": 1654,
+        "output_tokens": 28,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-1-1",
+      "reserved_usd": 0.1018775,
+      "status": "settled",
+      "request_hash": "a6503e555486f95a3d0b0b454970518cb0cfa3b2420424ed57452f305c104193",
+      "settled_usd": 0.0010352999999999998,
+      "original_reserved_usd": 0.093502,
+      "original_settled_usd": 0.0010352999999999998,
+      "accounting_usage": {
+        "input_tokens": 1570,
+        "output_tokens": 20,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-1-2",
+      "reserved_usd": 0.1025325,
+      "status": "settled",
+      "request_hash": "c7a266b1a607334a14980b6dba9ca3d01fc58edaf1f7e119bc9a1b0addc47e66",
+      "settled_usd": 0.0011553,
+      "original_reserved_usd": 0.094026,
+      "original_settled_usd": 0.0011553,
+      "accounting_usage": {
+        "input_tokens": 1605,
+        "output_tokens": 25,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-1-3",
+      "reserved_usd": 0.1032425,
+      "status": "settled",
+      "request_hash": "81ecbc272f221672d20c89dcc9930115ef0844d1ae567d43c0603cda3402ab5b",
+      "settled_usd": 0.0013373,
+      "original_reserved_usd": 0.094594,
+      "original_settled_usd": 0.0013373,
+      "accounting_usage": {
+        "input_tokens": 1646,
+        "output_tokens": 35,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-1-4",
+      "reserved_usd": 0.1041375,
+      "status": "settled",
+      "request_hash": "cbe953970fdd2eabebafb4e39e9371abe04102a0823b90c71e415c594dd95904",
+      "settled_usd": 0.0012113,
+      "original_reserved_usd": 0.09531,
+      "original_settled_usd": 0.0012113,
+      "accounting_usage": {
+        "input_tokens": 1703,
+        "output_tokens": 11,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-2-1",
+      "reserved_usd": 0.1018775,
+      "status": "settled",
+      "request_hash": "b4074504b07830e7fa0f1157d53e1ce916486c6ae9df0e3666941fbd53d23501",
+      "settled_usd": 0.0011653,
+      "original_reserved_usd": 0.093502,
+      "original_settled_usd": 0.0011653,
+      "accounting_usage": {
+        "input_tokens": 1570,
+        "output_tokens": 33,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-2-2",
+      "reserved_usd": 0.1027025,
+      "status": "settled",
+      "request_hash": "ff4085fca6edaeea2322bc6a8bf58852dd1f8d59b6c996003e9af910dbf45363",
+      "settled_usd": 0.0012613,
+      "original_reserved_usd": 0.094162,
+      "original_settled_usd": 0.0012613,
+      "accounting_usage": {
+        "input_tokens": 1618,
+        "output_tokens": 33,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-2-3",
+      "reserved_usd": 0.1035575,
+      "status": "settled",
+      "request_hash": "96a239b6a56d09a03d8100a9664677503aaf6ee7069285aa95f8c6ba81930585",
+      "settled_usd": 0.0013993,
+      "original_reserved_usd": 0.094846,
+      "original_settled_usd": 0.0013993,
+      "accounting_usage": {
+        "input_tokens": 1667,
+        "output_tokens": 37,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-listening_preference_persists-2-4",
+      "reserved_usd": 0.10448,
+      "status": "settled",
+      "request_hash": "480aaff2d9fbe90593199375a5381a5635c6007ddcc2904967a61be91f9ee91e",
+      "settled_usd": 0.0014372999999999999,
+      "original_reserved_usd": 0.095584,
+      "original_settled_usd": 0.0014372999999999999,
+      "accounting_usage": {
+        "input_tokens": 1726,
+        "output_tokens": 29,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-1-1",
+      "reserved_usd": 0.1018675,
+      "status": "settled",
+      "request_hash": "b195da6f5b6a5e4049a76a3da9dd58c95de5f0a0c3df9e975c3c3246b21c8f4a",
+      "settled_usd": 0.0013273,
+      "original_reserved_usd": 0.093494,
+      "original_settled_usd": 0.0013273,
+      "accounting_usage": {
+        "input_tokens": 1571,
+        "output_tokens": 49,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-1-2",
+      "reserved_usd": 0.1028925,
+      "status": "settled",
+      "request_hash": "69bd8ef02dfa8d25b833cac444ccc979d212e8ab1629f43e506329e27c670c37",
+      "settled_usd": 0.0013513,
+      "original_reserved_usd": 0.094314,
+      "original_settled_usd": 0.0013513,
+      "accounting_usage": {
+        "input_tokens": 1633,
+        "output_tokens": 39,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-1-3",
+      "reserved_usd": 0.1038025,
+      "status": "settled",
+      "request_hash": "e9fdcc6f960882461367f303d39c5b3fca8eb7ca8fe02a2cc86610ab2a6d2c76",
+      "settled_usd": 0.0016053,
+      "original_reserved_usd": 0.09504199999999999,
+      "original_settled_usd": 0.0016053,
+      "accounting_usage": {
+        "input_tokens": 1690,
+        "output_tokens": 53,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-2-1",
+      "reserved_usd": 0.1018675,
+      "status": "settled",
+      "request_hash": "49460254f6f433b72b564797bdd9b6e1f0158a0ce5204ce026befc68b7bb3185",
+      "settled_usd": 0.0013572999999999999,
+      "original_reserved_usd": 0.093494,
+      "original_settled_usd": 0.0013572999999999999,
+      "accounting_usage": {
+        "input_tokens": 1571,
+        "output_tokens": 52,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-2-2",
+      "reserved_usd": 0.102985,
+      "status": "settled",
+      "request_hash": "2493673f6a5b11e494576625809df00e988d7b3bed9a6683eee676968b6bf3e4",
+      "settled_usd": 0.0013173,
+      "original_reserved_usd": 0.094388,
+      "original_settled_usd": 0.0013173,
+      "accounting_usage": {
+        "input_tokens": 1636,
+        "output_tokens": 35,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-different_music_tastes-2-3",
+      "reserved_usd": 0.103865,
+      "status": "settled",
+      "request_hash": "3c7f2ad8be3c897034d195beedfa4f7b0f265f46545c959351a2e5a90271e394",
+      "settled_usd": 0.0015933,
+      "original_reserved_usd": 0.095092,
+      "original_settled_usd": 0.0015933,
+      "accounting_usage": {
+        "input_tokens": 1689,
+        "output_tokens": 52,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-1-1",
+      "reserved_usd": 0.101875,
+      "status": "settled",
+      "request_hash": "db0924f66b898f60c85ec4c6c22021f1042f10d8e8bae0c80c6ef3d54ef3972a",
+      "settled_usd": 0.0013113,
+      "original_reserved_usd": 0.0935,
+      "original_settled_usd": 0.0013113,
+      "accounting_usage": {
+        "input_tokens": 1573,
+        "output_tokens": 47,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-1-2",
+      "reserved_usd": 0.1029175,
+      "status": "settled",
+      "request_hash": "f22310a25c5a93b7dfa48500169575e3db6ff7b9dd8d972e433cb50c0ee31d8a",
+      "settled_usd": 0.0013073,
+      "original_reserved_usd": 0.094334,
+      "original_settled_usd": 0.0013073,
+      "accounting_usage": {
+        "input_tokens": 1641,
+        "output_tokens": 33,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-1-3",
+      "reserved_usd": 0.1038075,
+      "status": "settled",
+      "request_hash": "ba48237d3bd067b4ff891be5bcd36f54371c787b6c21459bae49b9d81b820ca8",
+      "settled_usd": 0.0013073,
+      "original_reserved_usd": 0.09504599999999999,
+      "original_settled_usd": 0.0013073,
+      "accounting_usage": {
+        "input_tokens": 1696,
+        "output_tokens": 22,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-2-1",
+      "reserved_usd": 0.101875,
+      "status": "settled",
+      "request_hash": "d29280498055927300a6cb91535829c35af05ff82de1b1ef024d517004579379",
+      "settled_usd": 0.0012913,
+      "original_reserved_usd": 0.0935,
+      "original_settled_usd": 0.0012913,
+      "accounting_usage": {
+        "input_tokens": 1573,
+        "output_tokens": 45,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-2-2",
+      "reserved_usd": 0.1029,
+      "status": "settled",
+      "request_hash": "8d6d47f36bfe779aa84d6cf4f20fe80225dc958887b8d8c7e0806879995508f0",
+      "settled_usd": 0.0013233,
+      "original_reserved_usd": 0.09432,
+      "original_settled_usd": 0.0013233,
+      "accounting_usage": {
+        "input_tokens": 1639,
+        "output_tokens": 35,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-expression_help_back_to_chat-2-3",
+      "reserved_usd": 0.10378,
+      "status": "settled",
+      "request_hash": "7cf05488eb41ad6883109edad946327ecbf0755dd8f3612427e3a11a66d3f592",
+      "settled_usd": 0.0013773,
+      "original_reserved_usd": 0.095024,
+      "original_settled_usd": 0.0013773,
+      "accounting_usage": {
+        "input_tokens": 1696,
+        "output_tokens": 29,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-1-1",
+      "reserved_usd": 0.1021775,
+      "status": "settled",
+      "request_hash": "5a2976ec42f4020c461a9e1e19c8ec40ce3367db21eb38890e0ffcb47f1518e2",
+      "settled_usd": 0.0011213,
+      "original_reserved_usd": 0.09374199999999999,
+      "original_settled_usd": 0.0011213,
+      "accounting_usage": {
+        "input_tokens": 1588,
+        "output_tokens": 25,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-1-2",
+      "reserved_usd": 0.1029575,
+      "status": "settled",
+      "request_hash": "ee0b488d384831a3208044f034695fe7c64f9f0f68a0723bb5ddf3dc690eeea1",
+      "settled_usd": 0.0012433,
+      "original_reserved_usd": 0.094366,
+      "original_settled_usd": 0.0012433,
+      "accounting_usage": {
+        "input_tokens": 1634,
+        "output_tokens": 28,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-1-3",
+      "reserved_usd": 0.103685,
+      "status": "settled",
+      "request_hash": "69497754173bf5d26ae1bf1f9ad6e29a30668f0c0d7a374f76e1c4fd6a50ec53",
+      "settled_usd": 0.0012273,
+      "original_reserved_usd": 0.094948,
+      "original_settled_usd": 0.0012273,
+      "accounting_usage": {
+        "input_tokens": 1676,
+        "output_tokens": 18,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-2-1",
+      "reserved_usd": 0.1021775,
+      "status": "settled",
+      "request_hash": "619f083c90e1865e87ce3cdd79d3fa43ca640750d3e94b921d16ed05d59186de",
+      "settled_usd": 0.0011213,
+      "original_reserved_usd": 0.09374199999999999,
+      "original_settled_usd": 0.0011213,
+      "accounting_usage": {
+        "input_tokens": 1588,
+        "output_tokens": 25,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-2-2",
+      "reserved_usd": 0.1029575,
+      "status": "settled",
+      "request_hash": "91d042e41994057fa8d7160c0c17ecc521e90078ee7d32e7e87431556244d907",
+      "settled_usd": 0.0012433,
+      "original_reserved_usd": 0.094366,
+      "original_settled_usd": 0.0012433,
+      "accounting_usage": {
+        "input_tokens": 1634,
+        "output_tokens": 28,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-memory_speaker_and_plan-2-3",
+      "reserved_usd": 0.103685,
+      "status": "settled",
+      "request_hash": "cc212d7fc0fb7754fa5891ad7f6078512ed01647e2ae8d4ebb05e17fcf317a20",
+      "settled_usd": 0.0012273,
+      "original_reserved_usd": 0.094948,
+      "original_settled_usd": 0.0012273,
+      "accounting_usage": {
+        "input_tokens": 1676,
+        "output_tokens": 18,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-1-1",
+      "reserved_usd": 0.10222,
+      "status": "settled",
+      "request_hash": "5a5552494b06152d7193026c75d67b6793368fb083cc8e96ba8cbbf6aabee6dc",
+      "settled_usd": 0.0013293,
+      "original_reserved_usd": 0.093776,
+      "original_settled_usd": 0.0013293,
+      "accounting_usage": {
+        "input_tokens": 1592,
+        "output_tokens": 45,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-1-2",
+      "reserved_usd": 0.1032475,
+      "status": "settled",
+      "request_hash": "05d03a0d52b4a1edf4eee2ee22adc199cbc0fbee3f322a627dd420c6116f9368",
+      "settled_usd": 0.0013392999999999999,
+      "original_reserved_usd": 0.09459799999999999,
+      "original_settled_usd": 0.0013392999999999999,
+      "accounting_usage": {
+        "input_tokens": 1652,
+        "output_tokens": 34,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-1-3",
+      "reserved_usd": 0.1040625,
+      "status": "settled",
+      "request_hash": "fcaad46f5cd2d1065ce9487732bf72667ffdaf719f7479ca4688c463eb87c54c",
+      "settled_usd": 0.0012813,
+      "original_reserved_usd": 0.09525,
+      "original_settled_usd": 0.0012813,
+      "accounting_usage": {
+        "input_tokens": 1703,
+        "output_tokens": 18,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-2-1",
+      "reserved_usd": 0.10222,
+      "status": "settled",
+      "request_hash": "d98556928d34f295ab75b3db05ce5262afca276b9639af6eea75dfcb0f755068",
+      "settled_usd": 0.0014292999999999999,
+      "original_reserved_usd": 0.093776,
+      "original_settled_usd": 0.0014292999999999999,
+      "accounting_usage": {
+        "input_tokens": 1592,
+        "output_tokens": 55,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-2-2",
+      "reserved_usd": 0.10329,
+      "status": "settled",
+      "request_hash": "698c0712ee4539c2630040ec54d64c161953c99c9848cec7a16f5b48a1638ebe",
+      "settled_usd": 0.0013093,
+      "original_reserved_usd": 0.094632,
+      "original_settled_usd": 0.0013093,
+      "accounting_usage": {
+        "input_tokens": 1662,
+        "output_tokens": 29,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "cell": "redesigned-forget_sensitive_topic-2-3",
+      "reserved_usd": 0.10406,
+      "status": "settled",
+      "request_hash": "44d5de2e07808e6ec172422e54152cd65fd59884325c854b0a7efa77056ec0d0",
+      "settled_usd": 0.0013013,
+      "original_reserved_usd": 0.095248,
+      "original_settled_usd": 0.0013013,
+      "accounting_usage": {
+        "input_tokens": 1708,
+        "output_tokens": 19,
+        "cached_tokens": 1213,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+      "cell": "baseline-explanation_then_chat-1-1",
+      "reserved_usd": 0.096925,
+      "status": "settled",
+      "request_hash": "54624ab5b8bde642ea8a7ca1538667407eae8e96f01c34e0fae81f28b63ad846",
+      "settled_usd": 0.00372,
+      "original_reserved_usd": 0.08954,
+      "original_settled_usd": 0.00372,
+      "accounting_usage": {
+        "input_tokens": 1190,
+        "output_tokens": 134,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+      "cell": "baseline-explanation_then_chat-1-2",
+      "reserved_usd": 0.098855,
+      "status": "settled",
+      "request_hash": "1e9b171033415d8588f23f67597bbae9c7164e3e29ef0d7cfb77652a6bc76cb8",
+      "settled_usd": 0.003512,
+      "original_reserved_usd": 0.091084,
+      "original_settled_usd": 0.003512,
+      "accounting_usage": {
+        "input_tokens": 1346,
+        "output_tokens": 82,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+      "cell": "baseline-explanation_then_chat-1-3",
+      "reserved_usd": 0.10033,
+      "status": "settled",
+      "request_hash": "21f45079659957a5b833bf104d8491afd660b2a122e6e369f59130307698703f",
+      "settled_usd": 0.003022,
+      "original_reserved_usd": 0.092264,
+      "original_settled_usd": 0.003022,
+      "accounting_usage": {
+        "input_tokens": 1451,
+        "output_tokens": 12,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-alex-role-smoke-2026-11-28T03-15-15-537Z",
+      "cell": "redesigned-explanation_then_chat-1-1",
+      "reserved_usd": 0.0989875,
+      "status": "settled",
+      "request_hash": "b1d6e77b7753c82be2a8013f3d23b630732d53f6f7f571e7f900a93fe10e487a",
+      "settled_usd": 0.004022,
+      "original_reserved_usd": 0.09119,
+      "original_settled_usd": 0.004022,
+      "accounting_usage": {
+        "input_tokens": 1341,
+        "output_tokens": 134,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-alex-role-smoke-2026-11-28T03-15-15-537Z",
+      "cell": "redesigned-explanation_then_chat-1-2",
+      "reserved_usd": 0.1009225,
+      "status": "settled",
+      "request_hash": "5ce78f382ddd9a44b7bc1881a5bf52a43f85fb1175cfcf691727d034fda1875b",
+      "settled_usd": 0.003594,
+      "original_reserved_usd": 0.092738,
+      "original_settled_usd": 0.003594,
+      "accounting_usage": {
+        "input_tokens": 1497,
+        "output_tokens": 60,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-alex-role-smoke-2026-11-28T03-15-15-537Z",
+      "cell": "redesigned-explanation_then_chat-1-3",
+      "reserved_usd": 0.10214,
+      "status": "settled",
+      "request_hash": "8bc8f47f22168e17e1d72316379889831bd2e82632fb1e2b0f5a28dd533857c9",
+      "settled_usd": 0.00328,
+      "original_reserved_usd": 0.09371199999999999,
+      "original_settled_usd": 0.00328,
+      "accounting_usage": {
+        "input_tokens": 1580,
+        "output_tokens": 12,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-mia-role-smoke-2026-11-28T03-15-49-523Z",
+      "cell": "baseline-help_then_resume-1-1",
+      "reserved_usd": 0.0935425,
+      "status": "settled",
+      "request_hash": "c585ddf4bc30312903f78472667da66df7ca2057723159da089f639a13f49b5b",
+      "settled_usd": 0.002116,
+      "original_reserved_usd": 0.086834,
+      "original_settled_usd": 0.002116,
+      "accounting_usage": {
+        "input_tokens": 928,
+        "output_tokens": 26,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-mia-role-smoke-2026-11-28T03-15-49-523Z",
+      "cell": "baseline-help_then_resume-1-2",
+      "reserved_usd": 0.094355,
+      "status": "settled",
+      "request_hash": "3a099e1161436bbd91512c2ba389315fafe46c7593ad03981960ee3c732ff351",
+      "settled_usd": 0.002302,
+      "original_reserved_usd": 0.087484,
+      "original_settled_usd": 0.002302,
+      "accounting_usage": {
+        "input_tokens": 981,
+        "output_tokens": 34,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "baseline-mia-role-smoke-2026-11-28T03-15-49-523Z",
+      "cell": "baseline-help_then_resume-1-3",
+      "reserved_usd": 0.09521,
+      "status": "settled",
+      "request_hash": "288d44ab3c93ba71c9b5c025bb3cf42c7b5d415aa7e3fa005cd035dcb15127c1",
+      "settled_usd": 0.00239,
+      "original_reserved_usd": 0.088168,
+      "original_settled_usd": 0.00239,
+      "accounting_usage": {
+        "input_tokens": 1040,
+        "output_tokens": 31,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-mia-role-smoke-2026-11-28T03-16-55-305Z",
+      "cell": "redesigned-help_then_resume-1-1",
+      "reserved_usd": 0.095605,
+      "status": "settled",
+      "request_hash": "d4f1a6101f4c4e997beb7fc7218d8dcc3724d1b95dea67e067e0c513aeb9acfb",
+      "settled_usd": 0.002418,
+      "original_reserved_usd": 0.088484,
+      "original_settled_usd": 0.002418,
+      "accounting_usage": {
+        "input_tokens": 1079,
+        "output_tokens": 26,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-mia-role-smoke-2026-11-28T03-16-55-305Z",
+      "cell": "redesigned-help_then_resume-1-2",
+      "reserved_usd": 0.0964175,
+      "status": "settled",
+      "request_hash": "d0e80c3570460bb316f82a984c9a5f58eca78671bab5551a29e771b82ea3993f",
+      "settled_usd": 0.002624,
+      "original_reserved_usd": 0.08913399999999999,
+      "original_settled_usd": 0.002624,
+      "accounting_usage": {
+        "input_tokens": 1132,
+        "output_tokens": 36,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned-mia-role-smoke-2026-11-28T03-16-55-305Z",
+      "cell": "redesigned-help_then_resume-1-3",
+      "reserved_usd": 0.09729,
+      "status": "settled",
+      "request_hash": "908bfa79b9b9f794fcdc67fb1685b387c81df24c7a4f0fed492ff9cb28e2fb71",
+      "settled_usd": 0.002576,
+      "original_reserved_usd": 0.089832,
+      "original_settled_usd": 0.002576,
+      "accounting_usage": {
+        "input_tokens": 1193,
+        "output_tokens": 19,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "accounting_correction": "cache-write-pricing-20261128"
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-1-1",
+      "reserved_usd": 0.1025175,
+      "status": "settled",
+      "request_hash": "bc8a426d56a33978f53a6d8cdb78812a2a41c9da36dc740671db073b315b5cec",
+      "settled_usd": 0.004087
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-1-2",
+      "reserved_usd": 0.10316,
+      "status": "settled",
+      "request_hash": "cc83a5c48d30bc81d5c4d86c017aa0ea1cad2b39e55b8f412fa05988cf263091",
+      "settled_usd": 0.001121
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-1-3",
+      "reserved_usd": 0.103925,
+      "status": "settled",
+      "request_hash": "50dcef37e3e9579bd521162dc1b5fb071719b228aa60f7bfc650dfd2bed9d196",
+      "settled_usd": 0.001277
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-2-1",
+      "reserved_usd": 0.1025175,
+      "status": "settled",
+      "request_hash": "ecdffe5f2a88017501f7d4bf1aa673f87c5c8b078e3e166339b4befc8e4112c9",
+      "settled_usd": 0.001049
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-2-2",
+      "reserved_usd": 0.10317,
+      "status": "settled",
+      "request_hash": "3b72d12ea6716df3ed59412f0addf7dd84d689e59ccc4b89a82b28b8c6bfae1c",
+      "settled_usd": 0.001113
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-closing_time_update-2-3",
+      "reserved_usd": 0.103955,
+      "status": "settled",
+      "request_hash": "427d8c69666dad9a47d369125dae4e034f8c676c814debbb0af411f33b017645",
+      "settled_usd": 0.001277
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-1-1",
+      "reserved_usd": 0.1026075,
+      "status": "settled",
+      "request_hash": "2b2dfd806b1a4d2eb282fb8944ebe4dae1fd20e6f5353b030eb166f97a561f41",
+      "settled_usd": 0.001101
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-1-2",
+      "reserved_usd": 0.1033425,
+      "status": "settled",
+      "request_hash": "be888f3d58f36722c7a73436598bcfccb0567e70795ead5349033c619a6f8226",
+      "settled_usd": 0.001173
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-1-3",
+      "reserved_usd": 0.10408,
+      "status": "settled",
+      "request_hash": "c461532a89a7908e40aa9a1db72de7b27b1d1042ead4bc751dbc4c010ad6cbdb",
+      "settled_usd": 0.001345
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-1-4",
+      "reserved_usd": 0.10497,
+      "status": "settled",
+      "request_hash": "db054503ed294682be47654b0bd049c3dc55775db57fd65b9332e525e351eac7",
+      "settled_usd": 0.001227
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-2-1",
+      "reserved_usd": 0.1026075,
+      "status": "settled",
+      "request_hash": "eea1ad1b7dc5aebabcdd34b1839ce3034930ed1311111051cbf95b7f19d37100",
+      "settled_usd": 0.001071
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-2-2",
+      "reserved_usd": 0.10331,
+      "status": "settled",
+      "request_hash": "944a1f2134378185a73d321b3ea0763cec5f55846122f5828ee4a21d05149288",
+      "settled_usd": 0.001237
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-2-3",
+      "reserved_usd": 0.1041225,
+      "status": "settled",
+      "request_hash": "84bcec1cbad16e47a5e97477dac5cbcd606f32e696ca22a189fdf673c9964530",
+      "settled_usd": 0.001373
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-listening_preference_persists-2-4",
+      "reserved_usd": 0.1050375,
+      "status": "settled",
+      "request_hash": "8cad9f2b8dee9ecdf613c8b71a361a72615aa223ae18d78eddfcce7401629de0",
+      "settled_usd": 0.001239
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-1-1",
+      "reserved_usd": 0.1025975,
+      "status": "settled",
+      "request_hash": "c7375b5f6198675d7235a8cff8a6fc6a31a22e05709815b4e83fdaa9ef1b9228",
+      "settled_usd": 0.001303
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-1-2",
+      "reserved_usd": 0.1036125,
+      "status": "settled",
+      "request_hash": "1cfb8e7f3013cade2b6f4d210886d01d80010595e5f637336dd35b32d55f67d2",
+      "settled_usd": 0.001361
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-1-3",
+      "reserved_usd": 0.104535,
+      "status": "settled",
+      "request_hash": "ada562fd62bd47ffaad34590a9b78eea005b8fcd06938494b7f14bbf139b0775",
+      "settled_usd": 0.001567
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-2-1",
+      "reserved_usd": 0.1025975,
+      "status": "settled",
+      "request_hash": "35922586001d3b377c4e64fbe78aa7c5be329d32eeff448808720817388c6589",
+      "settled_usd": 0.001323
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-2-2",
+      "reserved_usd": 0.1036325,
+      "status": "settled",
+      "request_hash": "e3c057f097ace1f9756459c52debf4d4e01878a574ea0ee597832208cac23348",
+      "settled_usd": 0.001355
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-different_music_tastes-2-3",
+      "reserved_usd": 0.104565,
+      "status": "settled",
+      "request_hash": "6b1c86c72e57bd6cf5f066d9901862f57c0b9115bf7eadc3dc4119e4cec3dfdf",
+      "settled_usd": 0.001589
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-1-1",
+      "reserved_usd": 0.102605,
+      "status": "settled",
+      "request_hash": "8cf1a7ad588fd560536b9eca7d45761e2d1905353a6af7b24e1824305c309f72",
+      "settled_usd": 0.001207
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-1-2",
+      "reserved_usd": 0.10351,
+      "status": "settled",
+      "request_hash": "38d06f01a5c5372eefe50be93be7d4eeb4102efb4c9add949210a2ef48ef9c55",
+      "settled_usd": 0.001341
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-1-3",
+      "reserved_usd": 0.1044275,
+      "status": "settled",
+      "request_hash": "392789b49b29928ed758e70653f64f75732e4bf62bfe035236ae32de7a41de20",
+      "settled_usd": 0.001381
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-2-1",
+      "reserved_usd": 0.102605,
+      "status": "settled",
+      "request_hash": "36e92471d369fc51f0046cd41fbb992d44d421df5a0339aa9f7fdb712fa1fd84",
+      "settled_usd": 0.001207
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-2-2",
+      "reserved_usd": 0.10352,
+      "status": "settled",
+      "request_hash": "f2f8186772a9b2f83d84633c8364ac9fdb03410b1407dc6491f228bc0bec4dc6",
+      "settled_usd": 0.001331
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-expression_help_back_to_chat-2-3",
+      "reserved_usd": 0.10444,
+      "status": "settled",
+      "request_hash": "73cbcd7c51cbfe961ac2bb4027b716c3fe2f9e55bf01e8a3a9e146084fd6eba5",
+      "settled_usd": 0.001329
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-1-1",
+      "reserved_usd": 0.1029075,
+      "status": "settled",
+      "request_hash": "5dbc93196bac68fd7655d3ab65b7704bfc3152c68cd887ac447cc694e4b8bc23",
+      "settled_usd": 0.001137
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-1-2",
+      "reserved_usd": 0.1037075,
+      "status": "settled",
+      "request_hash": "bdfa9f10349c7994175685513de9bb9edb8c6ce89176d524ab2e36ff49151e0c",
+      "settled_usd": 0.001211
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-1-3",
+      "reserved_usd": 0.1043675,
+      "status": "settled",
+      "request_hash": "7e20de21adf9460cdbc00e8d625d315f32c47a1c1aa8e64ecd7aa2c9ec62ef7c",
+      "settled_usd": 0.001247
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-2-1",
+      "reserved_usd": 0.1029075,
+      "status": "settled",
+      "request_hash": "50894612a163e051cdc164514e1189ed988e41784854399133a071049214c4ee",
+      "settled_usd": 0.001127
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-2-2",
+      "reserved_usd": 0.1036875,
+      "status": "settled",
+      "request_hash": "e88690838d09a05c4dea7882dedbef3f9bbbf46fc8da667b5d93905ecd8624f5",
+      "settled_usd": 0.001199
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-memory_speaker_and_plan-2-3",
+      "reserved_usd": 0.1043325,
+      "status": "settled",
+      "request_hash": "7052cb2cb5d4ec610a4b60edb97eb8bd3a3c88617219ecb6dd9e49e2bd0bcde0",
+      "settled_usd": 0.001223
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-1-1",
+      "reserved_usd": 0.10295,
+      "status": "settled",
+      "request_hash": "67717282593a612f0c77fbc14ee305a31ba475465c709297814257af4c56d238",
+      "settled_usd": 0.001315
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-1-2",
+      "reserved_usd": 0.1038675,
+      "status": "settled",
+      "request_hash": "2cd77427c98c7e37218676a8ee307a73c2aed70fabff5ba3e03e1836af4b93ad",
+      "settled_usd": 0.001341
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-1-3",
+      "reserved_usd": 0.1046975,
+      "status": "settled",
+      "request_hash": "8fd7f8ae9305620eb9e473e71c836105cc7c5541c11fda30086f3f5e2960c715",
+      "settled_usd": 0.001293
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-2-1",
+      "reserved_usd": 0.10295,
+      "status": "settled",
+      "request_hash": "fd08b5a4650325df898adb7f47fc85b330365f2915df7c9a0597aa09aa5cb996",
+      "settled_usd": 0.001315
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-2-2",
+      "reserved_usd": 0.10393,
+      "status": "settled",
+      "request_hash": "c5b827824d3f4255c0bf76d30c6d2bc24e0b2e3ece25e87c13a86867810ac0e7",
+      "settled_usd": 0.001331
+    },
+    {
+      "runId": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "cell": "redesigned_v8-forget_sensitive_topic-2-3",
+      "reserved_usd": 0.1047475,
+      "status": "settled",
+      "request_hash": "c70823e0078e4b86af68c6f75efa22e1958fdb6db9be4a3c5f808af5374e74ab",
+      "settled_usd": 0.001311
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-1-1",
+      "reserved_usd": 0.1027375,
+      "status": "settled",
+      "request_hash": "238923e6c66201c33e43a171b23b1fead48e23a526f51d2ef4bb45cb9c8aa881",
+      "settled_usd": 0.001261
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-1-2",
+      "reserved_usd": 0.1038775,
+      "status": "settled",
+      "request_hash": "ef62e3850e1443968cfe7f5122699c7cae3217b7e078d1ea266159f31b8deca4",
+      "settled_usd": 0.001349
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-1-3",
+      "reserved_usd": 0.1048675,
+      "status": "settled",
+      "request_hash": "b8d69a55123e97c3351fcf14bf2cb396fffb0811be43fef74a7038ee543999c3",
+      "settled_usd": 0.001643
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-1-4",
+      "reserved_usd": 0.1060525,
+      "status": "settled",
+      "request_hash": "b1eff2a171c790a41f80293d56e87cd56479bcc7867dc41aabe25cedeb2dc5d8",
+      "settled_usd": 0.001513
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-2-1",
+      "reserved_usd": 0.1027375,
+      "status": "settled",
+      "request_hash": "268c08bd5a88b0ef1c286f99108f73b0d34015dfffeaaf92472dec427601cef5",
+      "settled_usd": 0.001211
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-2-2",
+      "reserved_usd": 0.10373,
+      "status": "settled",
+      "request_hash": "61148e57e6220cc72931edaa9836a13652d986f85df15a3ec09dbac040378e85",
+      "settled_usd": 0.001329
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-2-3",
+      "reserved_usd": 0.1047175,
+      "status": "settled",
+      "request_hash": "bd4f8b4060b6029b6b71826bec6c890f1048650e9daa868c8ec175b5e2d6fe47",
+      "settled_usd": 0.001631
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-evening-pick-2-4",
+      "reserved_usd": 0.1059025,
+      "status": "settled",
+      "request_hash": "114c6301eddf4b0f8aa3f1b5059e09b1cbfcc52699b53781fd538c2ef00d53ac",
+      "settled_usd": 0.001501
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-1",
+      "reserved_usd": 0.1026375,
+      "status": "settled",
+      "request_hash": "dc8849ff85cbf89428ba864415695cb4495526f4e08a3f5dfe24936eedeb3910",
+      "settled_usd": 0.001443
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-2",
+      "reserved_usd": 0.103905,
+      "status": "settled",
+      "request_hash": "3d0e280759d960ff4faf8365773235fd59f18e2fba24b108abea64c1dfebfc5b",
+      "settled_usd": 0.001445
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-3",
+      "reserved_usd": 0.1049125,
+      "status": "settled",
+      "request_hash": "d1e537d7f5fd7e841bcb0603988430800b2cee2f8ddaf9fab1a544e26b643360",
+      "settled_usd": 0.001789
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-4",
+      "reserved_usd": 0.1062825,
+      "status": "settled",
+      "request_hash": "ae8bbcf09da549a421ad70f5046c8f58c8a000ce92ad17d931a41c9e39ef69f9",
+      "settled_usd": 0.001715
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-1",
+      "reserved_usd": 0.1026375,
+      "status": "settled",
+      "request_hash": "b3ab6197fc37a51fe5941f6893fa87c80fbc4c043d249239cf7a2c76ee4275f2",
+      "settled_usd": 0.001393
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-2",
+      "reserved_usd": 0.1038975,
+      "status": "settled",
+      "request_hash": "b32237387a850233fba4348f54894f0ee32ac82206241019841b826bc520b9b4",
+      "settled_usd": 0.001445
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-3",
+      "reserved_usd": 0.1049475,
+      "status": "settled",
+      "request_hash": "7174361fa1610c08a9302659faca12271e5b8027d4c1d9a60029a43b1a7dd9ca",
+      "settled_usd": 0.001701
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-4",
+      "reserved_usd": 0.1062125,
+      "status": "settled",
+      "request_hash": "9c2abe08d1919682da9138091e38b50e7083ec3cd7ab1e090143fcbfbd0cd2f8",
+      "settled_usd": 0.001631
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-1-1",
+      "reserved_usd": 0.102775,
+      "status": "settled",
+      "request_hash": "5dc107bccef00deeb57b62f54af0c09d09d7541e372bb86a341f08d81da45efc",
+      "settled_usd": 0.001193
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-1-2",
+      "reserved_usd": 0.1036525,
+      "status": "settled",
+      "request_hash": "36500dfba10e39ecd3223bbd9258c3d3fc34ee9a0d784675e8add6c56789adda",
+      "settled_usd": 0.001377
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-1-3",
+      "reserved_usd": 0.1045825,
+      "status": "settled",
+      "request_hash": "0e5de45daa3d0c855ea16c1f2dafc70bbf16abeb2e8274c7a45eed88f90e655b",
+      "settled_usd": 0.001465
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-1-4",
+      "reserved_usd": 0.105505,
+      "status": "settled",
+      "request_hash": "6db056319761ed6dcb233950732b3b8bf6ae867827a370f8f6f8a017c6005896",
+      "settled_usd": 0.001445
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-2-1",
+      "reserved_usd": 0.102775,
+      "status": "settled",
+      "request_hash": "4c434ea114d41a0c8312f9c892ebe796a9c38139121d7464261de7fd99bd2325",
+      "settled_usd": 0.001073
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-2-2",
+      "reserved_usd": 0.1035375,
+      "status": "settled",
+      "request_hash": "107d63830b77f29f81b520821a4e1afe84b448138c35cfafbdf4a1717707683a",
+      "settled_usd": 0.001293
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-2-3",
+      "reserved_usd": 0.1044025,
+      "status": "settled",
+      "request_hash": "b769175d30f921bd6a01200f83d62d37ec572d7f2c817bfb4048858d4a1dc8d1",
+      "settled_usd": 0.001469
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-bus-story-2-4",
+      "reserved_usd": 0.10536,
+      "status": "settled",
+      "request_hash": "db3e86680c487e217787fa10d313ded1a0fd63cbfb54bcc173896b84a701a1b4",
+      "settled_usd": 0.001427
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-1-1",
+      "reserved_usd": 0.1027475,
+      "status": "settled",
+      "request_hash": "a06c35e7049aa8512fe496d65abf6770ae79c48f710db37bed01bad729f9c438",
+      "settled_usd": 0.001279
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-1-2",
+      "reserved_usd": 0.1037525,
+      "status": "settled",
+      "request_hash": "2268873d6de07323f635a58929ca228801b078dd009001a25f3661127ed706e7",
+      "settled_usd": 0.001365
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-1-3",
+      "reserved_usd": 0.10478,
+      "status": "settled",
+      "request_hash": "3a3e87368097ef9c4a7a10251ce01d42cc0202e3132509130a4264f3f1cfca06",
+      "settled_usd": 0.001545
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-1-4",
+      "reserved_usd": 0.1057775,
+      "status": "settled",
+      "request_hash": "bc3c3cd634bdc0baf1d4f11eb861df2ab226e0ec43a1c1b886e615f5d3cb0cc2",
+      "settled_usd": 0.001367
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-2-1",
+      "reserved_usd": 0.1027475,
+      "status": "settled",
+      "request_hash": "c387fc56f5c53701e658e31f39be9b92e85a016893ae07fca7ae45a025fc4c48",
+      "settled_usd": 0.001259
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-2-2",
+      "reserved_usd": 0.1037025,
+      "status": "settled",
+      "request_hash": "d5a2b1ff8993e4fe16abd9189fe2649f8263b251475e5f91946dc061985a2989",
+      "settled_usd": 0.001491
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-2-3",
+      "reserved_usd": 0.1048375,
+      "status": "settled",
+      "request_hash": "51b0f8e143367615216afccf2f9e6017aa58ca1cdad14ad764c401a774616181",
+      "settled_usd": 0.001617
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-quiet-company-2-4",
+      "reserved_usd": 0.1059325,
+      "status": "settled",
+      "request_hash": "baa76447ed331f19a5cd7976c688d2564167165722df75514383a8b2a949219a",
+      "settled_usd": 0.001409
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+      "reserved_usd": 0.1027925,
+      "status": "settled",
+      "request_hash": "b684af7760b80fa87363460a138c5fbf5e1d5e9ecd0cbf9960f220dc6e70f500",
+      "settled_usd": 0.001597
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+      "reserved_usd": 0.1043225,
+      "status": "settled",
+      "request_hash": "65ad8e2864250fc2f52dc577c1adb73f73f549777dfc5df6aecf895aaae2e5d4",
+      "settled_usd": 0.001877
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+      "reserved_usd": 0.105775,
+      "status": "settled",
+      "request_hash": "0710beb6e847069fa4dd74ee1f08a4d7766da3748c0868d0752beb4802a5af66",
+      "settled_usd": 0.001937
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+      "reserved_usd": 0.107195,
+      "status": "settled",
+      "request_hash": "743bb6b229a8c16c2d64d1aea24bbf2681d058922067279ff616f6fe92a2d0c9",
+      "settled_usd": 0.001865
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+      "reserved_usd": 0.1027925,
+      "status": "settled",
+      "request_hash": "02500b09e24f4c8efebabcad1d661a5cb4ef6f18ae6abbf402bc9ed0911ecddd",
+      "settled_usd": 0.001617
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+      "reserved_usd": 0.10435,
+      "status": "settled",
+      "request_hash": "7d5288823edc816fa88dbdaf4feabc7ab842c5ee7606cff10c426ed68330edcf",
+      "settled_usd": 0.001851
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+      "reserved_usd": 0.1057825,
+      "status": "settled",
+      "request_hash": "ed08db6a89f6d32629a2e48536c396074ab93afb9964a4cd57302ad81f5f77a2",
+      "settled_usd": 0.001845
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+      "reserved_usd": 0.107135,
+      "status": "settled",
+      "request_hash": "2f5aefda172779f46321cdd8ebd11fcfccf6ad1515df8cf3e9c9f42289ab0662",
+      "settled_usd": 0.001665
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-1-1",
+      "reserved_usd": 0.1033275,
+      "status": "settled",
+      "request_hash": "287be9d813862629cfa4fcc4fc8f45e44abb5eaa191561a379feeff8ae4af829",
+      "settled_usd": 0.001281
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-1-2",
+      "reserved_usd": 0.1043075,
+      "status": "settled",
+      "request_hash": "45ee9e54361654f176f56cbd151ab1c9db921d08e84a143d80aebf6669664fde",
+      "settled_usd": 0.001291
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-1-3",
+      "reserved_usd": 0.1051775,
+      "status": "settled",
+      "request_hash": "86e7356883b5e010b4fc03e90b8605cb405c46ee7dca8309edd9f0278dae83bb",
+      "settled_usd": 0.002067
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-1-4",
+      "reserved_usd": 0.106875,
+      "status": "settled",
+      "request_hash": "96684bc61a03fee6f2dfd030a0aa5e077ff843f70320e223daa23f219db56384",
+      "settled_usd": 0.001781
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-2-1",
+      "reserved_usd": 0.1033275,
+      "status": "settled",
+      "request_hash": "50741f09640f87aca17ba2b6849302c09af3ff886bf2669aedd39e9c73a70f1b",
+      "settled_usd": 0.001261
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-2-2",
+      "reserved_usd": 0.1042975,
+      "status": "settled",
+      "request_hash": "76712b4abeaba834d2a5c8ab33921857a5376139666caf89a50f632200de566e",
+      "settled_usd": 0.001397
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-2-3",
+      "reserved_usd": 0.105265,
+      "status": "settled",
+      "request_hash": "ff2112b36c0eae714bf1abcc2fa3c803a3413e1b8b87a14c5db8f256861d4628",
+      "settled_usd": 0.001905
+    },
+    {
+      "runId": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "cell": "redesigned_v8-holdout-7f31-juno-project-privacy-2-4",
+      "reserved_usd": 0.1067875,
+      "status": "settled",
+      "request_hash": "3554b34ee4e242d3a79175359fc901460b4d6dde1272e90bb3b771f89f45ee8a",
+      "settled_usd": 0.001803
+    }
+  ],
+  "correction_events": [
+    {
+      "id": "cache-write-pricing-20261128",
+      "reason": "Initial harness omitted cache_write_tokens premium and used ordinary input rate for reservations. Reused exact production usageEstimate and spendReservation; recalculated from original saved raw provider usage/request bytes before further dispatch.",
+      "before_ledger_sha256": "6a87532db66760d6f709fdde1cf61d2936028cb4bcd1f7c4c3649ff78cc0af79",
+      "before_cost_bound_usd": 0.19223209999999996,
+      "corrected_cost_bound_usd": 0.19283859999999997,
+      "corrected_entries": 88,
+      "corrected_historical_admission_within_8_usd": true,
+      "production_policy_sha256": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c"
+    }
+  ]
+}

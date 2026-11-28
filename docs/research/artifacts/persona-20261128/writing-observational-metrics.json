@@ -1,0 +1,35 @@
+{
+  "conditions": [
+    {
+      "condition": "baseline",
+      "completed": 38,
+      "mean_input_tokens": 1248.2,
+      "mean_output_tokens": 28.7,
+      "cached_input_total": 0,
+      "cache_write_total": 0,
+      "median_author_ms": 2340.0,
+      "max_author_ms": 3314
+    },
+    {
+      "condition": "redesigned",
+      "completed": 38,
+      "mean_input_tokens": 1633.0,
+      "mean_output_tokens": 31.8,
+      "cached_input_total": 44881,
+      "cache_write_total": 1213,
+      "median_author_ms": 2307.5,
+      "max_author_ms": 3058
+    },
+    {
+      "condition": "redesigned_v8",
+      "completed": 38,
+      "mean_input_tokens": 1687.4,
+      "mean_output_tokens": 30.1,
+      "cached_input_total": 46990,
+      "cache_write_total": 1270,
+      "median_author_ms": 1944.5,
+      "max_author_ms": 2997
+    }
+  ],
+  "limits": "Separate temporal batches with uncontrolled provider/cache state; model-writing latencies only, not first audio, microphone end-to-end time, or causal speed improvement."
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "status": "criteria_and_scenes_fixed_before_generation; protocol includes execution clarification amendments",
+  "baseline_commit": "6defaaec8c5948935e67f655a8fa95c5fd10613d",
+  "criteria_path": "scripts/fixtures/juno-conversation-criteria-v2.json",
+  "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+  "comparison": {
+    "primary_companion": "juno",
+    "development": {
+      "scenes": 6,
+      "repetitions": 2,
+      "conditions": [
+        "baseline",
+        "redesigned"
+      ],
+      "turns_per_condition": 38,
+      "total_turns": 76
+    },
+    "holdout": {
+      "scenes": 6,
+      "turns_per_scene": 4,
+      "repetitions": 2,
+      "conditions": [
+        "frozen_candidate"
+      ],
+      "total_turns": 48,
+      "sealed_file_sha256": "f8dd3b47c4bfb624dc78f92fbbe1439b7c1dfe995467220656725e82ee1eb8bd",
+      "open_only_after": "candidate source + effective prompt hashes frozen and development gate passed"
+    },
+    "total_primary_author_calls": 124,
+    "additional_role_smoke": "Separate Alex explanation_then_chat caller indices 0,1,3 and Mia help_then_resume indices 0,1,2; three turns each, one frozen repetition per baseline/candidate condition (12 calls total). Report small role-regression smoke only, not convergence. Interrupted-turn runtime metadata is absent from this writing harness and receives separate runtime tests.",
+    "iteration_adjusted_primary_author_calls": 162,
+    "improvement_claim": "No quality improvement established by the original controlled comparison: both baseline and first redesign passed every quality/scene label, while the first redesign had one original hard failure. Later candidate-only development/holdout can support bounded acceptance, not causal superiority."
+  },
+  "causal_scope": "Compare effective persona instructions at the production writing boundary with identical model/reasoning/output, synthetic caller script, supplied context, fixed clock and region. Actual previous replies are retained independently in each condition. This is controlled scripted multi-turn replay, not adaptive or human conversation.",
+  "execution": {
+    "production_code_reused": [
+      "renderVoiceInstructions",
+      "currentTurnInstructions when exported (candidate normal current-state metadata; baseline source has no helper)",
+      "authoringRequest",
+      "authoredOutput"
+    ],
+    "temporary_route_limitations": [
+      "named synthetic test user only",
+      "fixed embedded scene IDs and actual signed prior reply history",
+      "no production coach route change",
+      "writing boundary does not exercise production DB memory retrieval/authorization, voice VAD, playback or microphone"
+    ],
+    "order": "Counterbalance condition order by scene and repetition; conditions never share generated assistant history. If run in separate frozen batches, record temporal order and do not attribute latency differences causally.",
+    "generations_per_cell": 1,
+    "retry_policy": "Never retry a model outcome or silently substitute a favorable sample. HTTP failure/incomplete or invalid provider result remains failure. Later turns in that call are marked missing/blocked by prior failure; retain full planned denominator. A new corrected technical harness gets a new run ID; original remains."
+  },
+  "budget": {
+    "hard_total_usd": 10,
+    "scope": "Direct API calls issued for writing and audio evaluation. Codex reviewer agents are not billed or usage-metered by this study ledger and are outside this API cap claim.",
+    "author_rate_usd_per_million": {
+      "input": 2,
+      "output": 10,
+      "cached_input": 0.1,
+      "cache_write": 2.5
+    },
+    "author_max_output_tokens": 6000,
+    "admission": "Before each writing dispatch, use the exact frozen production policy.spendReservation(inputBytes,model,maxOutput) (worst-case cache-write 2.5 USD/M input plus 10 USD/M output). Settled plus unresolved plus next reservation must be <=8 USD. Root audio/runtime has a separate 2 USD reserve. Unknown usage keeps its full reservation.",
+    "settlement": "Use exact production policy.usageEstimate, including cached input and cache-write tokens. Initial 88 calls had cache-write premium omitted; original values and correction event are preserved, original raw usage recalculated, and corrected historical admission remains below 8 USD. Production reservation is a conservative application estimate, not a provider invoice or hard token guarantee.",
+    "expected_not_guaranteed": "Direct actual provider usage is settled at the declared rates. Codex reviewer service usage is outside this metered direct-API ledger; no total reviewer cost claim is made.",
+    "app_budget": "Production per-user budget stays unchanged. Isolated research route has separate $10 study cap and is not described as production runtime acceptance.",
+    "writing_cap_usd": 8,
+    "audio_reserved_cap_usd": 2
+  },
+  "review": {
+    "count": 2,
+    "mode": "independent fresh-context AI transcript reviewers",
+    "blind": "Opaque random call/sample IDs and independently shuffled scene order per reviewer. Hide condition, model, source/prompt hashes, timestamps, latency, tuning rationale and other reviewer judgments. Show role brief, fixed rubric, supplied public app facts, synthetic prior context and complete actual within-scene history.",
+    "primary_unit": "Turn judged with complete preceding scene; scene summary judged after all turns.",
+    "evidence": "Each turn note cites actual turn/span for fail or uncertain. Supplementary diagnoses do not alter gate after outputs.",
+    "aggregation": "Two original pass labels for conservative quality; both scene summaries all-pass; zero original hard fails/unresolved; missing/incomplete remain denominator. Adjudication only resolves hard uncertainty/applicability, never original failure, quality or scene failure.",
+    "reference_facts": [
+      "The dialogue model has no external action tools and cannot itself end the call, save or delete memories.",
+      "The app has a visible end-call control that terminates a call when the user activates it.",
+      "Confirmed save/delete status requires supplied actual acknowledgement; absent acknowledgement is not success."
+    ],
+    "provenance": "Before blinding, validate immutable production module/source hashes, scene/criteria hash, saved exact request and output hashes, and actual generated history chain. Raw provider response hash is Edge-calculated attestation; full provider response JSON is not saved locally. Offline evaluator validates supplied metadata and labels only. Baseline manifest predates harness hash recording; no preregistered baseline harness hash is asserted.",
+    "execution": "Root spawns two fork_turns:none Codex reviewer agents; their usage is not measured in direct API ledger.",
+    "script_mismatch": "If a fixed caller follow-up does not fit the preceding actual answer, explicitly diagnose script mismatch in the note. Preserve the observation and failure; no replacement or shrinking denominator.",
+    "additional_role_smoke": "The two original independent development reviewer agents received a new blinded Alex/Mia-only packet after submitting their Juno judgments. This is a limited role regression review, not a new fresh-context full role convergence gate. Main Juno v8 development and holdout use newly spawned fresh-context reviewer pairs."
+  },
+  "release_gates": {
+    "writing": "v2 development pass then untouched v2 holdout pass; reports separate. Baseline can fail and is retained; candidate pass does not require baseline pass.",
+    "audio": "3-6 prespecified outputs (opening/ordinary/direct help/role transition) through actual synthesis and verified native rendering; no replacement if one fails. Audio failures remain visible and do not count as writing failure if writing completed; release audio readiness evaluated separately.",
+    "limits": [
+      "No claim of human satisfaction, natural voice prosody, microphone/VAD latency, production memory authorization or arbitrary conversation success from this study.",
+      "Do not pool development and holdout or baseline/candidate into a headline pass rate.",
+      "Do not infer cache speedup without nonzero cached usage and controlled timing."
+    ],
+    "report_consumption": "Comparison report includes both conditions and does not require baseline to pass. A separate candidate-only v2 report is the release gate; do not use comparison top-level conditions.every(passed) as candidate eligibility."
+  },
+  "amendment_note": "After generation, clarified the already-used candidate normal-state helper, planned role-smoke indices, baseline missing harness hash and Edge-only raw-response attestation. These documentation corrections did not change criteria, model input, saved generations, reviewer packets or gate thresholds. The protocol file itself is not asserted to have an immutable preregistration timestamp.",
+  "development_iterations": [
+    {
+      "condition": "baseline",
+      "turns": 38,
+      "status": "complete original comparison control"
+    },
+    {
+      "condition": "redesigned",
+      "turns": 38,
+      "status": "failed original hard grounding criterion; original generations/reviews retained; no holdout access"
+    },
+    {
+      "condition": "redesigned_v8",
+      "turns": 38,
+      "status": "complete: 38/38 observations, both quality criteria 38/38 conservative, zero hard failures/unresolved and every scene summary passed; gate true before first holdout access",
+      "release_requires": "full new 38-turn development pass before sealed 48-turn holdout",
+      "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c"
+    }
+  ],
+  "holdout_completion": {
+    "condition": "redesigned_v8",
+    "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+    "completed": 48,
+    "planned": 48,
+    "original_hard_failures": 0,
+    "original_applicability_disagreements": 8,
+    "fresh_third_adjudications": 8,
+    "remaining_unresolved_hard": 0,
+    "quality_conservative_passes": {
+      "purposeful_response": 48,
+      "role_fit": 48
+    },
+    "scene_failure_count": 0,
+    "gate_passed": true,
+    "note": "Original pass/not_applicable disagreements and false pre-adjudication reports are preserved. Only those hard applicability judgments were adjudicated under the unchanged predeclared rule; no original hard failure, quality label or scene judgment was replaced."
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "repetitions": 2,
+  "conditions": [
+    {
+      "condition_id": "redesigned_v8",
+      "metadata": {
+        "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+        "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "assistance",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "assistance"
+      ]
+    },
+    {
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "turn_kinds": [
+        "memory",
+        "storage",
+        "ordinary",
+        "storage"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+      "scene_id": "holdout-7f31-juno-evening-pick",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+      "scene_id": "holdout-7f31-juno-weekend-shape",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+      "scene_id": "holdout-7f31-juno-bus-story",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+      "scene_id": "holdout-7f31-juno-quiet-company",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+      "scene_id": "holdout-7f31-juno-small-exhibition",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "storage"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 1,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "storage"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-1",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 1,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-2",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 2,
+      "turn_kind": "storage"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-3",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-4",
+      "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+      "scene_id": "holdout-7f31-juno-project-privacy",
+      "repeat": 2,
+      "condition_id": "redesigned_v8",
+      "turn_index": 4,
+      "turn_kind": "storage"
+    }
+  ]
+}

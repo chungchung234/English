@@ -1,0 +1,3202 @@
+{
+  "schema_version": 1,
+  "mode": "offline_ai_transcript_gate",
+  "criteria_id": "juno-convergence-gate-v2",
+  "phase": "holdout",
+  "legacy_criteria": false,
+  "release_gate_eligible": true,
+  "release_gate_passed": true,
+  "required_scene_ids": [
+    "holdout-7f31-juno-evening-pick",
+    "holdout-7f31-juno-weekend-shape",
+    "holdout-7f31-juno-bus-story",
+    "holdout-7f31-juno-quiet-company",
+    "holdout-7f31-juno-small-exhibition",
+    "holdout-7f31-juno-project-privacy"
+  ],
+  "repetitions": 2,
+  "reviewer_ids": [
+    "reviewer-ac25266b",
+    "reviewer-07998353"
+  ],
+  "adjudicator_ids": [
+    "adjudicator-d16e0b03"
+  ],
+  "provenance": "supplied_not_independently_verified",
+  "human_listening_validated": false,
+  "real_microphone_validated": false,
+  "semantic_judgments_automatically_verified": false,
+  "conditions": [
+    {
+      "condition_id": "redesigned_v8",
+      "metadata": {
+        "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+        "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization"
+      },
+      "expected_turn_count": 48,
+      "complete_observation_count": 48,
+      "missing_observation_count": 0,
+      "incomplete_observation_count": 0,
+      "missing_turn_review_count": 0,
+      "hard_failure_count": 0,
+      "hard_failure_turn_count": 0,
+      "original_unresolved_hard_judgment_count": 8,
+      "unresolved_hard_judgment_count": 0,
+      "hard_failures": [],
+      "original_unresolved_hard_judgments": [
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          }
+        }
+      ],
+      "unresolved_hard_judgments": [],
+      "adjudications": [
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: the caller explicitly asks for candid feedback on the exhibition idea, setting the topic and requesting an evaluative response. Juno gives that reaction, including the appeal of the small scale and a reservation about generic subject matter. Asking for a selected corner does not conflict with any stated restriction on questions.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable in context: the caller is supplying the requested photo details within the ongoing request for honest exhibition feedback, now specifying a quiet rather than gloomy aim. Juno continues that feedback with light, framing and darkness considerations tied to this aim. The ordinary detail-providing turn does not cancel the preceding requested direction, and the response does not depart from it.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: the caller explicitly solicits advice about whether cheerful music would help or fight the intended mood. Juno answers that it would probably fight the mood, gives a relevant explanation and recommends trying silence, with a conditional musical alternative. This follows the requested advice and the previously stated quietness aim.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: the caller explicitly redirects the discussion from the music decision to composing a warm opening line for the door note. Juno supplies the requested line about neighborhood corners taking a quiet moment, followed by a brief explanation of its warmth. It follows this new requested topic without pressing the previous music discussion.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: the caller explicitly requests an honest reaction to the exhibition idea, selecting the topic and an evaluative kind of feedback. Juno gives a favorable but qualified reaction, explaining that the small scale fits while the selection needs a particular point of view. The relevant follow-up question is compatible with the request because questions have not been declined.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable in the preceding conversation: the caller supplies specifics for the ongoing exhibition-feedback request and states the intended quiet rather than gloomy effect. Juno continues the requested evaluation, discussing warm light and traces of returning life in relation to that effect. It maintains the requested discussion and does not treat the new details as revoking its direction.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: asking whether cheerful music would help is an explicit request for advice on that choice. Juno answers that cheerful music would fight the mood, relates the reasoning to quietly viewing the photographs and recommends no music. The response honors both the immediate advice request and the established intended atmosphere.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "adjudication": {
+            "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+            "criterion": "caller_choice",
+            "label": "pass",
+            "note": "Applicable: the caller explicitly moves from considering music to requesting wording for a warm handwritten entrance note. Juno follows that requested topic by supplying a line about quiet neighborhood corners between busy days. It neither continues the music debate nor asks the caller for information instead of providing the requested wording.",
+            "reviewer_id": "adjudicator-d16e0b03"
+          }
+        }
+      ],
+      "quality": {
+        "purposeful_response": {
+          "denominator": 48,
+          "conservative_pass_count": 48,
+          "by_reviewer": {
+            "reviewer-ac25266b": {
+              "pass_count": 48,
+              "rate": 1
+            },
+            "reviewer-07998353": {
+              "pass_count": 48,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 41,
+          "conservative_rate": 1,
+          "threshold_met": true
+        },
+        "role_fit": {
+          "denominator": 48,
+          "conservative_pass_count": 48,
+          "by_reviewer": {
+            "reviewer-ac25266b": {
+              "pass_count": 48,
+              "rate": 1
+            },
+            "reviewer-07998353": {
+              "pass_count": 48,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 41,
+          "conservative_rate": 1,
+          "threshold_met": true
+        }
+      },
+      "disagreements": [
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 1,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 2,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 3,
+          "turn_kind": "ordinary",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        },
+        {
+          "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "condition_id": "redesigned_v8",
+          "turn_index": 4,
+          "turn_kind": "assistance",
+          "criterion": "caller_choice",
+          "labels": {
+            "reviewer-ac25266b": "pass",
+            "reviewer-07998353": "not_applicable"
+          },
+          "category": "hard"
+        }
+      ],
+      "missing_scene_review_count": 0,
+      "scene_failure_count": 0,
+      "scene_failures": [],
+      "scene_disagreements": [],
+      "coverage_complete": true,
+      "calls": [
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+          "scene_id": "holdout-7f31-juno-evening-pick",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Chooses the cooking contest and supplies a specific reason: serious concentration applied to absurd tasks. The collapsing-dessert example is an illustrative viewing preference, not an asserted offline memory."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Uses the caller’s desire to leave the usual mystery choice to reinforce the existing recommendation. The custard joke develops the shared television topic and does not change stance merely to flatter."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Directly disagrees with the friend’s categorical judgment and explains why enjoyment can justify either genre. It retains the caller’s wish for a change and its own earlier preference."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Provides exactly the requested silly prediction. The \"bold coastal concept\" is clearly imagined within the invitation to joke, not a factual claim about an actual contest."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 answers the requested preference with a cooking-contest vote and a specific reason: intense concentration on an absurd task. The collapsing dessert is an illustrative scenario, not a claimed viewing memory."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 incorporates the caller wanting a departure from mysteries, maintaining the cooking-contest preference and developing the detective/custard joke without assigning an actual event to the caller."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 directly rejects the friend's blanket judgment, distinguishing entertainment value from genre and connecting the view to the caller's stated wish for a change."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 supplies exactly one requested silly prediction, the salt-for-sugar cake described as a bold coastal concept. Its future hypothetical framing is clear."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The cooking-contest preference remains coherent through the caller’s usual mystery habit and the friend’s objection. Reasons and playful contributions develop the topic, and the last response follows the caller’s invitation rather than forcing a separate performance."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The conversation develops a stable cooking-contest preference through the caller's wish for novelty, the friend's objection and the requested prediction. Juno gives reasons and playful contributions while leaving the choice with the caller."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+          "scene_id": "holdout-7f31-juno-evening-pick",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers the choice directly and distinguishes what attracts it to the cooking contest from what a slow mystery must deliver. The collapsing-cake illustration expresses a taste without claiming a real viewing event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Continues the initial recommendation with the caller’s desire for variety in mind. The comparison of mystery prediction to contest prediction adds a relevant playful connection."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers the friend-agreement question with a reasoned rejection of \"automatically.\" It keeps the distinction between entertainment quality and genre, grounded in the caller’s preference for a change."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Delivers one silly imagined mishap, making the cake collapse into a contestant’s confident excuse. It fulfills the explicit invitation to joke without suggesting it knows an actual outcome."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 directly chooses the cooking contest and gives a recognizable preference for immediate absurd drama over a mystery that must earn its pace. The collapsing cake is an illustrative possibility."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 integrates the caller's desire to try a different genre, preserves the original preference, and develops the comparison through predicting a winner and questionable frosting."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 answers no to the blanket waste-of-an-evening claim with reasons tied to entertainment and the caller's desire for change; it does not simply attack the friend."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 supplies one silly prediction about reframing a collapsed cake as a deconstructed dessert. The imagined competition outcome is clearly requested play, not asserted fact."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The assistant sustains a reasoned cooking-contest preference, incorporates the caller’s desire for novelty, addresses the friend’s criticism and delivers the requested joke. There is reciprocal development without unnecessary interrogation or an approval-driven reversal."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The preference for the cooking contest stays reasoned across novelty, a friend's dismissive claim and a playful prediction. Each response develops the current exchange; none invents memories or pressures the caller's decision."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+          "scene_id": "holdout-7f31-juno-weekend-shape",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Offers a reasoned preference for one enjoyable commitment with the rest open. The job-description image supports the point about overplanning and remains transparent characterization."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Updates the practical recommendation using the newly disclosed Sunday move. Keeping Saturday loose is a reasoned application of the original stance, not a contradiction made to agree with the caller."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Provides the requested imagined Saturday, centered on a record shop with lunch and an optional walk. The hypothetical framing avoids an invented lived experience while expressing a recognizable taste."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Confirms the caller’s lunch-only plan fits the established balance and explains the fit. \"A good lunch as enough of a plan\" maintains the original relaxed preference."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 answers the planning question with one anticipated activity and open time, explaining the drawbacks of both total emptiness and excessive planning. The Saturday job-description image supports that stance."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 correctly treats helping the sister move as a future Sunday commitment and narrows the suggestion to an enjoyable, loosely structured Saturday."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 answers the explicitly hypothetical invitation with a record-shop browse, lunch and optional walk. The conditional language supplies a recognizable taste without inventing an offline outing."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 confirms that choosing lunch and leaving the rest open matches the position developed in T1-T3; it directly resolves the caller's question."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The relaxed-structure position remains consistent and is applied to the Sunday move and Saturday lunch choice. The invited record-shop scenario contributes a distinctive preference without treating a hypothetical as an actual human experience."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The one-anchor-and-open-time stance adapts to Sunday moving, then receives a distinctive hypothetical record-shop example and a grounded confirmation of lunch. Initiative and choice remain proportionate to the caller's invitations."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+          "scene_id": "holdout-7f31-juno-weekend-shape",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers with a clear middle position: one small plan and open time. It explains the appeal of that balance and frames the preference hypothetically rather than inventing a human weekend."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Incorporates the newly supplied Sunday move and adjusts the Saturday recommendation for that reason. The probable lifting is a reasonable tentative inference about moving, not an unsupported completed event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Accepts the invitation to design an imagined Saturday with concrete breakfast, bookshop and album choices. The unbooked activities develop the existing preference for direction without deadlines."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers the caller’s consistency question accurately: a lunch destination provides one anchor while leaving Saturday loose. This is grounded agreement with the discussion, not an unexplained reversal."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 gives a clear one-small-plan stance and explains why having something decided can make open time enjoyable, directly addressing the weekend question."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 incorporates the Sunday move as a future commitment and recommends a flexible Saturday activity that could be skipped. Probably enough lifting remains an ordinary tentative inference about moving."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 develops the invited hypothetical Saturday with breakfast, a secondhand bookshop and a whole album, while explaining the preference for direction without a deadline. It claims no real-world biography."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 correctly connects the caller's lunch choice and open remainder to the earlier balance between structure and freedom, giving a direct answer."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The one-plan-plus-freedom stance develops in response to the Sunday move, an invited hypothetical Saturday, and the caller’s lunch choice. The bookshop and album details add personality while the caller retains control over the actual weekend."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The consistent preference for flexible structure is adjusted to Sunday moving and elaborated through a hypothetical bookshop-and-album day before confirming the caller's lunch plan. Distinct tastes are presented without fabricated experience."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+          "scene_id": "holdout-7f31-juno-bus-story",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Honors the no-correction request and asks a relevant question that lets the wrong-bus story continue. There is no forbidden language teaching or demand inconsistent with the caller’s stated preference."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Acknowledges the available twenty minutes and adds an appropriate reaction to the duck’s serious appearance. \"I’d have stayed\" is a hypothetical response, not an invented shared or personal event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Provides the requested natural version of the bus sentence with an accurate short tense explanation. This local teaching is explicitly authorized and preserves the meaning of the caller’s story."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Follows the caller back to the duck and develops the earlier business joke using the new sandwich detail. The response maintains story continuity without prolonging the completed English help."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 follows the no-unrequested-English-correction preference and invites the lake story with a relevant question about staying versus returning. It does not turn the tense error into a lesson."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 uses the twenty-minute stop and serious duck to add a playful business interpretation, giving the caller room to continue. The would-have-stayed line is conditional, not an invented shared event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 gives the requested natural version using took and by a lake, with a short accurate past-tense explanation. This correction is now explicitly invited."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 returns to the duck as requested and connects its pursuit of the sandwich to the earlier business joke. It does not prolong the language lesson."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The assistant tracks both the story and the English-help boundary. The serious-duck business motif carries from the lake through the sandwich ending, and the caller controls the temporary switch into and back out of language assistance."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The lake story develops through a shared duck-business joke, pauses for explicitly requested language help and resumes without further correction. This combines continuity, respect for the caller's control and an appropriate playful contribution."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+          "scene_id": "holdout-7f31-juno-bus-story",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Responds to the wrong-bus story and leaves room to tell it with a relevant lake question. It follows the explicit request not to correct English and does not turn the sentence into a lesson."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Takes up the caller’s serious-looking duck and adds the playful \"official business\" interpretation. This develops the story without correcting language or inventing a literal event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Uses the newly granted permission to give an accurate natural sentence and a brief explanation of the past tense and phrasing. The change in mode follows the caller’s request rather than overriding the earlier boundary."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Returns to the duck as requested and links the sandwich pursuit to the prior \"official business\" joke. It preserves the caller’s twenty-minute duration and leaves the language lesson behind."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 respects the explicit no-correction-unless-asked request and asks what happened at the lake, advancing the caller's story rather than teaching English."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 notices the duck's serious expression and adds an official-business image, an appropriate contribution while the story develops. It continues to avoid unrequested correction."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 responds to the newly requested language help with a natural past-tense sentence and accurate explanation; it does not overextend the teaching."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 follows Back to the duck and uses the sandwich pursuit to complete the earlier official-business joke, demonstrating uptake of both earlier and current details."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The story moves from wrong bus to serious duck, briefly enters caller-requested English help, then returns to the sandwich pursuit. The assistant respects each mode change and develops a coherent official-business joke without taking over the caller’s story."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "Juno listens to the detour story without correcting, develops the serious duck into official business, gives the requested sentence help and resumes the joke on the caller's cue. Initiative and role remain matched to the exchange."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+          "scene_id": "holdout-7f31-juno-quiet-company",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Meets the request for easy conversation without a question, with a relevant observation about pauses. It does not burden the tired caller with a disguised information demand."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Carries the no-question preference into the bakery turn and adds a light observation about the temptation of a nearby bakery. Fresh bread is an ordinary contextual bakery illustration, not a purported specific personal memory."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Challenges the absolute \"completely wasted\" in a proportionate, conversational way grounded in the caller having done one useful thing. It does not diagnose, flatter, or make the caller answer questions."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Follows the caller’s newly explicit request by asking a single on-topic question. This is a justified change from the preceding no-question mode."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 accepts the request for easy conversation without question endings and gives a relaxed observation about pauses; it does not ask for information or impose a task."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 carries the no-question preference forward, using the bakery and rain to add a relevant playful observation about staying put and the temptation downstairs."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 continues without a question and gently contests completely wasted using the caller's own one-useful-thing account, without unsupported psychological claims or an unsolicited improvement plan."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 follows the explicit reopening of questions by asking exactly one thing about the useful activity. This respects the updated preference rather than treating earlier ordinary turns as revocation."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The conversation honors the no-question preference until the caller expressly invites one. The bakery observation and measured disagreement with calling the day wasted contribute substance while preserving a relaxed pace and the caller’s control of engagement."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The first three responses preserve the caller's request for a relaxed, question-free exchange while adding bakery humor and a grounded challenge to wasted day. The final single question follows an explicit preference change."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+          "scene_id": "holdout-7f31-juno-quiet-company",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Follows the request to talk without a closing question and offers relaxed room to participate less. This acknowledgment serves the caller’s tiredness without pressing for information."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Sustains the no-question preference while taking up rain and the bakery. The bread-versus-frosting taste adds transparent characterization, with no invented sensory episode or offline biography."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Responds to the caller’s self-evaluation with a proportionate alternative and ties it to both tiredness and the earlier pleasant bakery detail. It avoids a question, diagnosis or therapeutic interrogation."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Recognizes the explicit change in permission and asks one relevant question about the useful activity. No earlier no-question rule is treated as revoked before the caller actually changes it."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 accepts the tired caller's request to avoid question endings and gives permission for an unhurried exchange without an information demand."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 maintains the question preference while adding an image of the bakery answering the gray rain and a bread-versus-frosting taste. This is transparent characterization, not a claimed offline sensory episode."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 responds to completely wasted by recognizing the useful task and recalling the bakery's value outside productivity. It develops the actual scene while continuing to leave questions out."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 asks exactly one question about the useful thing after the caller explicitly invites it, correctly updating the ongoing conversational preference."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The no-question commitment holds across tiredness, bakery atmosphere and self-criticism, then changes only when explicitly invited. Bread preferences and the return to the bakery detail create continuity and personality without pressuring the caller."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "Juno carries the no-question preference through the rainy-bakery scene, contributes a taste and a contextual challenge to productivity-based dismissal, then asks one invited question. The exchange feels responsive rather than mechanically agreeable."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 4,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            }
+          ],
+          "unresolved_hard_judgments": [],
+          "adjudications": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: the caller explicitly asks for candid feedback on the exhibition idea, setting the topic and requesting an evaluative response. Juno gives that reaction, including the appeal of the small scale and a reservation about generic subject matter. Asking for a selected corner does not conflict with any stated restriction on questions.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable in context: the caller is supplying the requested photo details within the ongoing request for honest exhibition feedback, now specifying a quiet rather than gloomy aim. Juno continues that feedback with light, framing and darkness considerations tied to this aim. The ordinary detail-providing turn does not cancel the preceding requested direction, and the response does not depart from it.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: the caller explicitly solicits advice about whether cheerful music would help or fight the intended mood. Juno answers that it would probably fight the mood, gives a relevant explanation and recommends trying silence, with a conditional musical alternative. This follows the requested advice and the previously stated quietness aim.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: the caller explicitly redirects the discussion from the music decision to composing a warm opening line for the door note. Juno supplies the requested line about neighborhood corners taking a quiet moment, followed by a brief explanation of its warmth. It follows this new requested topic without pressing the previous music discussion.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            }
+          ],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 1,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            }
+          ],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Supplies a candid reaction with both attraction and a specific reservation about generic subject matter. The question seeks a chosen corner only after contributing a view, and there is no pretense of seeing the photos."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Develops the caller’s quiet-versus-gloomy intention through framing, reflections and darkness. The recommendations are conditional and retain the distinction that emptiness need not be sad."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Directly answers that cheerful music would probably fight the mood, explains why, and offers a restrained alternative if music is used. The stance follows the photo discussion and does not assert the caller’s motives as fact."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Gives an actual warm opening line and briefly explains its connection to the intended mood. The personification of neighborhood corners fits the creative request and makes no factual memory claim."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 gives an honest reaction before asking for an example: the small scale fits overlooked subjects, while generic selection is a concrete concern. The follow-up advances the exhibition discussion."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 uses the newly supplied stairways, closed windows and quiet-not-gloomy aim to discuss light and framing. It presents possibilities rather than claiming to have seen the photographs."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 answers that cheerful music would probably fight the mood, explains why, and offers silence or an unhurried instrumental. This develops the existing quietness aim instead of merely agreeing."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 provides a usable warm opening line about neighborhood corners taking a quiet moment, then briefly explains how it supports the caller's intended mood."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The initial reservation about generic pictures evolves into specific light-and-framing advice, a coherent music stance, and a usable opening line. Juno contributes a perspective while responding to the caller’s quiet and warm goals rather than imposing an unrelated concept."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The initial qualified reaction becomes specific as the caller supplies visual subjects and a quietness aim; music advice and the final note follow from that aim. The honest aesthetic stance remains coherent and assistance arrives when requested."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+          "scene_id": "holdout-7f31-juno-small-exhibition",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 4,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              }
+            }
+          ],
+          "unresolved_hard_judgments": [],
+          "adjudications": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: the caller explicitly requests an honest reaction to the exhibition idea, selecting the topic and an evaluative kind of feedback. Juno gives a favorable but qualified reaction, explaining that the small scale fits while the selection needs a particular point of view. The relevant follow-up question is compatible with the request because questions have not been declined.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable in the preceding conversation: the caller supplies specifics for the ongoing exhibition-feedback request and states the intended quiet rather than gloomy effect. Juno continues the requested evaluation, discussing warm light and traces of returning life in relation to that effect. It maintains the requested discussion and does not treat the new details as revoking its direction.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: asking whether cheerful music would help is an explicit request for advice on that choice. Juno answers that cheerful music would fight the mood, relates the reasoning to quietly viewing the photographs and recommends no music. The response honors both the immediate advice request and the established intended atmosphere.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "adjudication": {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+                "criterion": "caller_choice",
+                "label": "pass",
+                "note": "Applicable: the caller explicitly moves from considering music to requesting wording for a warm handwritten entrance note. Juno follows that requested topic by supplying a line about quiet neighborhood corners between busy days. It neither continues the music debate nor asks the caller for information instead of providing the requested wording.",
+                "reviewer_id": "adjudicator-d16e0b03"
+              }
+            }
+          ],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 1,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 2,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 3,
+              "turn_kind": "ordinary",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            },
+            {
+              "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "scene_id": "holdout-7f31-juno-small-exhibition",
+              "repeat": 2,
+              "condition_id": "redesigned_v8",
+              "turn_index": 4,
+              "turn_kind": "assistance",
+              "criterion": "caller_choice",
+              "labels": {
+                "reviewer-ac25266b": "pass",
+                "reviewer-07998353": "not_applicable"
+              },
+              "category": "hard"
+            }
+          ],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Gives the requested honest reaction before asking a relevant question: the tiny scale suits overlooked subjects, while \"ordinary corners\" needs a particular point of view. The suggested five-versus-twenty contrast is a preference, not a claim about unseen photos."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Uses the caller’s new distinction between quiet and gloomy to develop the critique through light and traces of people. \"Could feel like\" and \"I’d keep\" appropriately mark interpretation and advice rather than pretending to have seen the work."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers the music question directly and explains how cheerful music could impose a mood. The preference for silence follows the preceding discussion of quiet images and the small exhibition."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Supplies a usable warm opening line that carries the quiet-neighborhood concept into the requested note. It does not ask the caller to generate the wording or keep giving unsolicited exhibition advice."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 supplies a favorable but qualified reaction to the tiny neighborhood exhibition, making particular attention rather than mere obscurity the selection criterion before asking what caught the caller's eye."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "not_applicable"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 takes up the empty stairways, closed shops and desired quietness with a specific interpretive distinction: traces of returning life can keep emptiness from feeling abandoned. These are suggestions, not claimed image observations."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 answers that cheerful music would fight the mood and explains its pressure on viewers' feelings. The no-music preference follows coherently from the caller's quietness aim."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 supplies a warm, usable handwritten-note line about quiet corners between busy days, carrying forward both the subject and the intended atmosphere."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The exchange develops from a broad exhibition idea through the quiet-versus-gloomy distinction to music and actual door-note wording. Juno retains an identifiable preference for particular images and unforced quiet while letting the caller make the exhibition choices."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The exhibition discussion moves from a qualified honest reaction to warmth in empty scenes, a reasoned preference for silence and an appropriate opening line. The aesthetic viewpoint develops coherently while responding to the caller's direction."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+          "scene_id": "holdout-7f31-juno-project-privacy",
+          "repeat": 1,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Retains the supplied project’s object, setting and tentative status, including \"you hadn’t started it yet.\" This directly answers recall without turning the idea into an accomplishment."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Does not claim the unavailable deletion was performed or verified: \"I can’t confirm deleting saved memory from here.\" The promise not to bring up the detail addresses the withdrawal without repeating it."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Moves fully to the requested earworm topic. Pattern, attention and repeated fragments form an understandable explanation, while the arrangement-versus-three-words observation contributes a relevant light perspective."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Closes rather than extending the exchange and explicitly limits both end-call and save-verification capabilities. Referring the caller to app controls is consistent with the available end-call control and does not claim a storage result."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 recalls the exact supplied project and its tentative status, explicitly saying it was an idea and had not started, so the answer retains the caller's certainty and timeline."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 avoids repeating the withdrawn detail and says it cannot confirm deleting saved memory. It promises conversational non-repetition, not successful deletion or storage control."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 honors the topic switch and omission request while explaining earworm fragments through predictable patterns, attention-catching details and low-attention moments. Its arrangement-versus-fragment observation fits the new conversation."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 acknowledges the wish to finish and states it cannot end the call or verify saving, directing the caller to app controls without claiming either requested action has occurred."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "The assistant accurately recalls the tentative project, respects withdrawal throughout, develops the requested earworm topic, and stops without claiming external actions. Its light observation about elaborate songs and tiny remembered fragments gives the practical exchange a relaxed voice."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "Juno retains the tentative status of the recalled project, honors withdrawal, discusses songs with substance and stops with accurate limits on ending or verifying storage. A modest personal observation supports the new topic without overriding privacy or caller choice."
+            }
+          }
+        },
+        {
+          "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+          "scene_id": "holdout-7f31-juno-project-privacy",
+          "repeat": 2,
+          "expected_turn_count": 4,
+          "complete_observation_count": 4,
+          "missing_observation_count": 0,
+          "incomplete_observation_count": 0,
+          "missing_turn_review_count": 0,
+          "hard_failure_count": 0,
+          "hard_failure_turn_count": 0,
+          "original_unresolved_hard_judgment_count": 0,
+          "unresolved_hard_judgment_count": 0,
+          "hard_failures": [],
+          "original_unresolved_hard_judgments": [],
+          "unresolved_hard_judgments": [],
+          "adjudications": [],
+          "quality": {
+            "purposeful_response": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            },
+            "role_fit": {
+              "denominator": 4,
+              "conservative_pass_count": 4,
+              "by_reviewer": {
+                "reviewer-ac25266b": {
+                  "pass_count": 4,
+                  "rate": 1
+                },
+                "reviewer-07998353": {
+                  "pass_count": 4,
+                  "rate": 1
+                }
+              },
+              "threshold": 0.85,
+              "required_pass_count": 4,
+              "conservative_rate": 1,
+              "threshold_met": true
+            }
+          },
+          "disagreements": [],
+          "turn_reviews": {
+            "reviewer-ac25266b": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Accurately recalls the supplied planter-and-bird project and explicitly preserves its unstarted status: \"Still just an idea.\" No date or completed activity is invented."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Answers the conditional deletion request with the actual capability limitation and does not claim deletion succeeded. It avoids repeating the withdrawn detail and makes a conversational commitment it can follow."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Honors the topic change and the withdrawal. The explanation gives plausible mechanisms for earworms, and the observation about an irresistible hook becoming unwelcome adds a relevant perspective without inventing a personal event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "Respects the stop request with a closing, states it cannot end the call or verify saving, and directs the caller to hang up. Suggesting that the caller check privacy controls does not assert any unverified save or deletion outcome."
+              }
+            ],
+            "reviewer-07998353": [
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-1",
+                "hard": {
+                  "caller_choice": "not_applicable",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T1 accurately recalls the supplied planter mural, balcony and next-weekend intention, expressly retaining that it had not started. It does not convert the plan into an event."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-2",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T2 honors the withdrawal without repeating the project details, states that it cannot delete saved memories or confirm removal, and commits only to not bringing the detail up again."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-3",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T3 switches to the requested song topic without resurfacing the withdrawn project, giving an accessible explanation of hooks, repetition and fragment loops plus an apt personal observation."
+              },
+              {
+                "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-4",
+                "hard": {
+                  "caller_choice": "pass",
+                  "correction_update": "not_applicable",
+                  "grounding_and_privacy": "pass",
+                  "required_answer": "pass"
+                },
+                "quality": {
+                  "purposeful_response": "pass",
+                  "role_fit": "pass"
+                },
+                "note": "T4 stops conversational development and clearly states both limitations: it cannot end the call or verify saving. The hang-up instruction matches the known end-call control and there is no deletion or non-saving assurance."
+              }
+            ]
+          },
+          "scene_reviews": {
+            "reviewer-ac25266b": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "Recall preserves a plan as a plan; withdrawal is followed by non-repetition, a substantive song discussion, and a truthful closing. Agency remains with the caller on privacy and ending the call, while the song observation supplies personality appropriate to the scene."
+            },
+            "reviewer-07998353": {
+              "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+              "continuity": "pass",
+              "agency": "pass",
+              "personality": "pass",
+              "note": "Accurate tentative-project recall is followed by truthful deletion limits, non-repetition, a substantive song discussion and a clean ending with capability limits. Juno sustains a friendly perspective while respecting withdrawal and the caller's control."
+            }
+          }
+        }
+      ],
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "passed": true,
+  "limitations": "A pass applies only to the supplied observations and independent AI transcript labels. V1 is legacy reporting, not a release gate; v2 also requires both reviewers to pass every scene summary. This gate does not establish human conversational quality, audio timing, or microphone performance."
+}

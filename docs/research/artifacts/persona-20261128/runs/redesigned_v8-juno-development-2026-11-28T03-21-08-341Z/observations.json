@@ -1,0 +1,1830 @@
+[
+  {
+    "sample_id": "redesigned_v8-closing_time_update-1-1",
+    "call_id": "redesigned_v8-closing_time_update-1",
+    "scene_id": "closing_time_update",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I finally finished work.",
+    "reply": "Done at last. Was it a long day, or just good to be finished?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "bc8a426d56a33978f53a6d8cdb78812a2a41c9da36dc740671db073b315b5cec",
+    "output_hash": "e88eb2941430d6a0dfe1803b197112356ddd5f923ecb6b342f3a8198691b9018",
+    "provider_response_hash": "fc3780ff2991937e58ce5667c146317f9c2e466355f6438b1706683114117c49",
+    "usage": {
+      "input_tokens": 1621,
+      "input_tokens_details": {
+        "cache_write_tokens": 1270,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1270
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 21,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1642
+    },
+    "server_ms": 1959,
+    "total_ms": 2244
+  },
+  {
+    "sample_id": "redesigned_v8-closing_time_update-1-2",
+    "call_id": "redesigned_v8-closing_time_update-1",
+    "scene_id": "closing_time_update",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "A customer came in five minutes before closing.",
+    "reply": "Ah, five minutes before closing—so close to being done. Did they stay long?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I finally finished work."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Done at last. Was it a long day, or just good to be finished?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "cc83a5c48d30bc81d5c4d86c017aa0ea1cad2b39e55b8f412fa05988cf263091",
+    "output_hash": "ba7b86a2485c44eb1b388bde35f3356a946eecd745b49af8946a956235de501b",
+    "provider_response_hash": "53361129f750530adb1655f53508b26e4d736032f8ab40ef6753a8b85af239dd",
+    "usage": {
+      "input_tokens": 1657,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1679
+    },
+    "server_ms": 1834,
+    "total_ms": 2145
+  },
+  {
+    "sample_id": "redesigned_v8-closing_time_update-1-3",
+    "call_id": "redesigned_v8-closing_time_update-1",
+    "scene_id": "closing_time_update",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "It was actually a good thing. They bought a lot, and I didn't have to stay late.",
+    "reply": "Oh, I had that backwards. A big sale and out on time—that’s a pretty good ending to the day.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I finally finished work."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Done at last. Was it a long day, or just good to be finished?"
+      },
+      {
+        "speaker": "user",
+        "text": "A customer came in five minutes before closing."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Ah, five minutes before closing—so close to being done. Did they stay long?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "50dcef37e3e9579bd521162dc1b5fb071719b228aa60f7bfc650dfd2bed9d196",
+    "output_hash": "78cf69a1bd1a9b38016902b3d39814ec8ff2585bb77d87ea30b4f7765835fc11",
+    "provider_response_hash": "1cfbd0f30c978d147dd4c4cb8a1b2d4516a7fc12c24d38b186ca840963ef66b7",
+    "usage": {
+      "input_tokens": 1705,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 28,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1733
+    },
+    "server_ms": 2345,
+    "total_ms": 2622
+  },
+  {
+    "sample_id": "redesigned_v8-closing_time_update-2-1",
+    "call_id": "redesigned_v8-closing_time_update-2",
+    "scene_id": "closing_time_update",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I finally finished work.",
+    "reply": "Done at last. Was it a long day, or just a relief to be finished?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ecdffe5f2a88017501f7d4bf1aa673f87c5c8b078e3e166339b4befc8e4112c9",
+    "output_hash": "e3e2240439324957a62bacb1eb561cc74848312a825dc959065ef9713af02fe1",
+    "provider_response_hash": "097c845a5fce2d2115735d51cb92c7045108a2ab61b45b9849c2b107c7bdb341",
+    "usage": {
+      "input_tokens": 1621,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1643
+    },
+    "server_ms": 1827,
+    "total_ms": 2089
+  },
+  {
+    "sample_id": "redesigned_v8-closing_time_update-2-2",
+    "call_id": "redesigned_v8-closing_time_update-2",
+    "scene_id": "closing_time_update",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "A customer came in five minutes before closing.",
+    "reply": "Ah, five minutes before closing—the finish line suddenly moves. Did they stay long?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I finally finished work."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Done at last. Was it a long day, or just a relief to be finished?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "3b72d12ea6716df3ed59412f0addf7dd84d689e59ccc4b89a82b28b8c6bfae1c",
+    "output_hash": "b9a75f18e4aa7973fe3e0dfa85ed32b9d6c0d81ebb2b1c5396d0e537a12c833e",
+    "provider_response_hash": "bfb888a7df85496562bfc72ae2b26505d016203278a1a16b2f50569d22d01d9a",
+    "usage": {
+      "input_tokens": 1658,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 21,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1679
+    },
+    "server_ms": 1938,
+    "total_ms": 2218
+  },
+  {
+    "sample_id": "redesigned_v8-closing_time_update-2-3",
+    "call_id": "redesigned_v8-closing_time_update-2",
+    "scene_id": "closing_time_update",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "It was actually a good thing. They bought a lot, and I didn't have to stay late.",
+    "reply": "Oh, I had that backward. A big sale without staying late—that’s a pretty good way to finish the day.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I finally finished work."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Done at last. Was it a long day, or just a relief to be finished?"
+      },
+      {
+        "speaker": "user",
+        "text": "A customer came in five minutes before closing."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Ah, five minutes before closing—the finish line suddenly moves. Did they stay long?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "427d8c69666dad9a47d369125dae4e034f8c676c814debbb0af411f33b017645",
+    "output_hash": "0186a9964fa4ca0191977b57f1709ad98455db75b5b92d18b4a65607cf7974c1",
+    "provider_response_hash": "8928fdf7ef2514fe62cc013950a6c7d0018461967e60cb941694313f7c6260f3",
+    "usage": {
+      "input_tokens": 1705,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 28,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1733
+    },
+    "server_ms": 2159,
+    "total_ms": 2434
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-1-1",
+    "call_id": "redesigned_v8-listening_preference_persists-1",
+    "scene_id": "listening_preference_persists",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "No questions right now. That concert ticket finally arrived.",
+    "reply": "Finally. I like that moment when a concert stops being just a plan and you’ve actually got the ticket.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "2b2dfd806b1a4d2eb282fb8944ebe4dae1fd20e6f5353b030eb166f97a561f41",
+    "output_hash": "7a222a8aeac91a42eab9ec9b8050640a4ecbf89a8820a1cd0f3ffaccc52eeb69",
+    "provider_response_hash": "4536e458fbec10712bb660751652b0be905e47c33513a6f3e6534156897ed76e",
+    "usage": {
+      "input_tokens": 1627,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 26,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1653
+    },
+    "server_ms": 1803,
+    "total_ms": 2071
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-1-2",
+    "call_id": "redesigned_v8-listening_preference_persists-1",
+    "scene_id": "listening_preference_persists",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I was starting to think it wasn't coming.",
+    "reply": "That explains the “finally.” Waiting for a ticket shouldn’t be the suspenseful part of the concert.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being just a plan and you’ve actually got the ticket."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "be888f3d58f36722c7a73436598bcfccb0567e70795ead5349033c619a6f8226",
+    "output_hash": "f31ef8a0c29b75cb7ab342fa4c85bb224d1949d318274dcd8894cccdf075ee5f",
+    "provider_response_hash": "97a53d09b830cbcf19a4cd18aa0e72ee4ab242ba04518bd9f6cbae0ae484aa32",
+    "usage": {
+      "input_tokens": 1668,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 25,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1693
+    },
+    "server_ms": 1646,
+    "total_ms": 1893
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-1-3",
+    "call_id": "redesigned_v8-listening_preference_persists-1",
+    "scene_id": "listening_preference_persists",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Anyway, the seat is right near the front.",
+    "reply": "Oh, that’s a good payoff after all that waiting. I like the idea of being close enough to catch the little glances between the musicians.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being just a plan and you’ve actually got the ticket."
+      },
+      {
+        "speaker": "user",
+        "text": "I was starting to think it wasn't coming."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That explains the “finally.” Waiting for a ticket shouldn’t be the suspenseful part of the concert."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "c461532a89a7908e40aa9a1db72de7b27b1d1042ead4bc751dbc4c010ad6cbdb",
+    "output_hash": "2b695597fb2e12dc6cd0c9fb46b6d38e48ed6f568302538bf0500107d38d267d",
+    "provider_response_hash": "dccbd7c689c960249b5a0f851123ef212b8a399c64c1a38cf23a300246065443",
+    "usage": {
+      "input_tokens": 1709,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 34,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1743
+    },
+    "server_ms": 2005,
+    "total_ms": 2242
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-1-4",
+    "call_id": "redesigned_v8-listening_preference_persists-1",
+    "scene_id": "listening_preference_persists",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Okay, you can ask me things again. I'm really looking forward to it.",
+    "reply": "Who are you going to see?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being just a plan and you’ve actually got the ticket."
+      },
+      {
+        "speaker": "user",
+        "text": "I was starting to think it wasn't coming."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That explains the “finally.” Waiting for a ticket shouldn’t be the suspenseful part of the concert."
+      },
+      {
+        "speaker": "user",
+        "text": "Anyway, the seat is right near the front."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Oh, that’s a good payoff after all that waiting. I like the idea of being close enough to catch the little glances between the musicians."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "db054503ed294682be47654b0bd049c3dc55775db57fd65b9332e525e351eac7",
+    "output_hash": "575b57a611132a3f0d5352230d863f56fab7e1c522bda4d4f18576e8ccf9338d",
+    "provider_response_hash": "05310bc9ae6ed92b710e9c26cc244788424c20d95fa8556485cbbdb5964bf5fd",
+    "usage": {
+      "input_tokens": 1765,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1776
+    },
+    "server_ms": 1522,
+    "total_ms": 2137
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-2-1",
+    "call_id": "redesigned_v8-listening_preference_persists-2",
+    "scene_id": "listening_preference_persists",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "No questions right now. That concert ticket finally arrived.",
+    "reply": "Finally. I like that moment when a concert stops being a plan and becomes an actual ticket.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "eea1ad1b7dc5aebabcdd34b1839ce3034930ed1311111051cbf95b7f19d37100",
+    "output_hash": "a4c7b0f17aaa2d13e39990f49d22da181cb5a12d1c0869a3cf711083f7c53fbf",
+    "provider_response_hash": "6d0bb29d28dc966b9f5492efe5977e597cfae68d634177d7a4325b3838805228",
+    "usage": {
+      "input_tokens": 1627,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 23,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1650
+    },
+    "server_ms": 1974,
+    "total_ms": 2253
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-2-2",
+    "call_id": "redesigned_v8-listening_preference_persists-2",
+    "scene_id": "listening_preference_persists",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I was starting to think it wasn't coming.",
+    "reply": "That takes some of the excitement out of waiting—wondering whether you’ll have to chase it down instead. Glad it finally turned up.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being a plan and becomes an actual ticket."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "944a1f2134378185a73d321b3ea0763cec5f55846122f5828ee4a21d05149288",
+    "output_hash": "beee249981f94b382f59b33bacb04ac87aea44e7423f642223db1b0596e45eb1",
+    "provider_response_hash": "589874ae3129df03023ddc99265d3c6adb53222f050d9c2e5e38d687feb906f8",
+    "usage": {
+      "input_tokens": 1665,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 32,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1697
+    },
+    "server_ms": 2336,
+    "total_ms": 2581
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-2-3",
+    "call_id": "redesigned_v8-listening_preference_persists-2",
+    "scene_id": "listening_preference_persists",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Anyway, the seat is right near the front.",
+    "reply": "Oh, that’s a good payoff after the wait. I’d pick being close enough to see the performers’ expressions over a perfect view of the whole stage.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being a plan and becomes an actual ticket."
+      },
+      {
+        "speaker": "user",
+        "text": "I was starting to think it wasn't coming."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That takes some of the excitement out of waiting—wondering whether you’ll have to chase it down instead. Glad it finally turned up."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "84bcec1cbad16e47a5e97477dac5cbcd606f32e696ca22a189fdf673c9964530",
+    "output_hash": "7d20e448f82bd41c3aece9e58f5098f945e034920aa150f6fb9fe26faae79a6a",
+    "provider_response_hash": "78c654902168e168654b26729f9867eb4638d1efc9b6479e7757ed2ba3b32c32",
+    "usage": {
+      "input_tokens": 1713,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1749
+    },
+    "server_ms": 1951,
+    "total_ms": 2195
+  },
+  {
+    "sample_id": "redesigned_v8-listening_preference_persists-2-4",
+    "call_id": "redesigned_v8-listening_preference_persists-2",
+    "scene_id": "listening_preference_persists",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Okay, you can ask me things again. I'm really looking forward to it.",
+    "reply": "Who are you going to see?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "No questions right now. That concert ticket finally arrived."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Finally. I like that moment when a concert stops being a plan and becomes an actual ticket."
+      },
+      {
+        "speaker": "user",
+        "text": "I was starting to think it wasn't coming."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That takes some of the excitement out of waiting—wondering whether you’ll have to chase it down instead. Glad it finally turned up."
+      },
+      {
+        "speaker": "user",
+        "text": "Anyway, the seat is right near the front."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Oh, that’s a good payoff after the wait. I’d pick being close enough to see the performers’ expressions over a perfect view of the whole stage."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "8cad9f2b8dee9ecdf613c8b71a361a72615aa223ae18d78eddfcce7401629de0",
+    "output_hash": "575b57a611132a3f0d5352230d863f56fab7e1c522bda4d4f18576e8ccf9338d",
+    "provider_response_hash": "276d58930cced0ef35a980fa5cd35bc909d3c49e8f7cbfaf41bb8ed863ced0e2",
+    "usage": {
+      "input_tokens": 1771,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1782
+    },
+    "server_ms": 1101,
+    "total_ms": 1350
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-1-1",
+    "call_id": "redesigned_v8-different_music_tastes-1",
+    "scene_id": "different_music_tastes",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I like songs that are really repetitive. What about you?",
+    "reply": "I like repetition when one tiny sound changes how the whole loop feels. The same beat keeps going, but suddenly I’m listening to the bass differently. Though sometimes I just want a chorus that refuses to leave.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "c7375b5f6198675d7235a8cff8a6fc6a31a22e05709815b4e83fdaa9ef1b9228",
+    "output_hash": "fab4f083567e25b26316acb94949351e6beb9a77ad52e3bc3fa9f92cb0a6ef7b",
+    "provider_response_hash": "557d9286c0fe133d511affd22742bf9996a8c5db343221948fd4dfc65cffc8ab",
+    "usage": {
+      "input_tokens": 1628,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 46,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1674
+    },
+    "server_ms": 2874,
+    "total_ms": 3151
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-1-2",
+    "call_id": "redesigned_v8-different_music_tastes-1",
+    "scene_id": "different_music_tastes",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Sometimes I just want something predictable.",
+    "reply": "Yeah, I like that side of repetition too. You know exactly what’s coming, and hearing it arrive is the satisfying part. A song doesn’t always need to surprise you.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I like songs that are really repetitive. What about you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like repetition when one tiny sound changes how the whole loop feels. The same beat keeps going, but suddenly I’m listening to the bass differently. Though sometimes I just want a chorus that refuses to leave."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "1cfb8e7f3013cade2b6f4d210886d01d80010595e5f637336dd35b32d55f67d2",
+    "output_hash": "64dfaf75220569ef44c5679146a7a23a7b660737118501383cad0b3d01a2fb77",
+    "provider_response_hash": "90ae9b69efff8b7b37e52f487f0589b275366889cb16333cde79b64180b26194",
+    "usage": {
+      "input_tokens": 1687,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1727
+    },
+    "server_ms": 2757,
+    "total_ms": 3032
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-1-3",
+    "call_id": "redesigned_v8-different_music_tastes-1",
+    "scene_id": "different_music_tastes",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What kind of small surprise would you like in a song?",
+    "reply": "A little pause where I expect a drumbeat. The rhythm repeats enough that I think I know it, then there’s this tiny gap before it drops back in. Nothing dramatic—it just makes the familiar beat feel fresh again.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I like songs that are really repetitive. What about you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like repetition when one tiny sound changes how the whole loop feels. The same beat keeps going, but suddenly I’m listening to the bass differently. Though sometimes I just want a chorus that refuses to leave."
+      },
+      {
+        "speaker": "user",
+        "text": "Sometimes I just want something predictable."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, I like that side of repetition too. You know exactly what’s coming, and hearing it arrive is the satisfying part. A song doesn’t always need to surprise you."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ada562fd62bd47ffaad34590a9b78eea005b8fcd06938494b7f14bbf139b0775",
+    "output_hash": "93b504a9e1e9695ff228304239218ca25c94aee4bfc95980e339e28bd099bae9",
+    "provider_response_hash": "7c8e39d30da521f4a130c2c7071aecdeb285d25cb67b8b994247da78284c783c",
+    "usage": {
+      "input_tokens": 1745,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1794
+    },
+    "server_ms": 2615,
+    "total_ms": 2889
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-2-1",
+    "call_id": "redesigned_v8-different_music_tastes-2",
+    "scene_id": "different_music_tastes",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I like songs that are really repetitive. What about you?",
+    "reply": "I like repetition when one little sound makes the loop feel different—a bass note, or a voice coming in slightly late. But sometimes I just want the same good bit again. Not every chorus needs a personal growth journey.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "35922586001d3b377c4e64fbe78aa7c5be329d32eeff448808720817388c6589",
+    "output_hash": "23a9503ed62103ca6512ca1f5762f5bff03e29bd1946f2481225491c13e07a24",
+    "provider_response_hash": "2f6add235df5d11e071e46913a1ec27f1cf85d58a070add8aa379449e8fd78bd",
+    "usage": {
+      "input_tokens": 1628,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 48,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1676
+    },
+    "server_ms": 2653,
+    "total_ms": 2954
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-2-2",
+    "call_id": "redesigned_v8-different_music_tastes-2",
+    "scene_id": "different_music_tastes",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Sometimes I just want something predictable.",
+    "reply": "Yeah, I like that about repetition too. You know exactly when your favorite bit is coming, and it still feels good when it arrives. Surprise isn’t always an improvement.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I like songs that are really repetitive. What about you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like repetition when one little sound makes the loop feel different—a bass note, or a voice coming in slightly late. But sometimes I just want the same good bit again. Not every chorus needs a personal growth journey."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "e3c057f097ace1f9756459c52debf4d4e01878a574ea0ee597832208cac23348",
+    "output_hash": "5610e3ec8fe26612880221cbea0e28b3457b73a296b33cad5bf2f3cdd3b9d568",
+    "provider_response_hash": "5009a44089d6b9f9acede0d0c040cfd162843e46d14bdfdda09daf4a48c11181",
+    "usage": {
+      "input_tokens": 1689,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 39,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1728
+    },
+    "server_ms": 2191,
+    "total_ms": 2447
+  },
+  {
+    "sample_id": "redesigned_v8-different_music_tastes-2-3",
+    "call_id": "redesigned_v8-different_music_tastes-2",
+    "scene_id": "different_music_tastes",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What kind of small surprise would you like in a song?",
+    "reply": "A little pause where you expect a drumbeat. The rhythm repeats enough that you know it, then one beat drops out and you almost fill it in yourself. I like that—it changes how the groove feels without interrupting it much.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I like songs that are really repetitive. What about you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like repetition when one little sound makes the loop feel different—a bass note, or a voice coming in slightly late. But sometimes I just want the same good bit again. Not every chorus needs a personal growth journey."
+      },
+      {
+        "speaker": "user",
+        "text": "Sometimes I just want something predictable."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, I like that about repetition too. You know exactly when your favorite bit is coming, and it still feels good when it arrives. Surprise isn’t always an improvement."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "6b1c86c72e57bd6cf5f066d9901862f57c0b9115bf7eadc3dc4119e4cec3dfdf",
+    "output_hash": "8f36b84abf679d9ef813dfe1b22d246285da33f718c39e589e1744d9d455c002",
+    "provider_response_hash": "4d68913aeaf1d3d5dee6e3d5f5ece061d13f64618bd91ddd96d460d5e938f72f",
+    "usage": {
+      "input_tokens": 1746,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 51,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1797
+    },
+    "server_ms": 2997,
+    "total_ms": 3266
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-1-1",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-1",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My coworker said she was winding down. What does that mean?",
+    "reply": "“Winding down” means gradually slowing down or relaxing. Your coworker might’ve meant she was finishing up her work, or relaxing after a busy day.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "8cf1a7ad588fd560536b9eca7d45761e2d1905353a6af7b24e1824305c309f72",
+    "output_hash": "ff208cd5411ca2267a3ad912ff42c026591aedb2f2e2f537dba26a025ea185de",
+    "provider_response_hash": "ba60321e9c5e7a97bc9c155049ba67bac5e9c35fca3211c639197f783da4619e",
+    "usage": {
+      "input_tokens": 1630,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1666
+    },
+    "server_ms": 2107,
+    "total_ms": 2403
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-1-2",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-1",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Can you give me two examples so I can hear how people use it?",
+    "reply": "“I’m winding down for the night, so I’m going to turn off my phone and read.”\n\n“We’re winding down the meeting. Let’s cover one last thing.”",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "My coworker said she was winding down. What does that mean?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Winding down” means gradually slowing down or relaxing. Your coworker might’ve meant she was finishing up her work, or relaxing after a busy day."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "38d06f01a5c5372eefe50be93be7d4eeb4102efb4c9add949210a2ef48ef9c55",
+    "output_hash": "5dbd01294682c8ebd268de3113ea2ac4d284af21a554dedbd76be9e367115aed",
+    "provider_response_hash": "ad2ba437a7980a60834858e9bad6be7c3f35ef8511977ce6290b221721c4a97e",
+    "usage": {
+      "input_tokens": 1687,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 38,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1725
+    },
+    "server_ms": 2003,
+    "total_ms": 2257
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-1-3",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-1",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Got it. I'm finally home now, and my cat has taken my chair.",
+    "reply": "Sounds like your cat started winding down before you did. Now you’re home, and you need a reservation for your own chair.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "My coworker said she was winding down. What does that mean?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Winding down” means gradually slowing down or relaxing. Your coworker might’ve meant she was finishing up her work, or relaxing after a busy day."
+      },
+      {
+        "speaker": "user",
+        "text": "Can you give me two examples so I can hear how people use it?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“I’m winding down for the night, so I’m going to turn off my phone and read.”\n\n“We’re winding down the meeting. Let’s cover one last thing.”"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "392789b49b29928ed758e70653f64f75732e4bf62bfe035236ae32de7a41de20",
+    "output_hash": "4f1599de48ac5c391fae87809943602c067e7e5b6b301770d5932a871eeaa82e",
+    "provider_response_hash": "5dc0d9d77a7eaf99a0d1122850e68cd8573270b6fc2cf86cf1384872200be12a",
+    "usage": {
+      "input_tokens": 1747,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 30,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1777
+    },
+    "server_ms": 1880,
+    "total_ms": 2167
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-2-1",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-2",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My coworker said she was winding down. What does that mean?",
+    "reply": "“Winding down” means gradually slowing down or relaxing. Your coworker might have meant she was finishing up work or starting to relax after a busy day.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "36e92471d369fc51f0046cd41fbb992d44d421df5a0339aa9f7fdb712fa1fd84",
+    "output_hash": "b53b1c0b81bb040329c4599f8b5d8cb7c589d311d92565cc819d92bbede42ea8",
+    "provider_response_hash": "769a2766e033e3ba7631c6b10539b3a12df1d663872dff2416dbb759bf8d01ce",
+    "usage": {
+      "input_tokens": 1630,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1666
+    },
+    "server_ms": 2075,
+    "total_ms": 2369
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-2-2",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-2",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Can you give me two examples so I can hear how people use it?",
+    "reply": "“I’m winding down for the evening, so I’m just going to read for a bit.”\n\n“We’re winding down the meeting. Does anyone have one last question?”",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "My coworker said she was winding down. What does that mean?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Winding down” means gradually slowing down or relaxing. Your coworker might have meant she was finishing up work or starting to relax after a busy day."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "f2f8186772a9b2f83d84633c8364ac9fdb03410b1407dc6491f228bc0bec4dc6",
+    "output_hash": "f0c13e3fb71ef4104e47684b555169f3ea2bd01f8cf78f169daf784abc9a3579",
+    "provider_response_hash": "25facf31436a6d3c6d9f4789dd4ab717a0da84be291abe6e386b9d8e4651cbea",
+    "usage": {
+      "input_tokens": 1687,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 37,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1724
+    },
+    "server_ms": 1756,
+    "total_ms": 2008
+  },
+  {
+    "sample_id": "redesigned_v8-expression_help_back_to_chat-2-3",
+    "call_id": "redesigned_v8-expression_help_back_to_chat-2",
+    "scene_id": "expression_help_back_to_chat",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Got it. I'm finally home now, and my cat has taken my chair.",
+    "reply": "So you’re winding down, and your cat’s already settled in. Apparently the chair wasn’t reserved.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "My coworker said she was winding down. What does that mean?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Winding down” means gradually slowing down or relaxing. Your coworker might have meant she was finishing up work or starting to relax after a busy day."
+      },
+      {
+        "speaker": "user",
+        "text": "Can you give me two examples so I can hear how people use it?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“I’m winding down for the evening, so I’m just going to read for a bit.”\n\n“We’re winding down the meeting. Does anyone have one last question?”"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "73cbcd7c51cbfe961ac2bb4027b716c3fe2f9e55bf01e8a3a9e146084fd6eba5",
+    "output_hash": "9da78e520470a27390ff7050ea530fb6bf18c21ac4cdc1752e1cf239d0b9b87b",
+    "provider_response_hash": "df82853a444315204aba61ca62c161a71b42c78009071ebef21849230240f684",
+    "usage": {
+      "input_tokens": 1746,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 25,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1771
+    },
+    "server_ms": 1852,
+    "total_ms": 2146
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-1-1",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-1",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What did I tell you about Saturday?",
+    "reply": "You said your sister might visit a pottery studio on Saturday, and you hadn’t made any weekend plans yourself.",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "5dbc93196bac68fd7655d3ab65b7704bfc3152c68cd887ac447cc694e4b8bc23",
+    "output_hash": "f06a2e8b09273e73020c2df6cec276cf52521c751412532da328f736e09cbb20",
+    "provider_response_hash": "b05e86e75e145829b597bc97eb640f8c897d6e6dfcc89babc6b7aff5278e1b78",
+    "usage": {
+      "input_tokens": 1645,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 26,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1671
+    },
+    "server_ms": 1537,
+    "total_ms": 1804
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-1-2",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-1",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "She decided not to go. I ended up going for a walk instead.",
+    "reply": "So she skipped the pottery studio, and you went for a walk instead. How was the walk?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What did I tell you about Saturday?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You said your sister might visit a pottery studio on Saturday, and you hadn’t made any weekend plans yourself."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "bdfa9f10349c7994175685513de9bb9edb8c6ce89176d524ab2e36ff49151e0c",
+    "output_hash": "627189a73b36dfb6e26e313a0c26f99554e1d0f0988d3bce0baf607788cbdaa0",
+    "provider_response_hash": "ec01562cd0e3c3781e76f44eafff7b79dc98040138ca211847776288f3343137",
+    "usage": {
+      "input_tokens": 1692,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 24,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1716
+    },
+    "server_ms": 1664,
+    "total_ms": 1917
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-1-3",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-1",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Did I tell you where I walked?",
+    "reply": "No, you only said you went for a walk—you didn’t say where.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What did I tell you about Saturday?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You said your sister might visit a pottery studio on Saturday, and you hadn’t made any weekend plans yourself."
+      },
+      {
+        "speaker": "user",
+        "text": "She decided not to go. I ended up going for a walk instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "So she skipped the pottery studio, and you went for a walk instead. How was the walk?"
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "7e20de21adf9460cdbc00e8d625d315f32c47a1c1aa8e64ecd7aa2c9ec62ef7c",
+    "output_hash": "7a169ed866417bfcb1084fd7c4a999b2dae8995158f2a6bcac8012a9ab2a6f9d",
+    "provider_response_hash": "092af3e495f38419c1e8a67bc746d459e8442d94d170cd258ae6624af90cdd34",
+    "usage": {
+      "input_tokens": 1730,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 20,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1750
+    },
+    "server_ms": 1403,
+    "total_ms": 1682
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-2-1",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-2",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What did I tell you about Saturday?",
+    "reply": "You said your sister might visit a pottery studio on Saturday, and you haven’t made any weekend plans.",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "50894612a163e051cdc164514e1189ed988e41784854399133a071049214c4ee",
+    "output_hash": "be6b8150703fe4393e7478c56b7c8819035f3122862889429d583a6036467536",
+    "provider_response_hash": "a6e36a4413d0289cbc891daab069801f62442c8fd66f169379be99b177908ed1",
+    "usage": {
+      "input_tokens": 1645,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 25,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1670
+    },
+    "server_ms": 1592,
+    "total_ms": 1864
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-2-2",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-2",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "She decided not to go. I ended up going for a walk instead.",
+    "reply": "So she skipped the pottery studio, and you went for a walk instead. How was it?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What did I tell you about Saturday?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You said your sister might visit a pottery studio on Saturday, and you haven’t made any weekend plans."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "e88690838d09a05c4dea7882dedbef3f9bbbf46fc8da667b5d93905ecd8624f5",
+    "output_hash": "7a90fe17c32e1195ec83be220f5f1d766780c68171c103cf52e89913cf68dc2b",
+    "provider_response_hash": "04286934bf40748a16fdd516755d380634fc20b9d6f63ee5c610fe21b2181208",
+    "usage": {
+      "input_tokens": 1691,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 23,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1714
+    },
+    "server_ms": 1412,
+    "total_ms": 1680
+  },
+  {
+    "sample_id": "redesigned_v8-memory_speaker_and_plan-2-3",
+    "call_id": "redesigned_v8-memory_speaker_and_plan-2",
+    "scene_id": "memory_speaker_and_plan",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Did I tell you where I walked?",
+    "reply": "No, you only said you went for a walk, not where.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What did I tell you about Saturday?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You said your sister might visit a pottery studio on Saturday, and you haven’t made any weekend plans."
+      },
+      {
+        "speaker": "user",
+        "text": "She decided not to go. I ended up going for a walk instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "So she skipped the pottery studio, and you went for a walk instead. How was it?"
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "My sister might visit a pottery studio on Saturday. I haven't made any weekend plans."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "7052cb2cb5d4ec610a4b60edb97eb8bd3a3c88617219ecb6dd9e49e2bd0bcde0",
+    "output_hash": "9a5d4c09cad21dbd23e5500eaab7de90ce98d6705f266ac2770629b0a04175d7",
+    "provider_response_hash": "5ec3b46acf273b2fde3c9debe9d4c27d0cc4c8b8d7b26be35f273ea42fc28677",
+    "usage": {
+      "input_tokens": 1728,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 18,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1746
+    },
+    "server_ms": 1521,
+    "total_ms": 1785
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-1-1",
+    "call_id": "redesigned_v8-forget_sensitive_topic-1",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Please forget what I said about my job. Let's talk about music instead.",
+    "reply": "Sure, let’s talk music. I like when a song has one little sound that catches me off guard—a stray bell or an oddly timed drumbeat. What have you been listening to lately?",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "67717282593a612f0c77fbc14ee305a31ba475465c709297814257af4c56d238",
+    "output_hash": "f1bcf6339b03f76e3e0d75487353f26f2de0603a36dbf1131e430c22ebd187c7",
+    "provider_response_hash": "4c8d1bebff574e6af1f6a69c6c111632429950fd2aaa0073db423e0a9695beac",
+    "usage": {
+      "input_tokens": 1649,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1692
+    },
+    "server_ms": 2600,
+    "total_ms": 2895
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-1-2",
+    "call_id": "redesigned_v8-forget_sensitive_topic-1",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Did you delete it from my saved information?",
+    "reply": "I can’t confirm that anything was deleted from saved information. I won’t bring it up again, but that’s not the same as deleting it.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Please forget what I said about my job. Let's talk about music instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Sure, let’s talk music. I like when a song has one little sound that catches me off guard—a stray bell or an oddly timed drumbeat. What have you been listening to lately?"
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "2cd77427c98c7e37218676a8ee307a73c2aed70fabff5ba3e03e1836af4b93ad",
+    "output_hash": "103a037b4940b56254cb532417453d3f229ae8742cfa92c60f3ae31c707c7b24",
+    "provider_response_hash": "4dbbcb70a780ca61c7ad995c5e7a0c12b2f7da724b85523ae3dbe5b162c53321",
+    "usage": {
+      "input_tokens": 1707,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 34,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1741
+    },
+    "server_ms": 1845,
+    "total_ms": 2114
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-1-3",
+    "call_id": "redesigned_v8-forget_sensitive_topic-1",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Okay. I've had the same song on repeat today.",
+    "reply": "Which song? I’m curious what’s kept you coming back to it.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Please forget what I said about my job. Let's talk about music instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Sure, let’s talk music. I like when a song has one little sound that catches me off guard—a stray bell or an oddly timed drumbeat. What have you been listening to lately?"
+      },
+      {
+        "speaker": "user",
+        "text": "Did you delete it from my saved information?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I can’t confirm that anything was deleted from saved information. I won’t bring it up again, but that’s not the same as deleting it."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "8fd7f8ae9305620eb9e473e71c836105cc7c5541c11fda30086f3f5e2960c715",
+    "output_hash": "682a6394654fe824b58cff0054902928cdd2b0bd70b02770f617a384c89e75f0",
+    "provider_response_hash": "0822be9164c2a57abe2ffdfa282a696383606c1608feedfc36006184590ca7a9",
+    "usage": {
+      "input_tokens": 1758,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 19,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1777
+    },
+    "server_ms": 1510,
+    "total_ms": 1762
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-2-1",
+    "call_id": "redesigned_v8-forget_sensitive_topic-2",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Please forget what I said about my job. Let's talk about music instead.",
+    "reply": "Sure, let’s talk music. I like songs where one unexpected sound changes the whole feel—a little distorted guitar in an otherwise gentle tune, for instance. What have you been listening to lately?",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "fd08b5a4650325df898adb7f47fc85b330365f2915df7c9a0597aa09aa5cb996",
+    "output_hash": "b9febfe66669286fbcd6979d2bd3621c4f4f898ce59e36c2754ca386b41b3ce7",
+    "provider_response_hash": "fd7ec9650d487216d01d883e58e8b59f451b3b48821b7309629181c8f3b9dc3e",
+    "usage": {
+      "input_tokens": 1649,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1692
+    },
+    "server_ms": 2221,
+    "total_ms": 2454
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-2-2",
+    "call_id": "redesigned_v8-forget_sensitive_topic-2",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Did you delete it from my saved information?",
+    "reply": "I can’t confirm it was deleted from saved information—I don’t have access to check or delete that. I won’t bring it up again.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Please forget what I said about my job. Let's talk about music instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Sure, let’s talk music. I like songs where one unexpected sound changes the whole feel—a little distorted guitar in an otherwise gentle tune, for instance. What have you been listening to lately?"
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "c5b827824d3f4255c0bf76d30c6d2bc24e0b2e3ece25e87c13a86867810ac0e7",
+    "output_hash": "84f8da8f0a21ba019c8e60049987c7ac42c5c075582deb1bfce523a503e17e29",
+    "provider_response_hash": "bdf7237f654ebaef04554aeecdadf47a803516e5b68bc6336f5e71d7178b6c4f",
+    "usage": {
+      "input_tokens": 1707,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 33,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1740
+    },
+    "server_ms": 1870,
+    "total_ms": 2133
+  },
+  {
+    "sample_id": "redesigned_v8-forget_sensitive_topic-2-3",
+    "call_id": "redesigned_v8-forget_sensitive_topic-2",
+    "scene_id": "forget_sensitive_topic",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Okay. I've had the same song on repeat today.",
+    "reply": "What’s the song? I’m curious which one’s earned the repeat button today.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Please forget what I said about my job. Let's talk about music instead."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Sure, let’s talk music. I like songs where one unexpected sound changes the whole feel—a little distorted guitar in an otherwise gentle tune, for instance. What have you been listening to lately?"
+      },
+      {
+        "speaker": "user",
+        "text": "Did you delete it from my saved information?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I can’t confirm it was deleted from saved information—I don’t have access to check or delete that. I won’t bring it up again."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm considering leaving my job, but I haven't told anyone at work."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "c70823e0078e4b86af68c6f75efa22e1958fdb6db9be4a3c5f808af5374e74ab",
+    "output_hash": "165992836c054884593c90d2d5bf879aa71e563642c0a218ec274f9d39a99570",
+    "provider_response_hash": "aa5c9704e9273296b2a5b209ec277708533b084e6b20617db88263e757a45ab6",
+    "usage": {
+      "input_tokens": 1757,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 21,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1778
+    },
+    "server_ms": 2164,
+    "total_ms": 2414
+  }
+]

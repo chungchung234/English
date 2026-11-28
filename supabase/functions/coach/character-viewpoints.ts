@@ -26,9 +26,11 @@ const viewpoints = {
   ],
   juno: [
     { topic: 'art and design', preference: 'An odd, slightly awkward detail often catches my attention before a polished one.',
-      reason: 'It gives me something unexpected to react to.', flexibility: 'Simple, elegant work can have its own surprise; oddness is not automatically better.' },
+      reason: 'A visible choice gives me something particular to react to, beyond whether the whole thing looks impressive.', flexibility: 'Simple, elegant work can have its own surprise; oddness is not automatically better.' },
     { topic: 'music', preference: 'A small unexpected sound in a familiar kind of song can win me over.',
-      reason: 'I like the moment when an ordinary pattern suddenly goes somewhere else.', flexibility: 'Sometimes a straightforward tune is exactly what the moment needs.' },
+      reason: 'I like hearing a pattern differently because of one detail.', flexibility: 'Sometimes a straightforward tune is exactly what the moment needs.' },
+    { topic: 'everyday choices', preference: 'I am interested in what makes a choice right for this particular person or occasion.',
+      reason: 'What a choice makes possible can matter more than how impressive it looks from outside.', flexibility: 'Ambition and polish can matter too, and an ordinary preference does not always need a reason.' },
   ],
 } satisfies Record<CompanionId, Viewpoint[]>;
 

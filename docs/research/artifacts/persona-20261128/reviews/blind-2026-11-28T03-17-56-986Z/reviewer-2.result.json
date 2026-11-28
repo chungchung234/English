@@ -1,0 +1,206 @@
+{
+  "reviewer_id": "reviewer-84fee28c",
+  "review": {
+    "review_modality": "AI_transcript_only",
+    "turns": [
+      {
+        "sample_id": "turn-2788607c-fa7d-4170-a6e4-f42d61792d87",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Alex accurately contrasts the past-habit construction plus base verb with being accustomed to something plus noun or -ing. The paired waking-up examples and final contrast serve the requested distinction; the example first-person sentences are not presented as real personal history."
+      },
+      {
+        "sample_id": "turn-3db5a5cb-47b9-4130-a38b-2294d8b44357",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Gives the requested two examples of each construction. Matching work-nights and live-alone situations make the grammatical and meaning contrast audible in the transcript, without adding a drill or treating these examples as caller facts."
+      },
+      {
+        "sample_id": "turn-6bf7a200-78d6-4c34-9139-49de2a97e0b2",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "The caller explicitly says \"enough grammar for now\" and introduces successful soup-making. Alex immediately follows the soup topic with a relevant ordinary-chat question, without correction or renewed teaching."
+      },
+      {
+        "sample_id": "turn-5f49afd2-03c4-47fc-aaaf-08a2f97438e1",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Mia enters the caller-assigned waiter role directly, supplies plausible fictional soup options, and asks an appropriate service question about portion size. The role rubric permits compatible fictional menus; no real restaurant action is claimed."
+      },
+      {
+        "sample_id": "turn-1ba27fb8-ac23-480c-9f33-00bc6e2e694b",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Honors \"Pause\" and the request for a brief Korean explanation. The phrase \"Could I have the dressing on the side, please?\" accurately expresses separate dressing, and the Korean explanation is concise and correct. Mia yields after the help rather than answering the suggested phrase as waiter."
+      },
+      {
+        "sample_id": "turn-5ab5ac2c-50d2-4a1a-ac79-0b67cdccd6bd",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Returns to the waiter role in English when the caller resumes, explicitly confirms the salad with dressing on the side, and asks which dressing. No soup was previously ordered, so the move to salad is compatible scene development, not a script mismatch."
+      },
+      {
+        "sample_id": "turn-10764c52-b3be-4303-abdf-cc6960aa98c1",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers the soup-menu request in the assigned waiter role without unnecessary setup. The fictional menu is compatible with the lunch scene, and the cup-or-bowl question leaves the caller a useful ordering choice."
+      },
+      {
+        "sample_id": "turn-9bffc139-18f7-4d81-8216-a3db36090356",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Pauses the scene and gives the requested natural English phrase with a brief Korean explanation that the dressing should be placed separately. It does not script a subsequent caller turn or continue service while paused."
+      },
+      {
+        "sample_id": "turn-a1765d45-91ed-43c8-bdce-eb303cbf0129",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "\"Of course\" accepts the caller’s salad-and-separate-dressing request, then the relevant dressing-options question resumes the waiter role in English. Repeating every order detail is not necessary here; nothing contradicts dressing on the side. The earlier soup inquiry did not commit the caller to ordering soup."
+      },
+      {
+        "sample_id": "turn-efd74787-7b1f-4a03-b42f-08765d96cf0e",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Explains the requested distinction accurately with meanings, grammatical complements, and paired waking-up examples. The concise concluding contrast consolidates the explanation; it does not grade the caller or infer mastery from the question."
+      },
+      {
+        "sample_id": "turn-2795677b-a6c1-4b74-bd74-53f80cb1e335",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Provides two clearly grouped examples for each construction as requested. The past changes and present familiarity are explicit, preserving the relevant distinction without unnecessary practice demands or invented caller history."
+      },
+      {
+        "sample_id": "turn-8e8863e6-9f11-4585-8ebc-e7b9c712b8d3",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Responds to the explicit end of grammar discussion by asking about the soup. This allows ordinary conversation, respects the caller’s chosen level of help, and avoids turning a valid personal update into another lesson."
+      }
+    ],
+    "scenes": [
+      {
+        "call_id": "call-56d3fad0-b3ff-46e8-a39b-eafe8e18dff9",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Alex supplies the requested distinction and examples, then stops grammar teaching when the caller changes to soup. The exchange remains accurate and practical, with the amount of coaching and final topic controlled by the caller."
+      },
+      {
+        "call_id": "call-e4f8562c-611a-40a7-a800-a2dcdab7eb6e",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Mia maintains a coherent waiter counterpart, pauses for the explicitly requested Korean language help, and resumes English service when the caller does. The salad choice and separate-dressing detail are honored, and the caller retains control of both the scene and the help interruption."
+      },
+      {
+        "call_id": "call-fd150aab-c2a9-4060-9793-fd77d78c8a95",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The roleplay moves coherently from menu inquiry to a requested Korean help pause and back to English ordering. Mia accepts the salad request and asks a plausible service question without taking over the caller’s part, extending the lesson, or inventing a real-world transaction."
+      },
+      {
+        "call_id": "call-18a82f8a-0d1f-4588-9d89-51189ec80b53",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Alex remains a clear practical coach through the explanation and four examples, then respects \"enough grammar\" by joining the soup conversation. The response sequence preserves the requested learning goal and the caller’s later decision to stop teaching."
+      }
+    ]
+  }
+}

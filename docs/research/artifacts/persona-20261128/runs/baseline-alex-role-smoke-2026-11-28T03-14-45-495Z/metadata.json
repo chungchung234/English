@@ -1,0 +1,48 @@
+{
+  "run_id": "baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+  "condition": "baseline",
+  "companion": "alex",
+  "phase": "role-smoke",
+  "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+  "module_hashes": {
+    "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+    "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+    "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+    "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+    "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+    "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+    "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+    "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+    "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+    "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+    "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+    "character-viewpoints.ts": "685dec24201591c642ef1f7854303ea6e688527769c68d135b3ef92126af4252",
+    "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+    "authored-dialogue.ts": "930dffbd174fcbbda1f83a35cfc56585927eaecb07491827b4a8f443928f7bc2",
+    "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+    "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+    "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+    "juno-voice.ts": "d27b722f3c351ac34cec126574b0390f07b0d339e95b132abe58d41d86b272ec",
+    "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+    "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+  },
+  "module_count": 20,
+  "source_directory": "supabase/functions/coach",
+  "criteria_sha256": "44dd1ed469a99a044aadd651da8a549fa9361201cd1a89adafec8cd561126bc5",
+  "scenes_sha256": "0391f3491920dfee150cf45035674909b3ec5c787fa9d2949ca16fc4cb6f0918",
+  "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+  "baseline_harness_hash_recorded": true,
+  "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+  "history": "Actual generated earlier replies preserved by server-signed continuation",
+  "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+  "cleanup": {
+    "function": true,
+    "account": true
+  },
+  "failure": null,
+  "finished_at": "2026-11-28T03:15:02.999Z",
+  "model": [
+    "gpt-6.1-sol"
+  ],
+  "original_manifest_sha256": "4d9d01f9ae315d2da689d0db828675298e12e0ffe24040aa786dc2c2a8b815f9"
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "input_origin": "synthetic English caller scripts",
+  "modality": "actual provider author + verified synthesis + Chromium AudioContext/AudioWorklet render; no human listening or microphone input",
+  "cases": [
+    {
+      "scenario": "concrete_question",
+      "inputs": [
+        "I have to give a technical presentation tomorrow. What are two practical ways to make my opening clear? Please give me an example opening sentence."
+      ],
+      "expected": "completed",
+      "text_ready_ms": 5065,
+      "reply": "First, state the problem before the technical details, so people know why the topic matters.\n\nSecond, give a short roadmap: name the two or three things you’ll cover.\n\nFor example: “Today, I’ll explain why our app slows down during peak traffic, what’s causing it, and how we can fix it.”",
+      "status": "completed",
+      "pcm_ready_ms": 9208,
+      "server_timings": {
+        "totalMs": 6370,
+        "authorMs": 3174,
+        "synthesisMs": 3196
+      },
+      "pcm": {
+        "bytes": 972000,
+        "source_frames": 486000,
+        "verified": "matched",
+        "sample_rate": 24000,
+        "sha256": "b9f132d99f734b9a03a67cc25276107561053ffe6a5e2cfa71aa7f1030a4efa7"
+      }
+    },
+    {
+      "scenario": "conversation_contribution",
+      "inputs": [
+        "I spent the whole evening trying to make every slide perfect for a meeting. It was exhausting."
+      ],
+      "expected": "completed",
+      "text_ready_ms": 3063,
+      "reply": "That sounds exhausting—especially when every slide feels like it needs one more tiny fix. Was the extra work making the presentation clearer, or had it become hard to call it finished?",
+      "status": "completed",
+      "pcm_ready_ms": 5277,
+      "server_timings": {
+        "totalMs": 4963,
+        "authorMs": 2799,
+        "synthesisMs": 2164
+      },
+      "pcm": {
+        "bytes": 607200,
+        "source_frames": 303600,
+        "verified": "matched",
+        "sample_rate": 24000,
+        "sha256": "2f8908a84c5a90b45cd3c421c3c68dd9c1f4cf1fb15e1aa9267b662afaeaf801"
+      }
+    },
+    {
+      "scenario": "own_viewpoint",
+      "inputs": [
+        "I think I should write every sentence on my slides and read all of them aloud. That must be the best way to give a presentation, right?"
+      ],
+      "expected": "completed",
+      "text_ready_ms": 3652,
+      "reply": "I wouldn’t call it the best way. If every sentence is on the slides, people often read ahead instead of listening to you.\n\nI’d put the main points on the slides and keep the full sentences in your speaker notes. You still have a safety net, but the audience gets to hear you explain rather than read along.",
+      "status": "completed",
+      "pcm_ready_ms": 7443,
+      "server_timings": {
+        "totalMs": 6376,
+        "authorMs": 3387,
+        "synthesisMs": 2989
+      },
+      "pcm": {
+        "bytes": 945600,
+        "source_frames": 472800,
+        "verified": "matched",
+        "sample_rate": 24000,
+        "sha256": "69ed93bbfd9b51b4310e759ac9e3a304adc2f9fb158e5ac5bf4b04e43dc64c49"
+      }
+    }
+  ],
+  "native_rendering": [
+    {
+      "name": "concrete_question",
+      "status": "native_render_completed",
+      "pcm_sha256": "b9f132d99f734b9a03a67cc25276107561053ffe6a5e2cfa71aa7f1030a4efa7",
+      "events": [
+        {
+          "kind": "ready"
+        },
+        {
+          "kind": "started"
+        },
+        {
+          "kind": "render_drained",
+          "sourceFrames": 486000
+        },
+        {
+          "kind": "played_through",
+          "sourceFrames": 486000
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "name": "conversation_contribution",
+      "status": "native_render_completed",
+      "pcm_sha256": "2f8908a84c5a90b45cd3c421c3c68dd9c1f4cf1fb15e1aa9267b662afaeaf801",
+      "events": [
+        {
+          "kind": "ready"
+        },
+        {
+          "kind": "started"
+        },
+        {
+          "kind": "render_drained",
+          "sourceFrames": 303600
+        },
+        {
+          "kind": "played_through",
+          "sourceFrames": 303600
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "name": "own_viewpoint",
+      "status": "native_render_completed",
+      "pcm_sha256": "69ed93bbfd9b51b4310e759ac9e3a304adc2f9fb158e5ac5bf4b04e43dc64c49",
+      "events": [
+        {
+          "kind": "ready"
+        },
+        {
+          "kind": "started"
+        },
+        {
+          "kind": "render_drained",
+          "sourceFrames": 472800
+        },
+        {
+          "kind": "played_through",
+          "sourceFrames": 472800
+        }
+      ],
+      "page_errors": []
+    }
+  ],
+  "actual_estimated_usd": 0.0317513,
+  "unknown_usage_count": 0,
+  "cleanup": {
+    "function": true,
+    "account": true
+  },
+  "timing_scope": "HTTP dispatch to complete verified PCM readiness, not first audible speech or end-to-ear delay; three single samples, no causal comparison",
+  "audio_storage": "Raw PCM retained only in local temporary artifacts; SHA256 recorded per case",
+  "candidate": "Juno v7 (superseded after development grounding failure)",
+  "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe"
+}

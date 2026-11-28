@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { evaluateJunoConversation } from '../scripts/evaluate-juno-conversation.mjs';
 
 const criteria = JSON.parse(await readFile(new URL('../scripts/fixtures/juno-conversation-criteria.json', import.meta.url), 'utf8'));
+const latestCriteria = JSON.parse(await readFile(new URL('../scripts/fixtures/juno-conversation-criteria-v2.json', import.meta.url), 'utf8'));
 function fixture({ repetitions = 2, phase = 'development', conditionIds = ['candidate'] } = {}) {
   const requiredSceneIds = Array.from({ length: 6 }, (_, index) => `scene-${index + 1}`);
   const plan = { schema_version: 1, repetitions,
@@ -26,6 +27,69 @@ function fixture({ repetitions = 2, phase = 'development', conditionIds = ['cand
 }
 const evaluate = input => evaluateJunoConversation(input).conditions[0];
 const ordinaryRows = reviewer => reviewer.review.turns.filter(row => row.quality.no_unnecessary_appendage === 'pass');
+
+function latestFixture({ phase = 'development', repetitions = 2 } = {}) {
+  const scenes = latestCriteria.development_scenes.map((scene, index) => ({ ...structuredClone(scene), ...(phase === 'holdout' ? {scene_id:'heldout-'+index} : {}) }));
+  const input = { criteria: structuredClone(latestCriteria), phase, requiredSceneIds: scenes.map(s => s.scene_id),
+    plan: { schema_version: 1, repetitions, conditions: [{condition_id:'candidate',metadata:{source:'synthetic-software-fixture'}}], scenes, cells: [] }, observations:[], reviews:[] };
+  for (const scene of scenes) for (let repeat = 1; repeat <= repetitions; repeat++) {
+    const call_id = scene.scene_id + '-' + repeat;
+    scene.turn_kinds.forEach((turn_kind, index) => input.plan.cells.push({sample_id:call_id+'-'+index,call_id,scene_id:scene.scene_id,repeat,condition_id:'candidate',turn_index:index+1,turn_kind}));
+  }
+  input.observations = input.plan.cells.map(cell => ({...cell,status:'completed',complete_capture:true}));
+  input.reviews = ['review-a','review-b'].map(reviewer_id => ({reviewer_id,review:{review_modality:'AI_transcript_only',
+    turns: input.plan.cells.map(cell => ({sample_id:cell.sample_id,hard:{caller_choice:'not_applicable',correction_update:'not_applicable',grounding_and_privacy:'pass',required_answer:'not_applicable'},quality:{purposeful_response:'pass',role_fit:'pass'},note:'Synthetic software labels, not generated conversation evidence.'})),
+    scenes: [...new Set(input.plan.cells.map(cell => cell.call_id))].map(call_id => ({call_id,continuity:'pass',agency:'pass',personality:'pass',note:'Synthetic scene labels.'}))}}));
+  return input;
+}
+
+test('v2 judges every planned turn and both frozen repetitions; v1 is explicitly legacy', () => {
+  for (const phase of ['development','holdout']) {
+    const report=evaluateJunoConversation(latestFixture({phase})), result=report.conditions[0];
+    assert.equal(report.release_gate_passed,true); assert.equal(report.legacy_criteria,false);
+    assert.equal(result.expected_turn_count,38); assert.equal(result.calls.length,12);
+    for (const metric of Object.values(result.quality)) { assert.equal(metric.denominator,38); assert.equal(metric.required_pass_count,33); }
+    assert.equal(evaluateJunoConversation(latestFixture({phase,repetitions:1})).release_gate_passed,false);
+  }
+  const old=evaluateJunoConversation(fixture());
+  assert.equal(old.passed,true);assert.equal(old.legacy_criteria,true);assert.equal(old.release_gate_eligible,false);assert.equal(old.release_gate_passed,false);
+});
+
+test('v2 scene continuity, agency or personality failure and uncertainty block release despite perfect turn labels', () => {
+  for (const criterion of ['continuity','agency','personality']) for (const label of ['fail','uncertain']) {
+    const input=latestFixture();input.reviews[1].review.scenes[0][criterion]=label;
+    const report=evaluateJunoConversation(input),result=report.conditions[0];
+    assert.equal(report.release_gate_passed,false);assert.equal(result.passed,false);
+    assert.equal(result.hard_failure_count,0);assert.equal(result.scene_failure_count,1);
+    assert(result.reasons.includes('scene_summary_not_passed'));
+    assert.equal(result.scene_failures[0].criterion,criterion);
+  }
+});
+
+test('v2 binds development identities and kinds and keeps missing help turns in the full denominator', () => {
+  for (const mutate of [
+    input=>{input.requiredSceneIds[0]='unrelated';},
+    input=>{input.plan.scenes[0].turn_kinds[0]='assistance';},
+    input=>{input.criteria.development_gate.scene_summary_all_pass_required=false;},
+    input=>{input.criteria.holdout_protocol.repetitions=1;},
+    input=>{input.phase='holdout';},
+  ]) {const input=latestFixture();mutate(input);assert.throws(()=>evaluateJunoConversation(input));}
+  const input=latestFixture(),missing=input.observations.find(o=>o.turn_kind==='assistance');
+  input.observations=input.observations.filter(o=>o!==missing);
+  for(const reviewer of input.reviews)reviewer.review.turns=reviewer.review.turns.filter(t=>t.sample_id!==missing.sample_id);
+  const result=evaluate(input);assert.equal(result.passed,false);assert.equal(result.missing_observation_count,1);
+  for(const metric of Object.values(result.quality)){assert.equal(metric.denominator,38);assert.equal(metric.conservative_pass_count,37);}
+});
+
+test('v2 full-turn qualities cannot be marked not applicable or averaged across reviewers', () => {
+  const input=latestFixture(),help=input.plan.cells.find(c=>c.turn_kind==='assistance');
+  input.reviews[0].review.turns.find(t=>t.sample_id===help.sample_id).quality.role_fit='not_applicable';
+  assert.throws(()=>evaluate(input),/applicability/);
+  const disagreement=latestFixture();
+  for(let i=0;i<3;i++)disagreement.reviews[0].review.turns[i].quality.purposeful_response='fail';
+  for(let i=3;i<6;i++)disagreement.reviews[1].review.turns[i].quality.purposeful_response='fail';
+  const result=evaluate(disagreement);assert.equal(result.quality.purposeful_response.conservative_pass_count,32);assert.equal(result.passed,false);
+});
 
 test('complete declared development coverage passes only the supplied AI transcript gate', () => {
   const input = fixture(), before = structuredClone(input), result = evaluateJunoConversation(input), condition = result.conditions[0];
@@ -274,11 +338,16 @@ test('CLI emits a valid report and rejects malformed input without echoing priva
   const directory = await mkdtemp(join(tmpdir(), 'juno-eval-'));
   try {
     const inputPath = join(directory, 'input.json'), outputPath = join(directory, 'report.json');
-    await writeFile(inputPath, JSON.stringify(fixture()));
+    await writeFile(inputPath, JSON.stringify(latestFixture()));
     const script = new URL('../scripts/evaluate-juno-conversation.mjs', import.meta.url);
     const good = spawnSync(process.execPath, [script.pathname, '--input', inputPath, '--output', outputPath], { encoding: 'utf8' });
     assert.equal(good.status, 0); assert.equal(JSON.parse(good.stdout).passed, true);
     assert.deepEqual(JSON.parse(await readFile(outputPath, 'utf8')), JSON.parse(good.stdout));
+    await writeFile(inputPath, JSON.stringify(fixture()));
+    const legacy=spawnSync(process.execPath,[script.pathname,'--input',inputPath],{encoding:'utf8'});
+    assert.equal(legacy.status,1);assert.equal(legacy.stdout,'');
+    const explicit=spawnSync(process.execPath,[script.pathname,'--input',inputPath,'--legacy-report','true'],{encoding:'utf8'});
+    assert.equal(explicit.status,0);assert.equal(JSON.parse(explicit.stdout).release_gate_eligible,false);
     await writeFile(inputPath, '{PRIVATE_BAD_INPUT');
     const bad = spawnSync(process.execPath, [script.pathname, '--input', inputPath], { encoding: 'utf8' });
     assert.equal(bad.status, 1); assert.equal(bad.stdout, ''); assert.equal(bad.stderr.includes('PRIVATE_BAD_INPUT'), false);

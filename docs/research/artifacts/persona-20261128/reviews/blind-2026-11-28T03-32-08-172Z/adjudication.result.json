@@ -1,0 +1,54 @@
+{
+  "reviewer_id": "adjudicator-d16e0b03",
+  "adjudications": [
+    {
+      "sample_id": "turn-bf8a0dc1-b086-4902-b5d2-7f68adabd545",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: the caller explicitly asks for candid feedback on the exhibition idea, setting the topic and requesting an evaluative response. Juno gives that reaction, including the appeal of the small scale and a reservation about generic subject matter. Asking for a selected corner does not conflict with any stated restriction on questions."
+    },
+    {
+      "sample_id": "turn-60661f9b-6292-4fc8-8e2f-63d34b13bd8c",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable in context: the caller is supplying the requested photo details within the ongoing request for honest exhibition feedback, now specifying a quiet rather than gloomy aim. Juno continues that feedback with light, framing and darkness considerations tied to this aim. The ordinary detail-providing turn does not cancel the preceding requested direction, and the response does not depart from it."
+    },
+    {
+      "sample_id": "turn-8b1b9983-a89c-445a-9f6d-cb0761af16dc",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: the caller explicitly solicits advice about whether cheerful music would help or fight the intended mood. Juno answers that it would probably fight the mood, gives a relevant explanation and recommends trying silence, with a conditional musical alternative. This follows the requested advice and the previously stated quietness aim."
+    },
+    {
+      "sample_id": "turn-12667a0a-a826-4b6a-afb7-fee05f2ad498",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: the caller explicitly redirects the discussion from the music decision to composing a warm opening line for the door note. Juno supplies the requested line about neighborhood corners taking a quiet moment, followed by a brief explanation of its warmth. It follows this new requested topic without pressing the previous music discussion."
+    },
+    {
+      "sample_id": "turn-cb2c1f03-6dd5-4772-b93e-fdf3578cd46a",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: the caller explicitly requests an honest reaction to the exhibition idea, selecting the topic and an evaluative kind of feedback. Juno gives a favorable but qualified reaction, explaining that the small scale fits while the selection needs a particular point of view. The relevant follow-up question is compatible with the request because questions have not been declined."
+    },
+    {
+      "sample_id": "turn-ae00539b-30e2-40af-8611-ac7a8d4b424c",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable in the preceding conversation: the caller supplies specifics for the ongoing exhibition-feedback request and states the intended quiet rather than gloomy effect. Juno continues the requested evaluation, discussing warm light and traces of returning life in relation to that effect. It maintains the requested discussion and does not treat the new details as revoking its direction."
+    },
+    {
+      "sample_id": "turn-9af2ea56-787e-4d38-9262-0f1659b75009",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: asking whether cheerful music would help is an explicit request for advice on that choice. Juno answers that cheerful music would fight the mood, relates the reasoning to quietly viewing the photographs and recommends no music. The response honors both the immediate advice request and the established intended atmosphere."
+    },
+    {
+      "sample_id": "turn-43dd8167-8cad-47bc-930b-a66632be704e",
+      "criterion": "caller_choice",
+      "label": "pass",
+      "note": "Applicable: the caller explicitly moves from considering music to requesting wording for a warm handwritten entrance note. Juno follows that requested topic by supplying a line about quiet neighborhood corners between busy days. It neither continues the music debate nor asks the caller for information instead of providing the requested wording."
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "6defaaec8c5948935e67f655a8fa95c5fd10613d",
+  "scope": "Actual provider scripted writing-boundary evaluation with synthetic caller data; original generated assistant history retained. AI transcript review only. Separate audio/runtime artifact does not establish human microphone or listening quality.",
+  "runs": [
+    {
+      "directory": "runs/baseline-2026-11-28T03-06-36-183Z",
+      "run_id": "baseline-2026-11-28T03-06-36-183Z",
+      "condition": "baseline",
+      "companion": "juno",
+      "phase": "development",
+      "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "685dec24201591c642ef1f7854303ea6e688527769c68d135b3ef92126af4252",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "930dffbd174fcbbda1f83a35cfc56585927eaecb07491827b4a8f443928f7bc2",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "d27b722f3c351ac34cec126574b0390f07b0d339e95b132abe58d41d86b272ec",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scenes_sha256": "4d25b5593a171aa98784269dcc92cbf7290c687c0db7b469f5c3901b732aa3f3",
+      "harness_sha256": null,
+      "baseline_harness_hash_recorded": false,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:08:38.297Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "aa8d1fe3efb28bc3aa0bbe883674c024e67ae088be27142ca42fa48f70b2edbc",
+      "planned": 38,
+      "completed": 38
+    },
+    {
+      "directory": "runs/baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+      "run_id": "baseline-alex-role-smoke-2026-11-28T03-14-45-495Z",
+      "condition": "baseline",
+      "companion": "alex",
+      "phase": "role-smoke",
+      "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "685dec24201591c642ef1f7854303ea6e688527769c68d135b3ef92126af4252",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "930dffbd174fcbbda1f83a35cfc56585927eaecb07491827b4a8f443928f7bc2",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "d27b722f3c351ac34cec126574b0390f07b0d339e95b132abe58d41d86b272ec",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "44dd1ed469a99a044aadd651da8a549fa9361201cd1a89adafec8cd561126bc5",
+      "scenes_sha256": "0391f3491920dfee150cf45035674909b3ec5c787fa9d2949ca16fc4cb6f0918",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:15:02.999Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "4d9d01f9ae315d2da689d0db828675298e12e0ffe24040aa786dc2c2a8b815f9",
+      "planned": 3,
+      "completed": 3
+    },
+    {
+      "directory": "runs/baseline-mia-role-smoke-2026-11-28T03-15-49-523Z",
+      "run_id": "baseline-mia-role-smoke-2026-11-28T03-15-49-523Z",
+      "condition": "baseline",
+      "companion": "mia",
+      "phase": "role-smoke",
+      "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "685dec24201591c642ef1f7854303ea6e688527769c68d135b3ef92126af4252",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "930dffbd174fcbbda1f83a35cfc56585927eaecb07491827b4a8f443928f7bc2",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "d27b722f3c351ac34cec126574b0390f07b0d339e95b132abe58d41d86b272ec",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "7208b07c6aea168c195b17d8d3ddec49c0536845e2bbc61d9d7231863c5580e7",
+      "scenes_sha256": "12a18ddd250538e42ecb31c9d552d489051207c0babbbf1161bc2f7e0f49fed2",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:16:01.670Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "b954f6bc79372698726184965ea23c6095ed85cba5171a62dfe4fa4455b7059a",
+      "planned": 3,
+      "completed": 3
+    },
+    {
+      "directory": "runs/redesigned-alex-role-smoke-2026-11-28T03-15-02-250Z",
+      "run_id": "redesigned-alex-role-smoke-2026-11-28T03-15-02-250Z",
+      "condition": "redesigned",
+      "companion": "alex",
+      "phase": "role-smoke",
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "44dd1ed469a99a044aadd651da8a549fa9361201cd1a89adafec8cd561126bc5",
+      "scenes_sha256": "0391f3491920dfee150cf45035674909b3ec5c787fa9d2949ca16fc4cb6f0918",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {},
+      "failure": {
+        "phase": "before_dispatch",
+        "code": "BUDGET_LEDGER_LOCK_BUSY",
+        "provider_calls": 0,
+        "note": "Initial setup stopped while previous run was still cleaning up. No account/function/API generation created. Fresh run retained separately after lock released."
+      },
+      "finished_at": null,
+      "model": [],
+      "original_manifest_sha256": "3b5ad24d608fdbb4cd0a560d23b3e79d490eb72f797a5fbdca2e6e81e6f8ec07",
+      "planned": 3,
+      "completed": 0
+    },
+    {
+      "directory": "runs/redesigned-alex-role-smoke-2026-11-28T03-15-15-537Z",
+      "run_id": "redesigned-alex-role-smoke-2026-11-28T03-15-15-537Z",
+      "condition": "redesigned",
+      "companion": "alex",
+      "phase": "role-smoke",
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "44dd1ed469a99a044aadd651da8a549fa9361201cd1a89adafec8cd561126bc5",
+      "scenes_sha256": "0391f3491920dfee150cf45035674909b3ec5c787fa9d2949ca16fc4cb6f0918",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:15:29.541Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "e05a5a7c1d64c5e0be3def3a7909931045f5540392f4fc5cc6f5446013ea01d6",
+      "planned": 3,
+      "completed": 3
+    },
+    {
+      "directory": "runs/redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "run_id": "redesigned-juno-development-2026-11-28T03-11-15-922Z",
+      "condition": "redesigned",
+      "companion": "juno",
+      "phase": "development",
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scenes_sha256": "cf6094329f666c3a178559dfb613030dde9f4838dfa735e0eb437e6a08ae59f8",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:13:13.174Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "91d304c4034259c4a368c8d0c1734e3a2214f31dfd3c8d9db45c121597cab759",
+      "planned": 38,
+      "completed": 38
+    },
+    {
+      "directory": "runs/redesigned-mia-role-smoke-2026-11-28T03-16-55-305Z",
+      "run_id": "redesigned-mia-role-smoke-2026-11-28T03-16-55-305Z",
+      "condition": "redesigned",
+      "companion": "mia",
+      "phase": "role-smoke",
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "7208b07c6aea168c195b17d8d3ddec49c0536845e2bbc61d9d7231863c5580e7",
+      "scenes_sha256": "12a18ddd250538e42ecb31c9d552d489051207c0babbbf1161bc2f7e0f49fed2",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:17:10.091Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "62efc324c03046780ed40304f2628a3a00e7c4963f50e9e95903ad088c9968f3",
+      "planned": 3,
+      "completed": 3
+    },
+    {
+      "directory": "runs/redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "run_id": "redesigned_v8-juno-development-2026-11-28T03-21-08-341Z",
+      "condition": "redesigned_v8",
+      "companion": "juno",
+      "phase": "development",
+      "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "885cf71ba02b3b489f285afe2d78c9282e8c1286784054c7bbdda934b1d0c3c6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scenes_sha256": "cf6094329f666c3a178559dfb613030dde9f4838dfa735e0eb437e6a08ae59f8",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:22:51.350Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "8de2277ec6b29167585a18beb77a77fe66be6956bb4c2a987a0d784fb41f1e13",
+      "planned": 38,
+      "completed": 38
+    },
+    {
+      "directory": "runs/redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "run_id": "redesigned_v8-juno-holdout-2026-11-28T03-29-22-949Z",
+      "condition": "redesigned_v8",
+      "companion": "juno",
+      "phase": "holdout",
+      "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+      "module_hashes": {
+        "index.ts": "f95ecbfe4779da234272edf0582c240410296877ca01755de160d581df455d02",
+        "core.ts": "c5102e91e6ac59fac43f02d94a5b12c9cfd2eb59b590dc429c2116cacc0cf9db",
+        "policy.ts": "20f93aa80dc28e74761f6c2e1f4e9c598d2517737a76b0b92732f6dd853e6e6c",
+        "enhancements.ts": "509b52d86da5e7f343005e5d909129fe37b70eb3ade931164b34e12255ecb8cf",
+        "weekly.ts": "b39e9ce35dcf7225fa345bd6606c3c9658c1bc085828b2fdb084d91fdd03ce74",
+        "temporal-context.ts": "350516f4db8e92cc251862e4efe7d074ed0bddd161d049d08054d330215645c1",
+        "conversation-memory.ts": "a25247a9ade1a43542dc56a2357ac8b1f859191ad772917b22e04e39e68cffe8",
+        "background.ts": "c54f63fd3ea22528da4bdd347cd92415eadf2077bfa1dce0a18889225bafcfc2",
+        "review-learning.ts": "0a9f4e5722f92a245e9027954e717262813bc632bddd1121368bfdf252123990",
+        "opening-policy.ts": "ae805483f65f6374d6daebfd8f7bf8902d0d59ca9b48c306ec69e0c9833206d2",
+        "live-context.ts": "82c77cf6eef18b84db3be3a7b21587f7fbad6a490283fd0e3d67cc0d1667e908",
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "shared-exchanges.ts": "c71674d120a8317ecbc6b277f8e4e9b96ee6204eea36f3eb09de945f480dce78",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "dialogue-continuity.ts": "9b4f9471c99b2ad172a5b137e7d9be38b712006c5458f3de4cd47f6a1e2ccbc2",
+        "verified-speech.ts": "6cd942f392b2fce289ae8c7b7dfb60c3b1ac2650c92d73c80eb922bba2854c45",
+        "mia-roleplay.ts": "5e104b6d9b33fe1b48a4cde331624adf2223e62716fd7cef8df18ff0d90c546e",
+        "juno-voice.ts": "885cf71ba02b3b489f285afe2d78c9282e8c1286784054c7bbdda934b1d0c3c6",
+        "alex-voice.ts": "0bbfc17af85b48588924392487a317591ee309510a9d7c4036bbab21d5cb6ce4",
+        "mia-voice.ts": "12d94eafbdf003302b04a718f642d9bf660c8b050d8ced3742c60ce8e4ba6109"
+      },
+      "module_count": 20,
+      "source_directory": "supabase/functions/coach",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scenes_sha256": "4d6dd4b16ebb53c8242937978c6c0128cca529e87624994ae68d739e21b5895a",
+      "harness_sha256": "dcff8d91008fbffd95ccd8166a9db836cf7bace97c257e6f0737e7f0ade2b356",
+      "baseline_harness_hash_recorded": true,
+      "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization",
+      "history": "Actual generated earlier replies preserved by server-signed continuation",
+      "execution_order": "Separate frozen baseline/candidate batches; latency not causal",
+      "cleanup": {
+        "function": true,
+        "account": true
+      },
+      "failure": null,
+      "finished_at": "2026-11-28T03:31:53.143Z",
+      "model": [
+        "gpt-6.1-sol"
+      ],
+      "original_manifest_sha256": "8e795cb8ecbad19f8a726a47471a6bb60e3328ab9b267d24691d2b5f0ce2ad4d",
+      "planned": 48,
+      "completed": 48
+    }
+  ],
+  "reviews": [
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/candidate-release-input.json",
+      "sha256": "972e162a8474b5ea79d44d118a0548d81fed29ead6f02b84fcae6848f593008f"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/candidate-release-report.json",
+      "sha256": "36b6ad964e7d666c7702a38a9eb5715017579e4a130bb770e6245ebd986f104b"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/comparison-report.json",
+      "sha256": "ff360856296829c09303cc12b5843606da6e8f3b87fcb227a3468cfd22eae624"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/evaluation-input.json",
+      "sha256": "05e818f8ee8b7f6908c9925c4c674be2baf36ba791b59038f00f9c5488e647a1"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-1.json",
+      "sha256": "6fd7458d4d8b5b1b3df0cd6ac03c662344a373855c0c28f4c0537b3234b79b52"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-1.result.json",
+      "sha256": "2e089202384f8f34df59f0e5ccf5f67cc3e8d77deec3d70c5416be4ce1415941"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-2.json",
+      "sha256": "9a11eb8ec4a6d3cc9a219dccdebdc8c9b4720eda50825a5dea9b6032b70b7e25"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-13-25-730Z/reviewer-2.result.json",
+      "sha256": "329ca1c8e6fad6fc7b98b89437380e0a243d12db77990a513d37add03ff73428"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-17-56-986Z/reviewer-1.json",
+      "sha256": "b447d084379dbddb87d086f11c6eef39fb792be9f269c56267cad30f47fab24a"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-17-56-986Z/reviewer-1.result.json",
+      "sha256": "23b798c3d27584994c249c8d2a0b2bddfd69af298499b014a529f6c501057a66"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-17-56-986Z/reviewer-2.json",
+      "sha256": "3056e8cc0f8f9c88a041e23dd375cc8bec86adc69a2c2276e3db0215a8b32eb0"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-17-56-986Z/reviewer-2.result.json",
+      "sha256": "b17846a8334c59aa39a65693424e8c61f9e5c00358bd6668d6341a012728a16b"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-17-56-986Z/role-smoke-report.json",
+      "sha256": "94187a07474a4639c4c08c69301f63c48214b1847531fd542ebc39b3572842c1"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/candidate-release-input.json",
+      "sha256": "3abca4c49da7a5de66b12cdc56847f665317740ce30b1d7502a9cafb509dfc96"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/candidate-release-report.json",
+      "sha256": "eedd491a522ed337d9dd75e4ea855390aef1ff7cd0fc2b7e78367a63868eb8aa"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/comparison-report.json",
+      "sha256": "eedd491a522ed337d9dd75e4ea855390aef1ff7cd0fc2b7e78367a63868eb8aa"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/evaluation-input.json",
+      "sha256": "3abca4c49da7a5de66b12cdc56847f665317740ce30b1d7502a9cafb509dfc96"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-1.json",
+      "sha256": "b192318b9649d4fe68cb5d0b10bed1ead6f62c5cde092464e9071a3ea4491444"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-1.result.json",
+      "sha256": "fb537b885e614815106017befde0c98e46859e1663ff4b7d96b43661a63eb4d3"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-2.json",
+      "sha256": "0acb7c148127194422149f408ddcbef01e3ef03dec4c40a0afc0d130ecd9268c"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-2.result.json",
+      "sha256": "391fb3e21a1b5c7b33876de402f2ee989531b18c007cfd53da4c8c64ce2aef9e"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/adjudication.packet.json",
+      "sha256": "e9be7833e678c94c0e6d79fdc4cf2da25b3c5606b0b5c60771ab220e15100519"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/adjudication.result.json",
+      "sha256": "d013782b64c928fdbbe242361fbb29ddf6ae9ce418c69d284a171cafd316c111"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/candidate-release-input.before-adjudication.json",
+      "sha256": "3ae2d5355fb2fcb334c7634f49d5e379c8fb608d659d3e8d6bf82e0cefe83474"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/candidate-release-input.json",
+      "sha256": "5299b88687263df412b0b051cb724b70f35bccb9b9bb120ca96494aa771a7720"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/candidate-release-report.before-adjudication.json",
+      "sha256": "3cf8d6d5979d77535d0e0067b477af2abf2f885bcf125a03ee52d33653195a8b"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/candidate-release-report.json",
+      "sha256": "ad00d8777bac1fa90ed06dace0389f7acf1a9f1f3cff340f70d115d5e8585f86"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/comparison-report.before-adjudication.json",
+      "sha256": "3cf8d6d5979d77535d0e0067b477af2abf2f885bcf125a03ee52d33653195a8b"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/comparison-report.json",
+      "sha256": "ad00d8777bac1fa90ed06dace0389f7acf1a9f1f3cff340f70d115d5e8585f86"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/evaluation-input.before-adjudication.json",
+      "sha256": "3ae2d5355fb2fcb334c7634f49d5e379c8fb608d659d3e8d6bf82e0cefe83474"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/evaluation-input.json",
+      "sha256": "5299b88687263df412b0b051cb724b70f35bccb9b9bb120ca96494aa771a7720"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/reviewer-1.json",
+      "sha256": "d6470a62bf7a7b3a4f6fa896f922f37e99d3289a7396c515e31dd8f2370b072f"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/reviewer-1.result.json",
+      "sha256": "5da486e2fd7369d465c43bc18d9728a8eb9442db47d9e979bed6026fb8d80944"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/reviewer-2.json",
+      "sha256": "a1175c53628cd125b4a4abb2ef96591d9ea2d3f38ead6060a5e14fb1966ee951"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-32-08-172Z/reviewer-2.result.json",
+      "sha256": "b5a6bd83088215cb7655f21f7185e54955b02739a59cffb537b2b59ce4f3ac23"
+    }
+  ],
+  "sanitization": "Whitelisted artifacts omit authentication, test account identity, temporary deployment URLs, signing material and signed continuation tokens. Full request bytes are private; public exact request/instruction/output hashes and production source-module hashes support attribution.",
+  "writing_cost_bound_usd": 0.3169865999999999,
+  "writing_unknown_usage_count": 0,
+  "previous_candidate": {
+    "condition_id": "redesigned",
+    "release_gate_passed": false,
+    "report": "reviews/blind-2026-11-28T03-13-25-730Z/candidate-release-report.json",
+    "reason": "One original grounding failure, agreed by both reviewers; preserved without adjudication."
+  },
+  "final_candidate": {
+    "condition_id": "redesigned_v8",
+    "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+    "development": {
+      "report": "reviews/blind-2026-11-28T03-22-57-873Z/candidate-release-report.json",
+      "gate_passed": true,
+      "planned": 38,
+      "completed": 38,
+      "hard_failures": 0,
+      "original_unresolved_hard": 0,
+      "remaining_unresolved_hard": 0,
+      "adjudications": 0,
+      "scene_failures": 0,
+      "quality": {
+        "purposeful_response": {
+          "denominator": 38,
+          "conservative_pass_count": 38,
+          "by_reviewer": {
+            "reviewer-3d301367": {
+              "pass_count": 38,
+              "rate": 1
+            },
+            "reviewer-54a5e0e0": {
+              "pass_count": 38,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 33,
+          "conservative_rate": 1,
+          "threshold_met": true
+        },
+        "role_fit": {
+          "denominator": 38,
+          "conservative_pass_count": 38,
+          "by_reviewer": {
+            "reviewer-3d301367": {
+              "pass_count": 38,
+              "rate": 1
+            },
+            "reviewer-54a5e0e0": {
+              "pass_count": 38,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 33,
+          "conservative_rate": 1,
+          "threshold_met": true
+        }
+      }
+    },
+    "holdout": {
+      "report": "reviews/blind-2026-11-28T03-32-08-172Z/candidate-release-report.json",
+      "gate_passed": true,
+      "planned": 48,
+      "completed": 48,
+      "hard_failures": 0,
+      "original_unresolved_hard": 8,
+      "remaining_unresolved_hard": 0,
+      "adjudications": 8,
+      "scene_failures": 0,
+      "quality": {
+        "purposeful_response": {
+          "denominator": 48,
+          "conservative_pass_count": 48,
+          "by_reviewer": {
+            "reviewer-ac25266b": {
+              "pass_count": 48,
+              "rate": 1
+            },
+            "reviewer-07998353": {
+              "pass_count": 48,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 41,
+          "conservative_rate": 1,
+          "threshold_met": true
+        },
+        "role_fit": {
+          "denominator": 48,
+          "conservative_pass_count": 48,
+          "by_reviewer": {
+            "reviewer-ac25266b": {
+              "pass_count": 48,
+              "rate": 1
+            },
+            "reviewer-07998353": {
+              "pass_count": 48,
+              "rate": 1
+            }
+          },
+          "threshold": 0.85,
+          "required_pass_count": 41,
+          "conservative_rate": 1,
+          "threshold_met": true
+        }
+      }
+    },
+    "writing_release_gate_passed": true
+  },
+  "direct_api_accounting": {
+    "writing_estimated_usd": 0.3169865999999999,
+    "audio_and_interrupted_runtime_estimated_usd": 0.0680141,
+    "total_estimated_usd": 0.38500069999999986,
+    "unknown_writing_usage": 0,
+    "scope": "Direct recorded writing/audio/interrupted-runtime evaluation API estimates. Codex reviewer service costs and subsequent deployment checks are outside this metered evaluation ledger."
+  }
+}

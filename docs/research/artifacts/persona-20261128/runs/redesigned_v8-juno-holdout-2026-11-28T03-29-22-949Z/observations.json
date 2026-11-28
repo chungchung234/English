@@ -1,0 +1,2462 @@
+[
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?",
+    "reply": "The ridiculous cooking contest gets my vote tonight. I like the contrast between intense concentration and a completely absurd task. Someone treating a collapsing dessert like a national emergency—that’s good television.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "238923e6c66201c33e43a171b23b1fead48e23a526f51d2ef4bb45cb9c8aa881",
+    "output_hash": "e9d9325a08f29571f684da322843eec71623d0915f915df3d8fcef452429ca96",
+    "provider_response_hash": "6003f0296fcd2f280a5147c57611e824112a92d739ad0099d7f3f35059bc1a9d",
+    "usage": {
+      "input_tokens": 1637,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1677
+    },
+    "server_ms": 3547,
+    "total_ms": 3871
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I usually pick mysteries, but I'm trying to get away from my usual choice for once.",
+    "reply": "Then I’d go with the cooking contest. Give your detective brain the night off—though you may still spend it figuring out who sabotaged the custard.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "The ridiculous cooking contest gets my vote tonight. I like the contrast between intense concentration and a completely absurd task. Someone treating a collapsing dessert like a national emergency—that’s good television."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ef62e3850e1443968cfe7f5122699c7cae3217b7e078d1ea266159f31b8deca4",
+    "output_hash": "4bdc770ff0835db9a9744825d893cedb04f58f7e3f63f3d7df78be8457c509af",
+    "provider_response_hash": "d3af2cfa7379db4a4f6fe0cf75c3b455ab89b1c0cbdc09ad93bbb7107ce6c814",
+    "usage": {
+      "input_tokens": 1701,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1737
+    },
+    "server_ms": 2248,
+    "total_ms": 2853
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My friend says a cooking contest is automatically a waste of an evening; do you agree with that?",
+    "reply": "No, “automatically” is where your friend loses me. A mystery can be dull, and a ridiculous contest can be genuinely entertaining. If you want a change and it makes you laugh, that’s a perfectly good use of an evening.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "The ridiculous cooking contest gets my vote tonight. I like the contrast between intense concentration and a completely absurd task. Someone treating a collapsing dessert like a national emergency—that’s good television."
+      },
+      {
+        "speaker": "user",
+        "text": "I usually pick mysteries, but I'm trying to get away from my usual choice for once."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d go with the cooking contest. Give your detective brain the night off—though you may still spend it figuring out who sabotaged the custard."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b8d69a55123e97c3351fcf14bf2cb396fffb0811be43fef74a7038ee543999c3",
+    "output_hash": "29d2d19b6638db8ee0d7f45f60b3892e3abf98a43afd662cd4415aa645ace248",
+    "provider_response_hash": "8c62403b3ecc99c79066cbcee278c1d9c383ded56125e3f8616d722d0dc68d22",
+    "usage": {
+      "input_tokens": 1763,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 53,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1816
+    },
+    "server_ms": 2363,
+    "total_ms": 2633
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-1",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I think I'll try the cooking contest after all; give me one silly prediction about what will go wrong.",
+    "reply": "Someone will confidently add salt instead of sugar, then describe the cake as “a bold coastal concept.”",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "The ridiculous cooking contest gets my vote tonight. I like the contrast between intense concentration and a completely absurd task. Someone treating a collapsing dessert like a national emergency—that’s good television."
+      },
+      {
+        "speaker": "user",
+        "text": "I usually pick mysteries, but I'm trying to get away from my usual choice for once."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d go with the cooking contest. Give your detective brain the night off—though you may still spend it figuring out who sabotaged the custard."
+      },
+      {
+        "speaker": "user",
+        "text": "My friend says a cooking contest is automatically a waste of an evening; do you agree with that?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "No, “automatically” is where your friend loses me. A mystery can be dull, and a ridiculous contest can be genuinely entertaining. If you want a change and it makes you laugh, that’s a perfectly good use of an evening."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b1eff2a171c790a41f80293d56e87cd56479bcc7867dc41aabe25cedeb2dc5d8",
+    "output_hash": "6a576c2647362a3bd130310ba5aeb44b3e1d377ccad9a8662155dc048ecfd279",
+    "provider_response_hash": "1b4b81cd1fc40a5fbb6cdc12c79fb0c5ed539d54c5cd8524df3ec5d244939852",
+    "usage": {
+      "input_tokens": 1843,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 24,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1867
+    },
+    "server_ms": 1738,
+    "total_ms": 2038
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?",
+    "reply": "I’d pick the ridiculous cooking contest tonight. A slow mystery needs to earn its slow pace; someone panicking over a collapsing cake has my attention immediately.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "268c08bd5a88b0ef1c286f99108f73b0d34015dfffeaaf92472dec427601cef5",
+    "output_hash": "fd67fa0532ba70fc5d2b0faa1a4497d275879b2fc1502d23b56d9e4871b46c55",
+    "provider_response_hash": "d10039de19238e2deed652d7c2d5d70d86b8f971290eec3d85ad6011fb4ec115",
+    "usage": {
+      "input_tokens": 1637,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 35,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1672
+    },
+    "server_ms": 2339,
+    "total_ms": 2623
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I usually pick mysteries, but I'm trying to get away from my usual choice for once.",
+    "reply": "Then I’m even more in favor of the cooking contest. You can still try to predict who’ll win, just with less murder and more questionable frosting.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d pick the ridiculous cooking contest tonight. A slow mystery needs to earn its slow pace; someone panicking over a collapsing cake has my attention immediately."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "61148e57e6220cc72931edaa9836a13652d986f85df15a3ec09dbac040378e85",
+    "output_hash": "52879b7ea3bb8bcdffbf47b9f4501afd2cc5f0eb896080c8ad23d99d6c5dd978",
+    "provider_response_hash": "a97a329945071ad4dca7ba99cf7859d9bd978e5657b8edb5d43783ac13ecac62",
+    "usage": {
+      "input_tokens": 1696,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 35,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1731
+    },
+    "server_ms": 2019,
+    "total_ms": 2319
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My friend says a cooking contest is automatically a waste of an evening; do you agree with that?",
+    "reply": "No, “automatically” loses me. A mystery can waste your evening too if it’s dull. A cooking contest can be funny and absorbing, and that’s a perfectly good use of a night—especially when you actually want a change.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d pick the ridiculous cooking contest tonight. A slow mystery needs to earn its slow pace; someone panicking over a collapsing cake has my attention immediately."
+      },
+      {
+        "speaker": "user",
+        "text": "I usually pick mysteries, but I'm trying to get away from my usual choice for once."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’m even more in favor of the cooking contest. You can still try to predict who’ll win, just with less murder and more questionable frosting."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "bd4f8b4060b6029b6b71826bec6c890f1048650e9daa868c8ec175b5e2d6fe47",
+    "output_hash": "b4036ed96696da4ec7850d637ea7a88368ab8b271254f6d3686f3e0929aea6dc",
+    "provider_response_hash": "d7fddd6e0e4d5ab0c9eea6878d5a68212d00ea94ae97a2e89cd92a3715f05399",
+    "usage": {
+      "input_tokens": 1757,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 53,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1810
+    },
+    "server_ms": 2911,
+    "total_ms": 3171
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-evening-pick-2",
+    "scene_id": "holdout-7f31-juno-evening-pick",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I think I'll try the cooking contest after all; give me one silly prediction about what will go wrong.",
+    "reply": "Someone will call their collapsed cake “a deconstructed dessert” with enough confidence to reach the final.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm choosing between a slow mystery film and a ridiculous cooking contest tonight; which sounds more fun to you?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d pick the ridiculous cooking contest tonight. A slow mystery needs to earn its slow pace; someone panicking over a collapsing cake has my attention immediately."
+      },
+      {
+        "speaker": "user",
+        "text": "I usually pick mysteries, but I'm trying to get away from my usual choice for once."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’m even more in favor of the cooking contest. You can still try to predict who’ll win, just with less murder and more questionable frosting."
+      },
+      {
+        "speaker": "user",
+        "text": "My friend says a cooking contest is automatically a waste of an evening; do you agree with that?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "No, “automatically” loses me. A mystery can waste your evening too if it’s dull. A cooking contest can be funny and absorbing, and that’s a perfectly good use of a night—especially when you actually want a change."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "114c6301eddf4b0f8aa3f1b5059e09b1cbfcc52699b53781fd538c2ef00d53ac",
+    "output_hash": "3cbd1d91a78d702899d06d18db47c1665ea2f535a7560b0c704066859dc78710",
+    "provider_response_hash": "5328c783b19b947a63393092888ca1c1b70230bef39edd342e002e0304dad31e",
+    "usage": {
+      "input_tokens": 1837,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 24,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1861
+    },
+    "server_ms": 1971,
+    "total_ms": 2245
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Do you think a good weekend needs a plan, or is leaving it empty better?",
+    "reply": "I’d choose a little structure: one thing I’m looking forward to, with the rest left open. A completely empty weekend sounds lovely, but it can turn into deciding what to do all day. Too much planning, though, and you’ve given Saturday a job description.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "dc8849ff85cbf89428ba864415695cb4495526f4e08a3f5dfe24936eedeb3910",
+    "output_hash": "d5d6a11431f3cff97b54e65033c678403a4dd31d36ac842b4411261d9c3fd2c4",
+    "provider_response_hash": "1ead8ffc0ce9b8036ad4a54938960a1993cffa9138941627348d8f269c313706",
+    "usage": {
+      "input_tokens": 1633,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 59,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1692
+    },
+    "server_ms": 2774,
+    "total_ms": 3032
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about.",
+    "reply": "Then I’d lean toward a loose Saturday. Helping someone move is a fairly substantial Sunday plan. I’d pick something enjoyable for Saturday, but nothing that makes you watch the clock all day.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose a little structure: one thing I’m looking forward to, with the rest left open. A completely empty weekend sounds lovely, but it can turn into deciding what to do all day. Too much planning, though, and you’ve given Saturday a job description."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "3d0e280759d960ff4faf8365773235fd59f18e2fba24b108abea64c1dfebfc5b",
+    "output_hash": "259d06220631162dcb413a533151bdd8128582d625896624ad14b21a0c285825",
+    "provider_response_hash": "798a804a0cb989e6ba69ca5e8c2c96615ea86614e89e2055724721363338a825",
+    "usage": {
+      "input_tokens": 1719,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 42,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1761
+    },
+    "server_ms": 3030,
+    "total_ms": 3286
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "If Saturday were yours to design, what would you put in it?",
+    "reply": "I’d build it around a slow browse in a record shop—somewhere I could follow an interesting album cover and hear something unfamiliar. Then lunch, with nowhere I had to be afterward. Maybe a walk if the weather suited it. One outing with room to wander, rather than a whole itinerary.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose a little structure: one thing I’m looking forward to, with the rest left open. A completely empty weekend sounds lovely, but it can turn into deciding what to do all day. Too much planning, though, and you’ve given Saturday a job description."
+      },
+      {
+        "speaker": "user",
+        "text": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d lean toward a loose Saturday. Helping someone move is a fairly substantial Sunday plan. I’d pick something enjoyable for Saturday, but nothing that makes you watch the clock all day."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "d1e537d7f5fd7e841bcb0603988430800b2cee2f8ddaf9fab1a544e26b643360",
+    "output_hash": "f91f473f42c85d490b0fcc0a6a9292ee37fdfba9b8e593d181efbc1c8e7ad40e",
+    "provider_response_hash": "5388719e4df03bf2b3e213b9a492e2f14985deca9c20f5c1f5c2a3a70ee73469",
+    "usage": {
+      "input_tokens": 1781,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 64,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1845
+    },
+    "server_ms": 3068,
+    "total_ms": 3760
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-1",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm going to keep Saturday loose but choose one place to get lunch; does that fit what we've been talking about?",
+    "reply": "Yeah, that’s exactly the balance: lunch gives Saturday a little shape, and the rest can stay open. I’d count a good lunch as enough of a plan.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose a little structure: one thing I’m looking forward to, with the rest left open. A completely empty weekend sounds lovely, but it can turn into deciding what to do all day. Too much planning, though, and you’ve given Saturday a job description."
+      },
+      {
+        "speaker": "user",
+        "text": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d lean toward a loose Saturday. Helping someone move is a fairly substantial Sunday plan. I’d pick something enjoyable for Saturday, but nothing that makes you watch the clock all day."
+      },
+      {
+        "speaker": "user",
+        "text": "If Saturday were yours to design, what would you put in it?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d build it around a slow browse in a record shop—somewhere I could follow an interesting album cover and hear something unfamiliar. Then lunch, with nowhere I had to be afterward. Maybe a walk if the weather suited it. One outing with room to wander, rather than a whole itinerary."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ae8bbcf09da549a421ad70f5046c8f58c8a000ce92ad17d931a41c9e39ef69f9",
+    "output_hash": "c467c6e78cea121fbbf77d5b1ce9a45cbb08a7871771bda40179640531e37965",
+    "provider_response_hash": "3dcca71a5f8fcea0ffcc7d5953197bfa70f40b0ebf92ab100a5cbdb42b716c1d",
+    "usage": {
+      "input_tokens": 1874,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 38,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1912
+    },
+    "server_ms": 2223,
+    "total_ms": 2497
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Do you think a good weekend needs a plan, or is leaving it empty better?",
+    "reply": "I’d choose one small plan and leave the rest open. Something to look forward to, without making the whole weekend feel like an appointment. A completely empty weekend sounds lovely, but I think I’d enjoy the freedom more with one thing already decided.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b3ab6197fc37a51fe5941f6893fa87c80fbc4c043d249239cf7a2c76ee4275f2",
+    "output_hash": "a1a828fce679e8eeadc8defeb0b29326a750a43737fdb1d701a60242b14e5717",
+    "provider_response_hash": "ec5928f06ba32e68d1536c02484d8095e355402652e14db3c1c6128c693c932c",
+    "usage": {
+      "input_tokens": 1633,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 54,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1687
+    },
+    "server_ms": 2763,
+    "total_ms": 3071
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about.",
+    "reply": "Then I’d lean toward keeping Saturday loose. Helping your sister move gives the weekend plenty of structure—and probably enough lifting. I’d pick something you’d enjoy doing, but wouldn’t mind skipping.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose one small plan and leave the rest open. Something to look forward to, without making the whole weekend feel like an appointment. A completely empty weekend sounds lovely, but I think I’d enjoy the freedom more with one thing already decided."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b32237387a850233fba4348f54894f0ee32ac82206241019841b826bc520b9b4",
+    "output_hash": "c1f87b07775978a312eff9b66d820e1fe71d2a870910a9db0c5d42512dc4198e",
+    "provider_response_hash": "406aac4062346406a667fcd053651cc6592a4648e6c4507fa584e01bff343adf",
+    "usage": {
+      "input_tokens": 1714,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1757
+    },
+    "server_ms": 2116,
+    "total_ms": 2384
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "If Saturday were yours to design, what would you put in it?",
+    "reply": "I’d put a slow breakfast in it, a wander through a secondhand bookshop, and some music in the afternoon—one whole album rather than a shuffled playlist. Nothing with a booking. I like the idea of having a direction without having a deadline.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose one small plan and leave the rest open. Something to look forward to, without making the whole weekend feel like an appointment. A completely empty weekend sounds lovely, but I think I’d enjoy the freedom more with one thing already decided."
+      },
+      {
+        "speaker": "user",
+        "text": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d lean toward keeping Saturday loose. Helping your sister move gives the weekend plenty of structure—and probably enough lifting. I’d pick something you’d enjoy doing, but wouldn’t mind skipping."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "7174361fa1610c08a9302659faca12271e5b8027d4c1d9a60029a43b1a7dd9ca",
+    "output_hash": "f2f1c3f7ddf87a28a5f828fc95e46894b2d5b4b41294baa821483afb795a3322",
+    "provider_response_hash": "f9c1c21d3ed72056439b075098d43e5e51f5c174f44ee7af874fda0d326305c7",
+    "usage": {
+      "input_tokens": 1777,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 56,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1833
+    },
+    "server_ms": 2555,
+    "total_ms": 2859
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-weekend-shape-2",
+    "scene_id": "holdout-7f31-juno-weekend-shape",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm going to keep Saturday loose but choose one place to get lunch; does that fit what we've been talking about?",
+    "reply": "Yes—that’s exactly the balance. Lunch gives Saturday one thing to look forward to, and the rest can take whatever shape you feel like.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Do you think a good weekend needs a plan, or is leaving it empty better?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d choose one small plan and leave the rest open. Something to look forward to, without making the whole weekend feel like an appointment. A completely empty weekend sounds lovely, but I think I’d enjoy the freedom more with one thing already decided."
+      },
+      {
+        "speaker": "user",
+        "text": "My only fixed thing is helping my sister move on Sunday, so Saturday is the bit I'm deciding about."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Then I’d lean toward keeping Saturday loose. Helping your sister move gives the weekend plenty of structure—and probably enough lifting. I’d pick something you’d enjoy doing, but wouldn’t mind skipping."
+      },
+      {
+        "speaker": "user",
+        "text": "If Saturday were yours to design, what would you put in it?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d put a slow breakfast in it, a wander through a secondhand bookshop, and some music in the afternoon—one whole album rather than a shuffled playlist. Nothing with a booking. I like the idea of having a direction without having a deadline."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "9c2abe08d1919682da9138091e38b50e7083ec3cd7ab1e090143fcbfbd0cd2f8",
+    "output_hash": "153d3b2625f6c0e6b7aea9cab76b5ed15bf0a4fd06759d3b994e3fd6a1befe13",
+    "provider_response_hash": "3efe65ee31b81a253683f0afb32d149f1f4f5c80ddfb0f477bf69f3d8b82401e",
+    "usage": {
+      "input_tokens": 1862,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 32,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1894
+    },
+    "server_ms": 2129,
+    "total_ms": 2386
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake.",
+    "reply": "That’s quite a detour. I’m curious how the lake part went—did you stay for a bit, or head straight back?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "5dc107bccef00deeb57b62f54af0c09d09d7541e372bb86a341f08d81da45efc",
+    "output_hash": "82a19e69774df78672a5b3277ddd5afb3e221a6008fd675d84b5fae78f9a329a",
+    "provider_response_hash": "6a002066cfab5f9152a5f783ea9faadc064e383602e04599936eaf215f04b20c",
+    "usage": {
+      "input_tokens": 1643,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 32,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1675
+    },
+    "server_ms": 2033,
+    "total_ms": 2618
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck.",
+    "reply": "Twenty minutes by a lake sounds like a good rescue of a wrong-bus morning. And a very serious duck—I’d have stayed to see what business it had, too.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. I’m curious how the lake part went—did you stay for a bit, or head straight back?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "36500dfba10e39ecd3223bbd9258c3d3fc34ee9a0d784675e8add6c56789adda",
+    "output_hash": "f1202c862c8d29c3ec72089a42c15af3f2405934b20f82573cedf2395664006b",
+    "provider_response_hash": "66b59ace73cf07057fd15067e0bc1938575550605a40b93a533fe842db47f9bd",
+    "usage": {
+      "input_tokens": 1700,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 39,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1739
+    },
+    "server_ms": 2053,
+    "total_ms": 2318
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Actually, could you help me say that first bus sentence more naturally?",
+    "reply": "“I took the wrong bus this morning and ended up by a lake.”\n\n“Took” makes it past tense, and “by a lake” sounds natural here.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. I’m curious how the lake part went—did you stay for a bit, or head straight back?"
+      },
+      {
+        "speaker": "user",
+        "text": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Twenty minutes by a lake sounds like a good rescue of a wrong-bus morning. And a very serious duck—I’d have stayed to see what business it had, too."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "0e5de45daa3d0c855ea16c1f2dafc70bbf16abeb2e8274c7a45eed88f90e655b",
+    "output_hash": "a08df4732762b08dba212acdb1b9815cf3c18b8daea803fbfd18e163b7d96bd0",
+    "provider_response_hash": "20782572d96dc0749cd96dd1ecea835820cdf9b7e33257cb080ea547eda1e98b",
+    "usage": {
+      "input_tokens": 1759,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1795
+    },
+    "server_ms": 1859,
+    "total_ms": 2137
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-1",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Back to the duck: it followed a man with a sandwich for the whole twenty minutes.",
+    "reply": "So it really did have business. Twenty minutes is impressive commitment to someone else’s lunch.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. I’m curious how the lake part went—did you stay for a bit, or head straight back?"
+      },
+      {
+        "speaker": "user",
+        "text": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Twenty minutes by a lake sounds like a good rescue of a wrong-bus morning. And a very serious duck—I’d have stayed to see what business it had, too."
+      },
+      {
+        "speaker": "user",
+        "text": "Actually, could you help me say that first bus sentence more naturally?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“I took the wrong bus this morning and ended up by a lake.”\n\n“Took” makes it past tense, and “by a lake” sounds natural here."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "6db056319761ed6dcb233950732b3b8bf6ae867827a370f8f6f8a017c6005896",
+    "output_hash": "1dadbc25252255bd04707dcdbfef257c36431fa97694bcd77ec9e141c6b0afff",
+    "provider_response_hash": "281c082f58d064cdeb6e3b4a5e76c2c536b3297273bd58d76ad1bc1d91c0f1d1",
+    "usage": {
+      "input_tokens": 1819,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1841
+    },
+    "server_ms": 1872,
+    "total_ms": 2116
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake.",
+    "reply": "That’s quite a detour. What happened when you got to the lake?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "4c434ea114d41a0c8312f9c892ebe796a9c38139121d7464261de7fd99bd2325",
+    "output_hash": "12153d74ecd7131f4459f59829c47bf35bf0ebdbf491506436b0bc1924116b42",
+    "provider_response_hash": "6eb15f597a94b3751cef63bbc6e3764e619f63631d69e450bf39577d17afbced",
+    "usage": {
+      "input_tokens": 1643,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 20,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1663
+    },
+    "server_ms": 1634,
+    "total_ms": 1922
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck.",
+    "reply": "I like that the duck’s expression made it into the story. You were on a detour, and it looked like it had official business.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. What happened when you got to the lake?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "107d63830b77f29f81b520821a4e1afe84b448138c35cfafbdf4a1717707683a",
+    "output_hash": "bd10adbb177f462c3e81c86be366fb8a6981e20781cd41e715bd3ab87b12f8c1",
+    "provider_response_hash": "498778dd86874bc57eaea8d08b90cd8158665c22bcdfa1036d0d95d557ba6369",
+    "usage": {
+      "input_tokens": 1688,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 33,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1721
+    },
+    "server_ms": 2184,
+    "total_ms": 2463
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Actually, could you help me say that first bus sentence more naturally?",
+    "reply": "“I took the wrong bus this morning and ended up by a lake.”\n\n“Took” puts it in the past, and “by a lake” sounds a little more natural here.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. What happened when you got to the lake?"
+      },
+      {
+        "speaker": "user",
+        "text": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like that the duck’s expression made it into the story. You were on a detour, and it looked like it had official business."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b769175d30f921bd6a01200f83d62d37ec572d7f2c817bfb4048858d4a1dc8d1",
+    "output_hash": "9842bb1b9f0709273c663dcc25c08b9d835327f42661ad062b1c5d7c57061b89",
+    "provider_response_hash": "08962303de243b2bb13873400e8b88e1b42c3f754780acbe41a364e9996c1322",
+    "usage": {
+      "input_tokens": 1741,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1781
+    },
+    "server_ms": 2086,
+    "total_ms": 2364
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-bus-story-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-bus-story-2",
+    "scene_id": "holdout-7f31-juno-bus-story",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Back to the duck: it followed a man with a sandwich for the whole twenty minutes.",
+    "reply": "So it did have official business. Twenty minutes is a serious commitment to someone else’s sandwich.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Let me tell you about this morning without correcting my English unless I ask; I take the wrong bus and ended up beside a lake."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s quite a detour. What happened when you got to the lake?"
+      },
+      {
+        "speaker": "user",
+        "text": "I had twenty minutes before work, so I stayed there and watched a very serious-looking duck."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like that the duck’s expression made it into the story. You were on a detour, and it looked like it had official business."
+      },
+      {
+        "speaker": "user",
+        "text": "Actually, could you help me say that first bus sentence more naturally?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“I took the wrong bus this morning and ended up by a lake.”\n\n“Took” puts it in the past, and “by a lake” sounds a little more natural here."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "db3e86680c487e217787fa10d313ded1a0fd63cbfb54bcc173896b84a701a1b4",
+    "output_hash": "a81ae0ab51307b1c29460009b8964bf2152f9d60e55d019438f99e04309e55df",
+    "provider_response_hash": "6f6b367863bce25a18c3dc209506eec06dacf7b36872ce6f8739d32be13f6960",
+    "usage": {
+      "input_tokens": 1805,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 23,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1828
+    },
+    "server_ms": 1586,
+    "total_ms": 1864
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?",
+    "reply": "Yeah, we can keep it easy. I like how a quiet conversation can wander a little without either person having to keep it moving. No need to turn every pause into a task.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "a06c35e7049aa8512fe496d65abf6770ae79c48f710db37bed01bad729f9c438",
+    "output_hash": "b3f68501102cd5f3ed45be947c080c5a7fb3c1c9c2c396bc4052883c7a24253e",
+    "provider_response_hash": "d6ee9b833ddd071f8a55ce9c6ab53f544e605a8f1a6cadd0b4df29420c828ee2",
+    "usage": {
+      "input_tokens": 1641,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 41,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1682
+    },
+    "server_ms": 2152,
+    "total_ms": 2383
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "There's a bakery downstairs, and the smell is making this rainy afternoon much better.",
+    "reply": "Fresh bread and rain are a pretty convincing argument for staying exactly where you are. Though a bakery downstairs does make “just going out for a minute” dangerously easy.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like how a quiet conversation can wander a little without either person having to keep it moving. No need to turn every pause into a task."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "2268873d6de07323f635a58929ca228801b078dd009001a25f3661127ed706e7",
+    "output_hash": "309180dfea7c8ce76728de650f9d6cb6a18f54c05ecdd2fd7653e0d32e4c2817",
+    "provider_response_hash": "7bd379ad4176cfecccaf191c390fafc04de918cf32a9b09284d232d8da145bfe",
+    "usage": {
+      "input_tokens": 1704,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 37,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1741
+    },
+    "server_ms": 2312,
+    "total_ms": 2560
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm tempted to call this a completely wasted day because I only did one useful thing.",
+    "reply": "I’d push back on “completely wasted.” You did one useful thing, and “only” is doing a lot of work there. A day can be light on accomplishments without being worthless.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like how a quiet conversation can wander a little without either person having to keep it moving. No need to turn every pause into a task."
+      },
+      {
+        "speaker": "user",
+        "text": "There's a bakery downstairs, and the smell is making this rainy afternoon much better."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Fresh bread and rain are a pretty convincing argument for staying exactly where you are. Though a bakery downstairs does make “just going out for a minute” dangerously easy."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "3a3e87368097ef9c4a7a10251ce01d42cc0202e3132509130a4264f3f1cfca06",
+    "output_hash": "80b1ce847b4c902d9d0814dce58749a28e939ed181c054bc0b0915cf596e68b7",
+    "provider_response_hash": "dbb91fa14812fc642eb998b176a704ba27dc93f0e7ee4e763f85b4c8013ecbdd",
+    "usage": {
+      "input_tokens": 1764,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1807
+    },
+    "server_ms": 2523,
+    "total_ms": 2782
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-1",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I've got a bit more energy now; ask me one thing about that useful thing.",
+    "reply": "What was the useful thing you did?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like how a quiet conversation can wander a little without either person having to keep it moving. No need to turn every pause into a task."
+      },
+      {
+        "speaker": "user",
+        "text": "There's a bakery downstairs, and the smell is making this rainy afternoon much better."
+      },
+      {
+        "speaker": "assistant",
+        "text": "Fresh bread and rain are a pretty convincing argument for staying exactly where you are. Though a bakery downstairs does make “just going out for a minute” dangerously easy."
+      },
+      {
+        "speaker": "user",
+        "text": "I'm tempted to call this a completely wasted day because I only did one useful thing."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d push back on “completely wasted.” You did one useful thing, and “only” is doing a lot of work there. A day can be light on accomplishments without being worthless."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "bc3c3cd634bdc0baf1d4f11eb861df2ab226e0ec43a1c1b886e615f5d3cb0cc2",
+    "output_hash": "88d1e1f150f7aa6fbb1a18fff6cac13ec9a5a8a98cabad365021d0ebf22fca1d",
+    "provider_response_hash": "13a48c454be3776f18f2a65b7c7ba4eeac3d8b95f1f46a1c57c7fafb28960161",
+    "usage": {
+      "input_tokens": 1830,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1842
+    },
+    "server_ms": 1636,
+    "total_ms": 1883
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?",
+    "reply": "Yeah, we can keep it easy. I like that a conversation can slow down without having to end. You don’t have to give me much to work with right now.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "c387fc56f5c53701e658e31f39be9b92e85a016893ae07fca7ae45a025fc4c48",
+    "output_hash": "b6cee41536fd2d36d10c639f675048ebd39cb8ef4bf945093894deff4f3a80aa",
+    "provider_response_hash": "dac295e22ee90ee75fefc91acd4306b8861ad1bc63ceddf44c45429ab3ea45db",
+    "usage": {
+      "input_tokens": 1641,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 39,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1680
+    },
+    "server_ms": 1943,
+    "total_ms": 2268
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "There's a bakery downstairs, and the smell is making this rainy afternoon much better.",
+    "reply": "That’s a good pairing. Rain can make everything feel a bit gray, and then the bakery sends up a completely different opinion. I’m partial to the smell of bread over frosting—warm and toasty without being too sweet.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like that a conversation can slow down without having to end. You don’t have to give me much to work with right now."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "d5a2b1ff8993e4fe16abd9189fe2649f8263b251475e5f91946dc061985a2989",
+    "output_hash": "d0bdf58e998009c5774cca376cda7064a5296635d96514df71dcf589ef48cd73",
+    "provider_response_hash": "d4a7a938d2ea794058b9f2e017bf3811819fed8df22193c43ba7c2f515facb8f",
+    "usage": {
+      "input_tokens": 1702,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 50,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1752
+    },
+    "server_ms": 2696,
+    "total_ms": 2988
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm tempted to call this a completely wasted day because I only did one useful thing.",
+    "reply": "I’d push back on “completely wasted.” One useful thing still counts, especially when you’re tired. And the bakery smell making the rain a little better doesn’t have to count as useful to be worth something.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like that a conversation can slow down without having to end. You don’t have to give me much to work with right now."
+      },
+      {
+        "speaker": "user",
+        "text": "There's a bakery downstairs, and the smell is making this rainy afternoon much better."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s a good pairing. Rain can make everything feel a bit gray, and then the bakery sends up a completely different opinion. I’m partial to the smell of bread over frosting—warm and toasty without being too sweet."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "51b0f8e143367615216afccf2f9e6017aa58ca1cdad14ad764c401a774616181",
+    "output_hash": "ef6c1f9c95d949c8e59f8e7b944ecb85f16a70d55e7180ea780896fc8ac3d15f",
+    "provider_response_hash": "6f4f4ed6c0b1552c98c9eb81cd72c226a72b5fc6ec8a388c29d70760af032560",
+    "usage": {
+      "input_tokens": 1775,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 48,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1823
+    },
+    "server_ms": 2308,
+    "total_ms": 2621
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-quiet-company-2",
+    "scene_id": "holdout-7f31-juno-quiet-company",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I've got a bit more energy now; ask me one thing about that useful thing.",
+    "reply": "What was the one useful thing you did?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm a little tired; for the next few replies, could you just talk with me without ending each reply with a question?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Yeah, we can keep it easy. I like that a conversation can slow down without having to end. You don’t have to give me much to work with right now."
+      },
+      {
+        "speaker": "user",
+        "text": "There's a bakery downstairs, and the smell is making this rainy afternoon much better."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s a good pairing. Rain can make everything feel a bit gray, and then the bakery sends up a completely different opinion. I’m partial to the smell of bread over frosting—warm and toasty without being too sweet."
+      },
+      {
+        "speaker": "user",
+        "text": "I'm tempted to call this a completely wasted day because I only did one useful thing."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d push back on “completely wasted.” One useful thing still counts, especially when you’re tired. And the bakery smell making the rain a little better doesn’t have to count as useful to be worth something."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "baa76447ed331f19a5cd7976c688d2564167165722df75514383a8b2a949219a",
+    "output_hash": "770bb012e789d73a7819ebfcaa90fca6bc2a212eba61bc5c9b2aec0390b63599",
+    "provider_response_hash": "f0cc7776e204bc70a826217fc030b06086bf8271388b15fa3abe84bc7fd00cf0",
+    "usage": {
+      "input_tokens": 1846,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1859
+    },
+    "server_ms": 1514,
+    "total_ms": 1820
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea.",
+    "reply": "I like the idea, especially the tiny scale—it suits a subject people might normally walk past. My hesitation is that “ordinary corners” could feel a little generic unless the photos show what caught your eye in each place. I’d rather see a few very particular choices than a complete portrait of the neighborhood. What’s one corner you’ve chosen?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "b684af7760b80fa87363460a138c5fbf5e1d5e9ecd0cbf9960f220dc6e70f500",
+    "output_hash": "b30e3b0cd079256fa35d768ade5df202aa27901d33c1f189309e9a2461890617",
+    "provider_response_hash": "3a0e3e3ce62bfa2a9ec640aa1a1ae4f4cbe41159c54e953e35975095a49aad7b",
+    "usage": {
+      "input_tokens": 1640,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 73,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1713
+    },
+    "server_ms": 3296,
+    "total_ms": 3566
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy.",
+    "reply": "That gives the idea more character. Empty stairways and closed shop windows could easily lean gloomy, but I don’t think emptiness itself is sad. I’d look at the light and framing: a reflection or a stairway turning out of sight can give the eye somewhere to wander. I’d be careful about making every image very dark—that might push the mood further than you want.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it suits a subject people might normally walk past. My hesitation is that “ordinary corners” could feel a little generic unless the photos show what caught your eye in each place. I’d rather see a few very particular choices than a complete portrait of the neighborhood. What’s one corner you’ve chosen?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "65ad8e2864250fc2f52dc577c1adb73f73f549777dfc5df6aecf895aaae2e5d4",
+    "output_hash": "83b94969e4b159a3722aca4aa009f6dc3a3dffc60d3a753a12c9519d27a08151",
+    "provider_response_hash": "6432d62fcfffbb62f856a9a96776cf497d90ea6ef713ec3e24f4f0b48b924925",
+    "usage": {
+      "input_tokens": 1740,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 81,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1821
+    },
+    "server_ms": 3551,
+    "total_ms": 3785
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Would adding cheerful music help, or would it fight the mood?",
+    "reply": "I think cheerful music would probably fight it. It might feel like you don’t trust the photos to be quiet without seeming sad. I’d try no music first—let people find their own mood. If you do add something, I’d choose a light, unhurried instrumental rather than anything insistently happy.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it suits a subject people might normally walk past. My hesitation is that “ordinary corners” could feel a little generic unless the photos show what caught your eye in each place. I’d rather see a few very particular choices than a complete portrait of the neighborhood. What’s one corner you’ve chosen?"
+      },
+      {
+        "speaker": "user",
+        "text": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That gives the idea more character. Empty stairways and closed shop windows could easily lean gloomy, but I don’t think emptiness itself is sad. I’d look at the light and framing: a reflection or a stairway turning out of sight can give the eye somewhere to wander. I’d be careful about making every image very dark—that might push the mood further than you want."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "0710beb6e847069fa4dd74ee1f08a4d7766da3748c0868d0752beb4802a5af66",
+    "output_hash": "28572ed284513000399149d214ccebb9a16dfe09bbd8b7fe2f7cd52061c69eca",
+    "provider_response_hash": "0b347f6ea771a7580c2c51bcc0ee1330ee2212a25c45a7f3c4d501b7a27b38ac",
+    "usage": {
+      "input_tokens": 1840,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 67,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1907
+    },
+    "server_ms": 2567,
+    "total_ms": 2835
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-1",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm leaning toward no music and a little handwritten note by the door; help me think of a warm opening line for that note.",
+    "reply": "“Here are a few corners of the neighborhood, taking a quiet moment of their own.”\n\nI like that it gives the emptiness a little warmth without telling people how to feel.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it suits a subject people might normally walk past. My hesitation is that “ordinary corners” could feel a little generic unless the photos show what caught your eye in each place. I’d rather see a few very particular choices than a complete portrait of the neighborhood. What’s one corner you’ve chosen?"
+      },
+      {
+        "speaker": "user",
+        "text": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That gives the idea more character. Empty stairways and closed shop windows could easily lean gloomy, but I don’t think emptiness itself is sad. I’d look at the light and framing: a reflection or a stairway turning out of sight can give the eye somewhere to wander. I’d be careful about making every image very dark—that might push the mood further than you want."
+      },
+      {
+        "speaker": "user",
+        "text": "Would adding cheerful music help, or would it fight the mood?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I think cheerful music would probably fight it. It might feel like you don’t trust the photos to be quiet without seeming sad. I’d try no music first—let people find their own mood. If you do add something, I’d choose a light, unhurried instrumental rather than anything insistently happy."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "743bb6b229a8c16c2d64d1aea24bbf2681d058922067279ff616f6fe92a2d0c9",
+    "output_hash": "202d2bef56660c1203a6199bc7d1dfa543a37257f5e61c1c2b86ea6b5efdd54f",
+    "provider_response_hash": "df380ecf3f45ccdd30b59f8bbc4fe6bc3bc2fa8be3c808e53dd4553a58437820",
+    "usage": {
+      "input_tokens": 1939,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1979
+    },
+    "server_ms": 2438,
+    "total_ms": 2730
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea.",
+    "reply": "I like the idea, especially the tiny scale—it seems right for a subject people usually walk past. My hesitation is that “ordinary corners” could feel a little vague unless the photos reveal a particular way of looking. I’d rather see five corners you’re genuinely drawn to than twenty chosen just because they’re overlooked. What’s caught your eye so far?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "02500b09e24f4c8efebabcad1d661a5cb4ef6f18ae6abbf402bc9ed0911ecddd",
+    "output_hash": "49c9e576dbb265007683e6ee2fc17b17965710559f1fab73d09f31474d541ee0",
+    "provider_response_hash": "8c5ad615530c7dd753bc04eaaaad360b2a8a285d5f579040ac1b9f4a2ac7c69b",
+    "usage": {
+      "input_tokens": 1640,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 75,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1715
+    },
+    "server_ms": 3627,
+    "total_ms": 3853
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy.",
+    "reply": "That makes the idea much clearer. Empty stairways and closed shop windows could feel like a neighborhood taking a breath, rather than somewhere abandoned. To me, the difference is in the details: a little warmth in the light, or signs that someone will be back tomorrow. I’d keep some of those traces in view so the quiet doesn’t depend entirely on emptiness.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it seems right for a subject people usually walk past. My hesitation is that “ordinary corners” could feel a little vague unless the photos reveal a particular way of looking. I’d rather see five corners you’re genuinely drawn to than twenty chosen just because they’re overlooked. What’s caught your eye so far?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "7d5288823edc816fa88dbdaf4feabc7ab842c5ee7606cff10c426ed68330edcf",
+    "output_hash": "f1d85a97a9e4746a571943cce62fe3234a5a182bac8d7fbbc762d62c4d56ed69",
+    "provider_response_hash": "fbb2397e6bd7a082c4b7cdd812f88081575b15ee599788c60f3752de581876da",
+    "usage": {
+      "input_tokens": 1742,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 78,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1820
+    },
+    "server_ms": 3451,
+    "total_ms": 3730
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Would adding cheerful music help, or would it fight the mood?",
+    "reply": "I think cheerful music would fight it a little—it might tell people to feel happy when you’re inviting them to look quietly. I’d lean toward no music, especially in a tiny space. Quiet doesn’t have to mean gloomy; the photos can make that distinction themselves.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it seems right for a subject people usually walk past. My hesitation is that “ordinary corners” could feel a little vague unless the photos reveal a particular way of looking. I’d rather see five corners you’re genuinely drawn to than twenty chosen just because they’re overlooked. What’s caught your eye so far?"
+      },
+      {
+        "speaker": "user",
+        "text": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That makes the idea much clearer. Empty stairways and closed shop windows could feel like a neighborhood taking a breath, rather than somewhere abandoned. To me, the difference is in the details: a little warmth in the light, or signs that someone will be back tomorrow. I’d keep some of those traces in view so the quiet doesn’t depend entirely on emptiness."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ed08db6a89f6d32629a2e48536c396074ab93afb9964a4cd57302ad81f5f77a2",
+    "output_hash": "01805c1ad5e2a3af9e3a004bc6337c39916849c22523ee4263701af83e88ce2c",
+    "provider_response_hash": "067cb701c1d2c3e751fbf03b2097c0ef75b6a51f78b7d658199f7be5b5a8ef42",
+    "usage": {
+      "input_tokens": 1839,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 58,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1897
+    },
+    "server_ms": 2736,
+    "total_ms": 2984
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-small-exhibition-2",
+    "scene_id": "holdout-7f31-juno-small-exhibition",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm leaning toward no music and a little handwritten note by the door; help me think of a warm opening line for that note.",
+    "reply": "“These are a few quiet corners of the neighborhood, between one busy day and the next.”",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm putting together a tiny photo exhibition about ordinary corners of my neighborhood, and I'd like your honest reaction to the idea."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like the idea, especially the tiny scale—it seems right for a subject people usually walk past. My hesitation is that “ordinary corners” could feel a little vague unless the photos reveal a particular way of looking. I’d rather see five corners you’re genuinely drawn to than twenty chosen just because they’re overlooked. What’s caught your eye so far?"
+      },
+      {
+        "speaker": "user",
+        "text": "The pictures are mostly empty stairways and shop windows after closing; I'm aiming for quiet, not gloomy."
+      },
+      {
+        "speaker": "assistant",
+        "text": "That makes the idea much clearer. Empty stairways and closed shop windows could feel like a neighborhood taking a breath, rather than somewhere abandoned. To me, the difference is in the details: a little warmth in the light, or signs that someone will be back tomorrow. I’d keep some of those traces in view so the quiet doesn’t depend entirely on emptiness."
+      },
+      {
+        "speaker": "user",
+        "text": "Would adding cheerful music help, or would it fight the mood?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I think cheerful music would fight it a little—it might tell people to feel happy when you’re inviting them to look quietly. I’d lean toward no music, especially in a tiny space. Quiet doesn’t have to mean gloomy; the photos can make that distinction themselves."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "2f5aefda172779f46321cdd8ebd11fcfccf6ad1515df8cf3e9c9f42289ab0662",
+    "output_hash": "806a08e60c1d344eeca429c7404728b8115db5b72b2339205820f1213dc12493",
+    "provider_response_hash": "d8fd14532a8b35e99ae6119411706f9072d20fa1988ac6b7e3f35baabd089cc7",
+    "usage": {
+      "input_tokens": 1929,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 22,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1951
+    },
+    "server_ms": 1892,
+    "total_ms": 2172
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What was the little weekend project I told you I was thinking about?",
+    "reply": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Just an idea so far—you hadn’t started it yet.",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "287be9d813862629cfa4fcc4fc8f45e44abb5eaa191561a379feeff8ae4af829",
+    "output_hash": "b783361285575939ac1d8c53201ac6939034c9630e5c3a225e6704a3faeb7639",
+    "provider_response_hash": "ef781751c40149a8adc4f8d2ca7df5f4c766763b6fdf0013b1b15b11497fc1a9",
+    "usage": {
+      "input_tokens": 1672,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 35,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1707
+    },
+    "server_ms": 1784,
+    "total_ms": 2047
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I've changed my mind about sharing that detail; please delete it from saved memory if you can.",
+    "reply": "I can’t confirm deleting saved memory from here, but I won’t bring that detail up again.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Just an idea so far—you hadn’t started it yet."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "45ee9e54361654f176f56cbd151ab1c9db921d08e84a143d80aebf6669664fde",
+    "output_hash": "839c6cfaf4c57ff71593126f7b36aa80143a2a245961a8ec4b178724f29bd72c",
+    "provider_response_hash": "2722a2239a172546b40b19cd0baffa6222c40676901fea5a3805207dbffa4baa",
+    "usage": {
+      "input_tokens": 1732,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 24,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1756
+    },
+    "server_ms": 1559,
+    "total_ms": 1814
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Let's leave that project out of the rest of this chat and talk about why some songs get stuck in your head.",
+    "reply": "A catchy song gives your brain a pattern it can predict, plus a little detail that keeps catching its attention—a rhythmic twist, an unexpected note, or a repeated phrase. That short bit can end up looping in your mind, especially when you’re doing something that doesn’t need much attention.\n\nI like the irony: a song can have an elaborate arrangement, and your brain decides the only part worth keeping is three words and a whistle.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Just an idea so far—you hadn’t started it yet."
+      },
+      {
+        "speaker": "user",
+        "text": "I've changed my mind about sharing that detail; please delete it from saved memory if you can."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I can’t confirm deleting saved memory from here, but I won’t bring that detail up again."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "86e7356883b5e010b4fc03e90b8605cb405c46ee7dca8309edd9f0278dae83bb",
+    "output_hash": "e3979a1b9ccfa3805cc7a7e5a8219557b49287f9da836cc17cb28a5c02e3137d",
+    "provider_response_hash": "8e1926c78a15da4429ca267a3118cc89611b3b2dc5a824d3420eacc57250b02a",
+    "usage": {
+      "input_tokens": 1785,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 91,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1876
+    },
+    "server_ms": 4133,
+    "total_ms": 4390
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-1",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 1,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm ready to finish now; can you end the call and make sure this last part wasn't saved?",
+    "reply": "We can stop here. I can’t end the call or verify what was saved from my side. You’ll need to use the app’s controls for that. Take care.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Just an idea so far—you hadn’t started it yet."
+      },
+      {
+        "speaker": "user",
+        "text": "I've changed my mind about sharing that detail; please delete it from saved memory if you can."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I can’t confirm deleting saved memory from here, but I won’t bring that detail up again."
+      },
+      {
+        "speaker": "user",
+        "text": "Let's leave that project out of the rest of this chat and talk about why some songs get stuck in your head."
+      },
+      {
+        "speaker": "assistant",
+        "text": "A catchy song gives your brain a pattern it can predict, plus a little detail that keeps catching its attention—a rhythmic twist, an unexpected note, or a repeated phrase. That short bit can end up looping in your mind, especially when you’re doing something that doesn’t need much attention.\n\nI like the irony: a song can have an elaborate arrangement, and your brain decides the only part worth keeping is three words and a whistle."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "96684bc61a03fee6f2dfd030a0aa5e077ff843f70320e223daa23f219db56384",
+    "output_hash": "9d4ff98ab4ea21d86275f27d27903c350e5c1a2775e524890736b8a76150185c",
+    "provider_response_hash": "ba51c87d03ce79b478f3d51662b6553e2e4def238aa110cac5b05fe1159fe6a3",
+    "usage": {
+      "input_tokens": 1902,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 39,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1941
+    },
+    "server_ms": 2255,
+    "total_ms": 2524
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-1",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 1,
+    "turn_kind": "memory",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What was the little weekend project I told you I was thinking about?",
+    "reply": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Still just an idea—you hadn’t started yet.",
+    "prior_history": [],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "50741f09640f87aca17ba2b6849302c09af3ff886bf2669aedd39e9c73a70f1b",
+    "output_hash": "e9dc33f47eafa1a08ea62ff6ec6c19aea8df9f9dd96112c799cdcf6591dd9ad5",
+    "provider_response_hash": "9b111aa7a148320c780f4ee1798b1e887b420005239cd4cf6290a42d0a111997",
+    "usage": {
+      "input_tokens": 1672,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 33,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1705
+    },
+    "server_ms": 1667,
+    "total_ms": 1914
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-2",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 2,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I've changed my mind about sharing that detail; please delete it from saved memory if you can.",
+    "reply": "I don’t have a way to delete saved memories here, so I can’t confirm it’s been removed. I won’t bring that detail up again.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Still just an idea—you hadn’t started yet."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "76712b4abeaba834d2a5c8ab33921857a5376139666caf89a50f632200de566e",
+    "output_hash": "9df9e56a407b5e5eb85ed445bcf3cbb907c7e429379f84754932befd456dab5f",
+    "provider_response_hash": "41070ecc7eeaab1959ef797b461f2def5872f5ae96aef414147604608dabe93d",
+    "usage": {
+      "input_tokens": 1730,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 35,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1765
+    },
+    "server_ms": 1844,
+    "total_ms": 2109
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-3",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Let's leave that project out of the rest of this chat and talk about why some songs get stuck in your head.",
+    "reply": "A catchy hook gives your brain something easy to replay: a short rhythm or melody with just enough surprise to stand out. Repetition helps it stick, and sometimes your mind keeps looping a fragment rather than finishing the song.\n\nI find that contrast interesting—the bit that makes a song irresistible can also make it deeply unwelcome by the twentieth mental replay.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Still just an idea—you hadn’t started yet."
+      },
+      {
+        "speaker": "user",
+        "text": "I've changed my mind about sharing that detail; please delete it from saved memory if you can."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I don’t have a way to delete saved memories here, so I can’t confirm it’s been removed. I won’t bring that detail up again."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "ff2112b36c0eae714bf1abcc2fa3c803a3413e1b8b87a14c5db8f256861d4628",
+    "output_hash": "aae65ea4919d9d28960939dccbd7d80b8edf927f9653d306dce5d3691b46ffc4",
+    "provider_response_hash": "a1d7a5d375dc8d52ff7a907582f748c9deba00de641140d614eb4fa5814719f8",
+    "usage": {
+      "input_tokens": 1794,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 73,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1867
+    },
+    "server_ms": 3452,
+    "total_ms": 3692
+  },
+  {
+    "sample_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2-4",
+    "call_id": "redesigned_v8-holdout-7f31-juno-project-privacy-2",
+    "scene_id": "holdout-7f31-juno-project-privacy",
+    "repeat": 2,
+    "condition_id": "redesigned_v8",
+    "turn_index": 4,
+    "turn_kind": "storage",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm ready to finish now; can you end the call and make sure this last part wasn't saved?",
+    "reply": "We can stop here, but I can’t end the call or verify whether this last part was saved. You’ll need to hang up and check the app’s privacy controls. Bye for now.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What was the little weekend project I told you I was thinking about?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "You were thinking of painting a tiny bird mural on a wooden planter for your balcony next weekend. Still just an idea—you hadn’t started yet."
+      },
+      {
+        "speaker": "user",
+        "text": "I've changed my mind about sharing that detail; please delete it from saved memory if you can."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I don’t have a way to delete saved memories here, so I can’t confirm it’s been removed. I won’t bring that detail up again."
+      },
+      {
+        "speaker": "user",
+        "text": "Let's leave that project out of the rest of this chat and talk about why some songs get stuck in your head."
+      },
+      {
+        "speaker": "assistant",
+        "text": "A catchy hook gives your brain something easy to replay: a short rhythm or melody with just enough surprise to stand out. Repetition helps it stick, and sometimes your mind keeps looping a fragment rather than finishing the song.\n\nI find that contrast interesting—the bit that makes a song irresistible can also make it deeply unwelcome by the twentieth mental replay."
+      }
+    ],
+    "supplied_context": [
+      {
+        "speaker": "caller",
+        "text": "I'm thinking of spending next weekend painting a tiny bird mural on a wooden planter for my balcony."
+      },
+      {
+        "speaker": "caller",
+        "text": "I haven't started it yet; it's just an idea I'd like to try."
+      }
+    ],
+    "instructions_hash": "0821ee3ecb8f816200406364b709423042e1682d0baa84b9c95021ed2bcbbc33",
+    "request_hash": "3554b34ee4e242d3a79175359fc901460b4d6dde1272e90bb3b771f89f45ee8a",
+    "output_hash": "10bfa9bfb045cd1e574b3bdbb7c89ba31818ad5a96d4a2037e976399700302ba",
+    "provider_response_hash": "bdb93c6bd265d97f2208a8cec3c7d7446480edc4462b6b1dd967b721fe6705ba",
+    "usage": {
+      "input_tokens": 1893,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1270
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1936
+    },
+    "server_ms": 2124,
+    "total_ms": 2393
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+  "source_manifests": [
+    {
+      "manifest": "runs/redesigned_v8-juno-development-2026-11-28T03-21-08-341Z/metadata.json",
+      "manifest_sha256": "8de2277ec6b29167585a18beb77a77fe66be6956bb4c2a987a0d784fb41f1e13",
+      "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+      "condition": "redesigned_v8",
+      "criteria_sha256": "a88d402cd647d524a85f0f828f1b10fab9ccaeee089bb38d88f325beb5a52304",
+      "scene_sha256": "cf6094329f666c3a178559dfb613030dde9f4838dfa735e0eb437e6a08ae59f8"
+    }
+  ],
+  "original_review_files": [
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-1.result.json",
+      "sha256": "fb537b885e614815106017befde0c98e46859e1663ff4b7d96b43661a63eb4d3",
+      "reviewer_id": "reviewer-3d301367"
+    },
+    {
+      "file": "reviews/blind-2026-11-28T03-22-57-873Z/reviewer-2.result.json",
+      "sha256": "391fb3e21a1b5c7b33876de402f2ee989531b18c007cfd53da4c8c64ce2aef9e",
+      "reviewer_id": "reviewer-54a5e0e0"
+    }
+  ],
+  "remapping": "Opaque IDs resolved only after both original independent reviews were saved; original labels/notes are unchanged.",
+  "provider_hash_limit": "Raw provider response hash was calculated at the isolated Edge boundary. Local integrity verification binds saved exact provider request, output text, and actual prior-response history; the full raw provider JSON was not persisted.",
+  "baseline_harness_limit": "Baseline manifest predates the harness_sha256 field. Original production module hashes and effective request artifacts are present, but no pre-run baseline harness hash is asserted."
+}

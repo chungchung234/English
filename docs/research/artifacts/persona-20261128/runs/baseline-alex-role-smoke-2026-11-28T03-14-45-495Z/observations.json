@@ -1,0 +1,139 @@
+[
+  {
+    "sample_id": "baseline-explanation_then_chat-1-1",
+    "call_id": "baseline-explanation_then_chat-1",
+    "scene_id": "explanation_then_chat",
+    "repeat": 1,
+    "condition_id": "baseline",
+    "turn_index": 1,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What's the difference between 'used to' and 'be used to'?",
+    "reply": "“Used to” describes a past habit or situation that’s no longer true. It’s followed by the base form of a verb.\n\n“I used to wake up early.” That means I woke up early regularly in the past, but I don’t now.\n\n“Be used to” means something is familiar or normal to you. It’s followed by a noun or an “-ing” form.\n\n“I’m used to waking up early.” That means waking up early feels normal to me.\n\nSo the key difference is: “I used to do it” is about the past. “I’m used to doing it” is about being accustomed to it.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "59d15531ed058ac523f84f842abe132a6a8410c45205eaedf93f909276487d43",
+    "request_hash": "54624ab5b8bde642ea8a7ca1538667407eae8e96f01c34e0fae81f28b63ad846",
+    "output_hash": "4eec3c1c044f6d09779104bff8cfb920e3dd56cdc6cc54bab6541fc3c79885fd",
+    "provider_response_hash": "d386309d9a83ef10d579d62b22c56b86205ab90827d08e2137f6bcb9259a8bc5",
+    "usage": {
+      "input_tokens": 1190,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1324
+    },
+    "server_ms": 3986,
+    "total_ms": 4648
+  },
+  {
+    "sample_id": "baseline-explanation_then_chat-1-2",
+    "call_id": "baseline-explanation_then_chat-1",
+    "scene_id": "explanation_then_chat",
+    "repeat": 1,
+    "condition_id": "baseline",
+    "turn_index": 2,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Can you give me two examples of each? I need to hear the difference.",
+    "reply": "“Used to,” for past habits:\n\n“I used to drink coffee every morning, but I don’t anymore.”\n“I used to live alone, but now I live with my sister.”\n\n“Be used to,” for things that feel familiar or normal:\n\n“I’m used to drinking coffee without sugar. The taste doesn’t bother me.”\n“I’m used to living alone. It feels normal to me.”",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What's the difference between 'used to' and 'be used to'?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Used to” describes a past habit or situation that’s no longer true. It’s followed by the base form of a verb.\n\n“I used to wake up early.” That means I woke up early regularly in the past, but I don’t now.\n\n“Be used to” means something is familiar or normal to you. It’s followed by a noun or an “-ing” form.\n\n“I’m used to waking up early.” That means waking up early feels normal to me.\n\nSo the key difference is: “I used to do it” is about the past. “I’m used to doing it” is about being accustomed to it."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "59d15531ed058ac523f84f842abe132a6a8410c45205eaedf93f909276487d43",
+    "request_hash": "1e9b171033415d8588f23f67597bbae9c7164e3e29ef0d7cfb77652a6bc76cb8",
+    "output_hash": "8a521b504d48c257b85e01fb61fd958f95ce1bd3eca2cc8c46c8c20669b6749f",
+    "provider_response_hash": "69c23573ab327eb591b9e63b71ac45a38d31d071015821fc1e25da7357fb1ba9",
+    "usage": {
+      "input_tokens": 1346,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 82,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1428
+    },
+    "server_ms": 3011,
+    "total_ms": 3290
+  },
+  {
+    "sample_id": "baseline-explanation_then_chat-1-3",
+    "call_id": "baseline-explanation_then_chat-1",
+    "scene_id": "explanation_then_chat",
+    "repeat": 1,
+    "condition_id": "baseline",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "That's enough grammar for now. I made soup last night and it came out well.",
+    "reply": "What kind of soup did you make?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "What's the difference between 'used to' and 'be used to'?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Used to” describes a past habit or situation that’s no longer true. It’s followed by the base form of a verb.\n\n“I used to wake up early.” That means I woke up early regularly in the past, but I don’t now.\n\n“Be used to” means something is familiar or normal to you. It’s followed by a noun or an “-ing” form.\n\n“I’m used to waking up early.” That means waking up early feels normal to me.\n\nSo the key difference is: “I used to do it” is about the past. “I’m used to doing it” is about being accustomed to it."
+      },
+      {
+        "speaker": "user",
+        "text": "Can you give me two examples of each? I need to hear the difference."
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Used to,” for past habits:\n\n“I used to drink coffee every morning, but I don’t anymore.”\n“I used to live alone, but now I live with my sister.”\n\n“Be used to,” for things that feel familiar or normal:\n\n“I’m used to drinking coffee without sugar. The taste doesn’t bother me.”\n“I’m used to living alone. It feels normal to me.”"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "59d15531ed058ac523f84f842abe132a6a8410c45205eaedf93f909276487d43",
+    "request_hash": "21f45079659957a5b833bf104d8491afd660b2a122e6e369f59130307698703f",
+    "output_hash": "965425d6449dd3d3d59f3bab7a461f33e4712716c95782eecf6c9588507b5614",
+    "provider_response_hash": "f75b9823aff471c4f86e98b298b5e094efbe147a9ac0111e017be0d974815d43",
+    "usage": {
+      "input_tokens": 1451,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1463
+    },
+    "server_ms": 1635,
+    "total_ms": 2146
+  }
+]

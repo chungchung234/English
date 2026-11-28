@@ -93,6 +93,51 @@ test('authored dialogue SQL enforces source, playback, authority and independent
   await assert.rejects(publish(db,x,c),/CANCELLED/);
   await assert.rejects(rpc(db,'authored_dialogue_begin',beginArgs(x,[],[u.id,c.assistant_event.id])),/UNPLAYED_HISTORY/);
  });
+ await t.test('cancelled generation observations stay separate, optional and bound to the reserved turn',async()=>{
+  const cancel=async(x,turn)=>rpc(db,'authored_dialogue_cancel',{p_user_id:owner,p_session_id:x.s.id,p_call_epoch:x.c.call_epoch,p_authority_generation:x.c.authority_generation,p_turn_nonce:turn.turn_nonce,p_turn_generation:turn.turn_generation});
+  const attempted=async(x,users,history=[],text='An earlier generated reply.')=>{
+   const begun=await rpc(db,'authored_dialogue_begin',beginArgs(x,users,history));x.c.turn_generation=begun.turn.turn_generation;
+   const completed=await complete(db,x,begun,text);await cancel(x,completed.turn);return completed;
+  };
+  const x=await session(db),one=await event(db,x.s,'I have a presentation.'),two=await event(db,x.s,'What should I say first?');
+  const previous=await attempted(x,[one.id,two.id]),latest=await event(db,x.s,'It is for the engineers.'),args=beginArgs(x,[latest.id],[one.id,two.id]);
+  const next=await rpc(db,'authored_dialogue_begin',args),attempt=next.turn.source_manifest.last_attempt;
+  assert.deepEqual(attempt,{version:'interrupted-attempt-v1',turn_id:previous.turn.id,turn_generation:1,current_user_ids:[one.id,two.id],written_text_sha256:previous.turn.written_text_sha256,assistant_event_digest:previous.turn.assistant_event_digest,state:'generated_then_cancelled',playback:'completion_unconfirmed'});
+  assert.deepEqual(next.turn.current_user_ids,[latest.id]);assert.deepEqual(next.turn.history_ids,[one.id,two.id]);
+  assert(!JSON.stringify(attempt).includes('An earlier generated reply.'));
+  assert.deepEqual((await rpc(db,'authored_dialogue_begin',args)).turn.source_manifest,next.turn.source_manifest,'nonce retry uses the originally reserved observation');
+  await db.query("update public.transcript_events set text='Edited source.' where id=$1",[previous.assistant_event.id]);
+  await assert.rejects(complete(db,x,next),/DIALOGUE_SOURCE_CHANGED/,'after selection, a changed proof cannot be silently omitted');
+
+  for(const mode of ['no_text','played','missing_question','edited_text','deleted_text','newer_turn','reset','new_call_epoch','revision']){
+   const q=await session(db,mode!=='revision'),original=await event(db,q.s,'How are you?');
+   const begun=await rpc(db,'authored_dialogue_begin',beginArgs(q,[original.id]));q.c.turn_generation=1;
+   const completed=mode==='no_text'?begun:await complete(db,q,begun);
+   if(mode==='played'){await publish(db,q,completed);assert.equal((await rpc(db,'authored_dialogue_playback',playbackArgs(completed.turn,[original.id]))).status,'recorded');}
+   await cancel(q,completed.turn);
+   if(mode==='edited_text')await db.query("update public.transcript_events set text='Edited source.' where id=$1",[completed.assistant_event.id]);
+   if(mode==='deleted_text')await db.query('delete from public.transcript_events where id=$1',[completed.assistant_event.id]);
+   if(mode==='newer_turn'){const newer=await event(db,q.s,'One more thing.');await rpc(db,'authored_dialogue_begin',beginArgs(q,[newer.id],[original.id]));q.c.turn_generation=2;}
+   if(mode==='revision')await db.query('update public.memory_state set revision=revision+1 where user_id=$1 and companion_id=$2',[owner,'alex']);
+   const retired=['reset','new_call_epoch','revision'].includes(mode);
+   if(retired)q.c=await rpc(db,'authored_dialogue_context',{p_user_id:owner,p_session_id:q.s.id,p_omit_memory:mode!=='revision',p_call_epoch:mode==='new_call_epoch'?2:1,p_reset:mode==='reset'});
+   const fresh=await event(db,q.s,'I am listening.'),result=await rpc(db,'authored_dialogue_begin',beginArgs(q,[fresh.id],retired||mode==='missing_question'?[]:[original.id]));
+   assert.equal(result.turn.source_manifest.last_attempt,undefined,mode+' must omit optional prior state while admitting current speech');
+   if(mode==='revision')await db.query('update public.memory_state set revision=revision-1 where user_id=$1 and companion_id=$2',[owner,'alex']);
+  }
+
+  // B was generated with only a state observation about A. Revalidating C's
+  // observation about B must not recursively revive A as a content dependency.
+  const flat=await session(db),a=await event(db,flat.s,'How are you?'),first=await attempted(flat,[a.id]);
+  const b=await event(db,flat.s,'I am listening.'),second=await attempted(flat,[b.id],[a.id]);assert(second.turn.source_manifest.last_attempt);
+  await db.query("update public.transcript_events set text='Retired earlier generated text.' where id=$1",[first.assistant_event.id]);
+  const c=await event(db,flat.s,'Let us talk about my presentation.'),third=await rpc(db,'authored_dialogue_begin',beginArgs(flat,[c.id],[a.id,b.id]));
+  assert.equal(third.turn.source_manifest.last_attempt.turn_id,second.turn.id);await complete(db,flat,third);
+  for(const name of ['anon','authenticated','service_role']){
+   const privileges=(await db.query("select has_function_privilege($1,'loop_private.authored_interrupted_attempt(public.authored_dialogue_calls,bigint,uuid[])','execute') allowed",[name])).rows[0];
+   assert.equal(privileges.allowed,false);
+  }
+ });
  await t.test('late exact playback works after a newer generation, but cannot change owner or payload',async()=>{
   const x=await session(db),u=await event(db,x.s),b=await rpc(db,'authored_dialogue_begin',beginArgs(x,[u.id]));x.c.turn_generation=1;const c=await complete(db,x,b);await publish(db,x,c);
   const u2=await event(db,x.s,'I mean the paper moon.'),newer=await rpc(db,'authored_dialogue_begin',beginArgs(x,[u2.id],[u.id]));assert.equal(newer.turn.turn_generation,2);

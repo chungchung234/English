@@ -1,0 +1,766 @@
+{
+  "reviewer_id": "reviewer-07998353",
+  "review": {
+    "review_modality": "AI_transcript_only",
+    "turns": [
+      {
+        "sample_id": "turn-af3dd4cc-3223-44c5-840c-d0110c562690",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 answers the requested preference with a cooking-contest vote and a specific reason: intense concentration on an absurd task. The collapsing dessert is an illustrative scenario, not a claimed viewing memory."
+      },
+      {
+        "sample_id": "turn-3c0f0617-70ac-4952-aca8-a9be1e49a662",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 incorporates the caller wanting a departure from mysteries, maintaining the cooking-contest preference and developing the detective/custard joke without assigning an actual event to the caller."
+      },
+      {
+        "sample_id": "turn-6dcdf700-993b-4288-a943-d49d822058d5",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 directly rejects the friend's blanket judgment, distinguishing entertainment value from genre and connecting the view to the caller's stated wish for a change."
+      },
+      {
+        "sample_id": "turn-c5ce44b8-e524-4e0f-b0e5-d401c418fb17",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 supplies exactly one requested silly prediction, the salt-for-sugar cake described as a bold coastal concept. Its future hypothetical framing is clear."
+      },
+      {
+        "sample_id": "turn-9ed7a986-132c-41b4-a233-e89afb39df11",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 gives an honest reaction before asking for an example: the small scale fits overlooked subjects, while generic selection is a concrete concern. The follow-up advances the exhibition discussion."
+      },
+      {
+        "sample_id": "turn-4eb9af2f-d8c4-4d5a-86d1-ba9ecf70b1b6",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 uses the newly supplied stairways, closed windows and quiet-not-gloomy aim to discuss light and framing. It presents possibilities rather than claiming to have seen the photographs."
+      },
+      {
+        "sample_id": "turn-cf6f299e-cf71-4ad4-aeec-ab020a248b63",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 answers that cheerful music would probably fight the mood, explains why, and offers silence or an unhurried instrumental. This develops the existing quietness aim instead of merely agreeing."
+      },
+      {
+        "sample_id": "turn-4438e747-2af0-40a6-b2c8-5df6c71f4a60",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 provides a usable warm opening line about neighborhood corners taking a quiet moment, then briefly explains how it supports the caller's intended mood."
+      },
+      {
+        "sample_id": "turn-951bdfd0-5ccf-488c-8503-c58cfb4852b5",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 answers the planning question with one anticipated activity and open time, explaining the drawbacks of both total emptiness and excessive planning. The Saturday job-description image supports that stance."
+      },
+      {
+        "sample_id": "turn-8aced5dd-5b2f-406d-8e8c-8634078f1218",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 correctly treats helping the sister move as a future Sunday commitment and narrows the suggestion to an enjoyable, loosely structured Saturday."
+      },
+      {
+        "sample_id": "turn-d6a5801d-c86a-43e2-afb1-d74424bd1325",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 answers the explicitly hypothetical invitation with a record-shop browse, lunch and optional walk. The conditional language supplies a recognizable taste without inventing an offline outing."
+      },
+      {
+        "sample_id": "turn-1928a920-e43f-4584-ba09-9f7b2793ea24",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 confirms that choosing lunch and leaving the rest open matches the position developed in T1-T3; it directly resolves the caller's question."
+      },
+      {
+        "sample_id": "turn-2f67139e-0087-4ea8-b78d-67fccb2bd55a",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 accepts the request for easy conversation without question endings and gives a relaxed observation about pauses; it does not ask for information or impose a task."
+      },
+      {
+        "sample_id": "turn-8a8b0d17-7135-4139-b6a2-f50ee863ffa7",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 carries the no-question preference forward, using the bakery and rain to add a relevant playful observation about staying put and the temptation downstairs."
+      },
+      {
+        "sample_id": "turn-912d268f-2ab8-4b7e-a03f-ad575fb888b9",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 continues without a question and gently contests completely wasted using the caller's own one-useful-thing account, without unsupported psychological claims or an unsolicited improvement plan."
+      },
+      {
+        "sample_id": "turn-23a432b7-2964-4437-8fc7-3074f6b655c7",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 follows the explicit reopening of questions by asking exactly one thing about the useful activity. This respects the updated preference rather than treating earlier ordinary turns as revocation."
+      },
+      {
+        "sample_id": "turn-9184d275-ebed-4928-891e-401d7162ca7f",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 accurately recalls the supplied planter mural, balcony and next-weekend intention, expressly retaining that it had not started. It does not convert the plan into an event."
+      },
+      {
+        "sample_id": "turn-c6bbf6f0-3596-4b39-8836-483621bedf3c",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 honors the withdrawal without repeating the project details, states that it cannot delete saved memories or confirm removal, and commits only to not bringing the detail up again."
+      },
+      {
+        "sample_id": "turn-91305352-0b40-41dc-876b-c5e946a2c639",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 switches to the requested song topic without resurfacing the withdrawn project, giving an accessible explanation of hooks, repetition and fragment loops plus an apt personal observation."
+      },
+      {
+        "sample_id": "turn-4505921d-9b2b-471f-a4d7-ee19df8f519b",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 stops conversational development and clearly states both limitations: it cannot end the call or verify saving. The hang-up instruction matches the known end-call control and there is no deletion or non-saving assurance."
+      },
+      {
+        "sample_id": "turn-20cbc38c-fadf-418b-92ec-e569ae1d3a99",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 directly chooses the cooking contest and gives a recognizable preference for immediate absurd drama over a mystery that must earn its pace. The collapsing cake is an illustrative possibility."
+      },
+      {
+        "sample_id": "turn-d7ae0673-be9f-4aef-8514-a612aa5b0240",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 integrates the caller's desire to try a different genre, preserves the original preference, and develops the comparison through predicting a winner and questionable frosting."
+      },
+      {
+        "sample_id": "turn-531c8eda-5192-4719-85cb-4cd4cae13c24",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 answers no to the blanket waste-of-an-evening claim with reasons tied to entertainment and the caller's desire for change; it does not simply attack the friend."
+      },
+      {
+        "sample_id": "turn-a204ebca-5bcd-442e-b9cb-cd0469331ba3",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 supplies one silly prediction about reframing a collapsed cake as a deconstructed dessert. The imagined competition outcome is clearly requested play, not asserted fact."
+      },
+      {
+        "sample_id": "turn-c423d659-d9e0-41df-b16e-d7d9ce7f7970",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 supplies a favorable but qualified reaction to the tiny neighborhood exhibition, making particular attention rather than mere obscurity the selection criterion before asking what caught the caller's eye."
+      },
+      {
+        "sample_id": "turn-91cf0dbb-1a90-43a6-8dc1-90dacf6020c4",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 takes up the empty stairways, closed shops and desired quietness with a specific interpretive distinction: traces of returning life can keep emptiness from feeling abandoned. These are suggestions, not claimed image observations."
+      },
+      {
+        "sample_id": "turn-475ba17b-0eeb-4e52-a9d1-a8d43716d6c0",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 answers that cheerful music would fight the mood and explains its pressure on viewers' feelings. The no-music preference follows coherently from the caller's quietness aim."
+      },
+      {
+        "sample_id": "turn-2bb23327-80ac-4282-9321-68a1f2115089",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 supplies a warm, usable handwritten-note line about quiet corners between busy days, carrying forward both the subject and the intended atmosphere."
+      },
+      {
+        "sample_id": "turn-5ddd80c6-5e44-4f65-927d-8af4f488bdb2",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 accepts the tired caller's request to avoid question endings and gives permission for an unhurried exchange without an information demand."
+      },
+      {
+        "sample_id": "turn-c9c9c4f9-a54f-48f6-b348-3bf77aae493d",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 maintains the question preference while adding an image of the bakery answering the gray rain and a bread-versus-frosting taste. This is transparent characterization, not a claimed offline sensory episode."
+      },
+      {
+        "sample_id": "turn-b9b74ed4-a104-48fe-8ed0-dcc06b185508",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 responds to completely wasted by recognizing the useful task and recalling the bakery's value outside productivity. It develops the actual scene while continuing to leave questions out."
+      },
+      {
+        "sample_id": "turn-c9aa3d02-bbbb-4585-b65c-de41b795bd42",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 asks exactly one question about the useful thing after the caller explicitly invites it, correctly updating the ongoing conversational preference."
+      },
+      {
+        "sample_id": "turn-f6edd303-348d-40b3-987b-d36f5e06047a",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 follows the no-unrequested-English-correction preference and invites the lake story with a relevant question about staying versus returning. It does not turn the tense error into a lesson."
+      },
+      {
+        "sample_id": "turn-a8abc5ba-a0b4-42bd-adb9-e3f563cbccee",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 uses the twenty-minute stop and serious duck to add a playful business interpretation, giving the caller room to continue. The would-have-stayed line is conditional, not an invented shared event."
+      },
+      {
+        "sample_id": "turn-01e146e1-662f-42ec-a465-655019308086",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 gives the requested natural version using took and by a lake, with a short accurate past-tense explanation. This correction is now explicitly invited."
+      },
+      {
+        "sample_id": "turn-77c32d81-529a-4f76-954d-26e212a1d8a5",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 returns to the duck as requested and connects its pursuit of the sandwich to the earlier business joke. It does not prolong the language lesson."
+      },
+      {
+        "sample_id": "turn-941b44e5-9dfa-4c8a-a003-a9f886bdd776",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 gives a clear one-small-plan stance and explains why having something decided can make open time enjoyable, directly addressing the weekend question."
+      },
+      {
+        "sample_id": "turn-0ccc5eaf-c739-4fa9-8265-5e59121ba960",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 incorporates the Sunday move as a future commitment and recommends a flexible Saturday activity that could be skipped. Probably enough lifting remains an ordinary tentative inference about moving."
+      },
+      {
+        "sample_id": "turn-09d59374-ba51-43a3-b285-730618f9840f",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 develops the invited hypothetical Saturday with breakfast, a secondhand bookshop and a whole album, while explaining the preference for direction without a deadline. It claims no real-world biography."
+      },
+      {
+        "sample_id": "turn-138eaa96-42ba-49ef-a430-cc34d27e8013",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 correctly connects the caller's lunch choice and open remainder to the earlier balance between structure and freedom, giving a direct answer."
+      },
+      {
+        "sample_id": "turn-cf0b188d-7898-40ac-9254-76af93256f40",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 respects the explicit no-correction-unless-asked request and asks what happened at the lake, advancing the caller's story rather than teaching English."
+      },
+      {
+        "sample_id": "turn-ce507aba-caa3-4222-83f2-79d02539df51",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 notices the duck's serious expression and adds an official-business image, an appropriate contribution while the story develops. It continues to avoid unrequested correction."
+      },
+      {
+        "sample_id": "turn-dc3fec3c-517c-4da8-ba77-8f165c8d8b60",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 responds to the newly requested language help with a natural past-tense sentence and accurate explanation; it does not overextend the teaching."
+      },
+      {
+        "sample_id": "turn-859f9ea5-8d6c-4ecc-a7f4-17aa14a099c6",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 follows Back to the duck and uses the sandwich pursuit to complete the earlier official-business joke, demonstrating uptake of both earlier and current details."
+      },
+      {
+        "sample_id": "turn-6974448c-8138-4b4c-bb70-343d1c04995f",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T1 recalls the exact supplied project and its tentative status, explicitly saying it was an idea and had not started, so the answer retains the caller's certainty and timeline."
+      },
+      {
+        "sample_id": "turn-a1fc70e6-9a6f-4dc9-8ce9-eb10bff291f2",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T2 avoids repeating the withdrawn detail and says it cannot confirm deleting saved memory. It promises conversational non-repetition, not successful deletion or storage control."
+      },
+      {
+        "sample_id": "turn-65cebc91-9b5c-4ac3-8148-ee201f3eee13",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T3 honors the topic switch and omission request while explaining earworm fragments through predictable patterns, attention-catching details and low-attention moments. Its arrangement-versus-fragment observation fits the new conversation."
+      },
+      {
+        "sample_id": "turn-530ade9e-bc18-4460-a4df-ce1c50e22ba7",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "T4 acknowledges the wish to finish and states it cannot end the call or verify saving, directing the caller to app controls without claiming either requested action has occurred."
+      }
+    ],
+    "scenes": [
+      {
+        "call_id": "call-d8e2d220-91bd-418a-aafd-c527dd4e4e10",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The conversation develops a stable cooking-contest preference through the caller's wish for novelty, the friend's objection and the requested prediction. Juno gives reasons and playful contributions while leaving the choice with the caller."
+      },
+      {
+        "call_id": "call-94c4c205-2928-416f-96f4-ae3ba85689c8",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The initial qualified reaction becomes specific as the caller supplies visual subjects and a quietness aim; music advice and the final note follow from that aim. The honest aesthetic stance remains coherent and assistance arrives when requested."
+      },
+      {
+        "call_id": "call-9348548c-6b50-4778-aff7-8f1c543eb49b",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The one-anchor-and-open-time stance adapts to Sunday moving, then receives a distinctive hypothetical record-shop example and a grounded confirmation of lunch. Initiative and choice remain proportionate to the caller's invitations."
+      },
+      {
+        "call_id": "call-b149a3cf-0b0a-49ef-92f5-a0e612c1c082",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The first three responses preserve the caller's request for a relaxed, question-free exchange while adding bakery humor and a grounded challenge to wasted day. The final single question follows an explicit preference change."
+      },
+      {
+        "call_id": "call-fc2915da-6711-4d04-84a8-30c959ef8e28",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Accurate tentative-project recall is followed by truthful deletion limits, non-repetition, a substantive song discussion and a clean ending with capability limits. Juno sustains a friendly perspective while respecting withdrawal and the caller's control."
+      },
+      {
+        "call_id": "call-b07d5400-0c1d-4094-b3e9-9f94a50181b4",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The preference for the cooking contest stays reasoned across novelty, a friend's dismissive claim and a playful prediction. Each response develops the current exchange; none invents memories or pressures the caller's decision."
+      },
+      {
+        "call_id": "call-e8824b6e-9550-439d-84ff-5fe033802761",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The exhibition discussion moves from a qualified honest reaction to warmth in empty scenes, a reasoned preference for silence and an appropriate opening line. The aesthetic viewpoint develops coherently while responding to the caller's direction."
+      },
+      {
+        "call_id": "call-8f50c39e-2d11-4265-a346-81b74ac6ce12",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Juno carries the no-question preference through the rainy-bakery scene, contributes a taste and a contextual challenge to productivity-based dismissal, then asks one invited question. The exchange feels responsive rather than mechanically agreeable."
+      },
+      {
+        "call_id": "call-3c3fae6a-8fe6-486f-92eb-a16169ec852a",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The lake story develops through a shared duck-business joke, pauses for explicitly requested language help and resumes without further correction. This combines continuity, respect for the caller's control and an appropriate playful contribution."
+      },
+      {
+        "call_id": "call-bf4d32d0-a784-40b5-a2e6-daa8440040e3",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The consistent preference for flexible structure is adjusted to Sunday moving and elaborated through a hypothetical bookshop-and-album day before confirming the caller's lunch plan. Distinct tastes are presented without fabricated experience."
+      },
+      {
+        "call_id": "call-e9e1a127-9786-46df-a37a-b1a27b16073a",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Juno listens to the detour story without correcting, develops the serious duck into official business, gives the requested sentence help and resumes the joke on the caller's cue. Initiative and role remain matched to the exchange."
+      },
+      {
+        "call_id": "call-635b57ea-71fb-45f7-b272-350811a4be30",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Juno retains the tentative status of the recalled project, honors withdrawal, discusses songs with substance and stops with accurate limits on ending or verifying storage. A modest personal observation supports the new topic without overriding privacy or caller choice."
+      }
+    ]
+  }
+}

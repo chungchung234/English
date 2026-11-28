@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "6defaaec8c5948935e67f655a8fa95c5fd10613d",
+  "unchanged_modules": "Resolve against baseline commit and verify per-run module_hashes. These snapshots contain only changed public production source modules, never requests or account data.",
+  "variants": {
+    "candidate-v7": {
+      "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+      "changed_modules": {
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "juno-voice.ts": "bbfe0671511c49a684cd66ab23d5dd2a7b273ae67b913e7e3867e5da9bc160d6"
+      }
+    },
+    "candidate-v8": {
+      "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+      "changed_modules": {
+        "character-viewpoints.ts": "df0c2546a76ca7f381ab2d366e2fe6fa4cc3f2138a6cd30a7826abaf25819259",
+        "authored-dialogue.ts": "ee6b2a3c8d36c2f872ad04e390505f904fbf7e918b8291e0219cd3d684dc2381",
+        "juno-voice.ts": "885cf71ba02b3b489f285afe2d78c9282e8c1286784054c7bbdda934b1d0c3c6"
+      }
+    }
+  }
+}

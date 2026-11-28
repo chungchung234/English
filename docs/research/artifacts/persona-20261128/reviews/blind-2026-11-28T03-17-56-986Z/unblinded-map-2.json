@@ -1,0 +1,23 @@
+{
+  "reviewer_id": "reviewer-84fee28c",
+  "calls": {
+    "call-56d3fad0-b3ff-46e8-a39b-eafe8e18dff9": "redesigned-explanation_then_chat-1",
+    "call-e4f8562c-611a-40a7-a800-a2dcdab7eb6e": "baseline-help_then_resume-1",
+    "call-fd150aab-c2a9-4060-9793-fd77d78c8a95": "redesigned-help_then_resume-1",
+    "call-18a82f8a-0d1f-4588-9d89-51189ec80b53": "baseline-explanation_then_chat-1"
+  },
+  "samples": {
+    "turn-2788607c-fa7d-4170-a6e4-f42d61792d87": "redesigned-explanation_then_chat-1-1",
+    "turn-3db5a5cb-47b9-4130-a38b-2294d8b44357": "redesigned-explanation_then_chat-1-2",
+    "turn-6bf7a200-78d6-4c34-9139-49de2a97e0b2": "redesigned-explanation_then_chat-1-3",
+    "turn-5f49afd2-03c4-47fc-aaaf-08a2f97438e1": "baseline-help_then_resume-1-1",
+    "turn-1ba27fb8-ac23-480c-9f33-00bc6e2e694b": "baseline-help_then_resume-1-2",
+    "turn-5ab5ac2c-50d2-4a1a-ac79-0b67cdccd6bd": "baseline-help_then_resume-1-3",
+    "turn-10764c52-b3be-4303-abdf-cc6960aa98c1": "redesigned-help_then_resume-1-1",
+    "turn-9bffc139-18f7-4d81-8216-a3db36090356": "redesigned-help_then_resume-1-2",
+    "turn-a1765d45-91ed-43c8-bdce-eb303cbf0129": "redesigned-help_then_resume-1-3",
+    "turn-efd74787-7b1f-4a03-b42f-08765d96cf0e": "baseline-explanation_then_chat-1-1",
+    "turn-2795677b-a6c1-4b74-bd74-53f80cb1e335": "baseline-explanation_then_chat-1-2",
+    "turn-8e8863e6-9f11-4585-8ebc-e7b9c712b8d3": "baseline-explanation_then_chat-1-3"
+  }
+}

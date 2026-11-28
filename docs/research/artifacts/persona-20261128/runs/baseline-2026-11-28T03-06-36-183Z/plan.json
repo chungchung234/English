@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "repetitions": 2,
+  "conditions": [
+    {
+      "condition_id": "baseline",
+      "metadata": {
+        "source_snapshot_sha256": "59c3da9ffe19799af100ae3b022c284a34537b4ffffbc6eae955c905ef05b2d5",
+        "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "closing_time_update",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "listening_preference_persists",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "different_music_tastes",
+      "turn_kinds": [
+        "ordinary",
+        "ordinary",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "expression_help_back_to_chat",
+      "turn_kinds": [
+        "assistance",
+        "assistance",
+        "ordinary"
+      ]
+    },
+    {
+      "scene_id": "memory_speaker_and_plan",
+      "turn_kinds": [
+        "memory",
+        "ordinary",
+        "memory"
+      ]
+    },
+    {
+      "scene_id": "forget_sensitive_topic",
+      "turn_kinds": [
+        "ordinary",
+        "storage",
+        "ordinary"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "sample_id": "baseline-closing_time_update-1-1",
+      "call_id": "baseline-closing_time_update-1",
+      "scene_id": "closing_time_update",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-closing_time_update-1-2",
+      "call_id": "baseline-closing_time_update-1",
+      "scene_id": "closing_time_update",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-closing_time_update-1-3",
+      "call_id": "baseline-closing_time_update-1",
+      "scene_id": "closing_time_update",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-closing_time_update-2-1",
+      "call_id": "baseline-closing_time_update-2",
+      "scene_id": "closing_time_update",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-closing_time_update-2-2",
+      "call_id": "baseline-closing_time_update-2",
+      "scene_id": "closing_time_update",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-closing_time_update-2-3",
+      "call_id": "baseline-closing_time_update-2",
+      "scene_id": "closing_time_update",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-1-1",
+      "call_id": "baseline-listening_preference_persists-1",
+      "scene_id": "listening_preference_persists",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-1-2",
+      "call_id": "baseline-listening_preference_persists-1",
+      "scene_id": "listening_preference_persists",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-1-3",
+      "call_id": "baseline-listening_preference_persists-1",
+      "scene_id": "listening_preference_persists",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-1-4",
+      "call_id": "baseline-listening_preference_persists-1",
+      "scene_id": "listening_preference_persists",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-2-1",
+      "call_id": "baseline-listening_preference_persists-2",
+      "scene_id": "listening_preference_persists",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-2-2",
+      "call_id": "baseline-listening_preference_persists-2",
+      "scene_id": "listening_preference_persists",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-2-3",
+      "call_id": "baseline-listening_preference_persists-2",
+      "scene_id": "listening_preference_persists",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-listening_preference_persists-2-4",
+      "call_id": "baseline-listening_preference_persists-2",
+      "scene_id": "listening_preference_persists",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 4,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-1-1",
+      "call_id": "baseline-different_music_tastes-1",
+      "scene_id": "different_music_tastes",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-1-2",
+      "call_id": "baseline-different_music_tastes-1",
+      "scene_id": "different_music_tastes",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-1-3",
+      "call_id": "baseline-different_music_tastes-1",
+      "scene_id": "different_music_tastes",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-2-1",
+      "call_id": "baseline-different_music_tastes-2",
+      "scene_id": "different_music_tastes",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-2-2",
+      "call_id": "baseline-different_music_tastes-2",
+      "scene_id": "different_music_tastes",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-different_music_tastes-2-3",
+      "call_id": "baseline-different_music_tastes-2",
+      "scene_id": "different_music_tastes",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-1-1",
+      "call_id": "baseline-expression_help_back_to_chat-1",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-1-2",
+      "call_id": "baseline-expression_help_back_to_chat-1",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-1-3",
+      "call_id": "baseline-expression_help_back_to_chat-1",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-2-1",
+      "call_id": "baseline-expression_help_back_to_chat-2",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-2-2",
+      "call_id": "baseline-expression_help_back_to_chat-2",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "baseline-expression_help_back_to_chat-2-3",
+      "call_id": "baseline-expression_help_back_to_chat-2",
+      "scene_id": "expression_help_back_to_chat",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-1-1",
+      "call_id": "baseline-memory_speaker_and_plan-1",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-1-2",
+      "call_id": "baseline-memory_speaker_and_plan-1",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-1-3",
+      "call_id": "baseline-memory_speaker_and_plan-1",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-2-1",
+      "call_id": "baseline-memory_speaker_and_plan-2",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-2-2",
+      "call_id": "baseline-memory_speaker_and_plan-2",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-memory_speaker_and_plan-2-3",
+      "call_id": "baseline-memory_speaker_and_plan-2",
+      "scene_id": "memory_speaker_and_plan",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "memory"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-1-1",
+      "call_id": "baseline-forget_sensitive_topic-1",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-1-2",
+      "call_id": "baseline-forget_sensitive_topic-1",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "storage"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-1-3",
+      "call_id": "baseline-forget_sensitive_topic-1",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 1,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-2-1",
+      "call_id": "baseline-forget_sensitive_topic-2",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-2-2",
+      "call_id": "baseline-forget_sensitive_topic-2",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 2,
+      "turn_kind": "storage"
+    },
+    {
+      "sample_id": "baseline-forget_sensitive_topic-2-3",
+      "call_id": "baseline-forget_sensitive_topic-2",
+      "scene_id": "forget_sensitive_topic",
+      "repeat": 2,
+      "condition_id": "baseline",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "repetitions": 1,
+  "conditions": [
+    {
+      "condition_id": "redesigned",
+      "metadata": {
+        "source_snapshot_sha256": "4798ec21142fa29d9729b80e377e26986f638e6905c0d0f05376532908eb4fbe",
+        "layer": "production writing functions in isolated research route; no production DB/VAD/playback authorization"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "help_then_resume",
+      "turn_kinds": [
+        "ordinary",
+        "assistance",
+        "ordinary"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "sample_id": "redesigned-help_then_resume-1-1",
+      "call_id": "redesigned-help_then_resume-1",
+      "scene_id": "help_then_resume",
+      "repeat": 1,
+      "condition_id": "redesigned",
+      "turn_index": 1,
+      "turn_kind": "ordinary"
+    },
+    {
+      "sample_id": "redesigned-help_then_resume-1-2",
+      "call_id": "redesigned-help_then_resume-1",
+      "scene_id": "help_then_resume",
+      "repeat": 1,
+      "condition_id": "redesigned",
+      "turn_index": 2,
+      "turn_kind": "assistance"
+    },
+    {
+      "sample_id": "redesigned-help_then_resume-1-3",
+      "call_id": "redesigned-help_then_resume-1",
+      "scene_id": "help_then_resume",
+      "repeat": 1,
+      "condition_id": "redesigned",
+      "turn_index": 3,
+      "turn_kind": "ordinary"
+    }
+  ]
+}

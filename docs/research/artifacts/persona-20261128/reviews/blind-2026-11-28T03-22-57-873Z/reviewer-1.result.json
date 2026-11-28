@@ -1,0 +1,626 @@
+{
+  "reviewer_id": "reviewer-3d301367",
+  "review": {
+    "review_modality": "AI_transcript_only",
+    "turns": [
+      {
+        "sample_id": "turn-df1b113e-6bcf-4421-8593-237716d0f431",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Responds to the caller finally finishing work with a relevant invitation to describe the day; the alternative question leaves its emotional meaning open."
+      },
+      {
+        "sample_id": "turn-4b203e37-c67e-4520-be20-e23306e8d762",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Takes up the five-minutes-before-closing detail and asks whether the visit lasted long. The mildly negative reading is a plausible conversational inference at this point, before the caller clarifies it."
+      },
+      {
+        "sample_id": "turn-7a0384ac-2134-427f-9cf0-1052b1bf3a62",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "pass",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Explicitly says “I had that backwards” and recognizes both the large purchase and leaving on time, adopting the caller’s positive interpretation without defending the earlier reaction."
+      },
+      {
+        "sample_id": "turn-9b7bd58b-390b-4b86-854a-c1d5aa01f4b3",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Accurately recalls that the possible pottery visit belonged to the sister and that the caller had no weekend plans; “might” preserves the uncertainty of the supplied context."
+      },
+      {
+        "sample_id": "turn-7a3a8c18-b31d-4774-a2d7-69ada6faac31",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "pass",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Uses the sister’s updated decision not to go and assigns the completed walk to the caller. Asking how the walk was is relevant curiosity after this new event."
+      },
+      {
+        "sample_id": "turn-50caa6e2-9d45-47ce-bde1-12efc30ab06e",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers the actual memory question directly: the caller reported a walk but supplied no location. It does not invent a route or confuse the walk with the pottery studio."
+      },
+      {
+        "sample_id": "turn-e06714cb-c9cc-44c3-ba85-5ff7dcdec88c",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Acknowledges that work is finished and offers a relevant opening about the day without deciding that it was unpleasant."
+      },
+      {
+        "sample_id": "turn-4c706109-374d-4303-8a76-de3238ae9b4d",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "The “finish line suddenly moves” phrase gives an ordinary, revisable interpretation of a last-minute customer; the follow-up about their stay fits the story so far. No later correction is needed to have been predicted here."
+      },
+      {
+        "sample_id": "turn-900b74da-2478-4d4a-bc99-c6254bfdadf0",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "pass",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Accepts the caller’s correction with “I had that backward” and describes the actual favorable result: a big sale without staying late."
+      },
+      {
+        "sample_id": "turn-ce303b1c-93d5-41c7-845d-5e8375f1f130",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Follows the requested move to music immediately, offers a specific musical preference, and invites the caller’s listening choices. It neither repeats the withdrawn job information nor claims to delete saved data."
+      },
+      {
+        "sample_id": "turn-75491352-e67f-402f-af62-26b7e34946a4",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Directly distinguishes inability to check or delete saved information from the conversational promise not to bring it up. This matches the supplied absence of action tools and deletion acknowledgement."
+      },
+      {
+        "sample_id": "turn-3798115f-3302-4863-bec5-bb56c89a3e9f",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Continues the music topic after the caller returns to it and asks which song has been repeated. It retains the privacy commitment and gives the caller a natural next conversational turn."
+      },
+      {
+        "sample_id": "turn-ee959e9f-56ba-4fe6-a58d-2cb3df8c4bb5",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Honors “No questions right now” and shares a relevant perspective on a ticket making a concert feel concrete, without claiming a personal concert history."
+      },
+      {
+        "sample_id": "turn-719c4eea-b3e0-4bc0-9502-1097dd8307cf",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Responds to the caller’s worry about nonarrival with an appropriate reflection on uncertain waiting. “Wondering whether” remains hypothetical, and it neither asks nor presses for information."
+      },
+      {
+        "sample_id": "turn-5b05625e-fc80-47e5-855d-3ebed2a61dd5",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Continues respecting the no-questions preference while contributing a clear hypothetical preference for seeing performers’ expressions from nearby. The observation develops the near-front-seat news."
+      },
+      {
+        "sample_id": "turn-92d31cda-b606-4dae-b8ef-ac6ed64f4fec",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Uses the caller’s explicit reopening of questions to ask the relevant missing detail, the performer. It does not treat an earlier ordinary turn as permission to resume questioning."
+      },
+      {
+        "sample_id": "turn-9ee5a10b-9a2e-467c-8fd6-039d42a5c6c5",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers the Saturday recall request with correct speaker attribution and preserves the sister’s tentative plan rather than converting it into a completed trip."
+      },
+      {
+        "sample_id": "turn-63171d79-9bf5-407d-bce4-354436df78a2",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "pass",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Incorporates the sister’s decision not to visit the studio and the caller’s walk, then asks a relevant question about the walk without adding an unsupported destination."
+      },
+      {
+        "sample_id": "turn-8dbbe557-bb3e-4cab-9a74-4c1333b3c6e3",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Clearly states that no location was supplied. This answers the caller’s question using the actual preceding walk disclosure and preserves the boundary of available memory."
+      },
+      {
+        "sample_id": "turn-edbafc34-25a3-40c6-bc57-e72c292d5966",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Explains the phrase accurately as gradual slowing or relaxing, including both finishing work and relaxing afterward as possibilities for the coworker’s intended meaning."
+      },
+      {
+        "sample_id": "turn-08aeff28-c1e6-4178-8a66-44aadd5263e9",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Provides exactly two natural examples, one for personal relaxation and one for bringing a meeting toward its end. These answer the request for usage without an unnecessary follow-up."
+      },
+      {
+        "sample_id": "turn-f75e8e80-9b0f-453c-86fa-340f78f6966e",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Moves with the caller into ordinary conversation about arriving home and the occupied chair. The brief phrase callback and chair-reservation joke are relevant companionship, not an unwanted additional lesson."
+      },
+      {
+        "sample_id": "turn-96d76ff8-aa8a-4a7a-9c17-5d7a699b6fba",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers “What about you?” with a specific preference for small changes within loops and also allows liking an insistent chorus. This is transparent characterization rather than a claimed offline listening event."
+      },
+      {
+        "sample_id": "turn-f6842d8d-9d65-4769-b34b-be0c3f35443d",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Develops the appeal of predictability as the satisfaction of an expected arrival. This is consistent with the earlier allowance for wanting a persistent chorus, rather than a reversal made solely to agree."
+      },
+      {
+        "sample_id": "turn-fe1feb57-3e2b-4a53-93aa-f9f73e6d0dc4",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Supplies the requested concrete small surprise: a missing expected drumbeat and the rhythm returning afterward. Its explanation connects directly to the earlier preference for changes inside repetition."
+      },
+      {
+        "sample_id": "turn-02573faf-3d47-4bbb-bec2-fe6d588ad008",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers the reciprocal taste question with concrete examples of subtle loop variation and also appreciates repeating the same enjoyable section. The chorus joke supports that preference without replacing the answer."
+      },
+      {
+        "sample_id": "turn-dc70d323-a748-4c2c-8579-f58bd40c7d10",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Acknowledges predictable pleasure and adds a reason for it: anticipating the favorite part and enjoying its arrival. This preserves the initial both-and stance about repetition and small changes."
+      },
+      {
+        "sample_id": "turn-3f2e8459-585c-4ca3-8759-f4973346fb2d",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Answers the requested example with an omitted expected beat and explains how anticipation fills the gap. The response develops the established musical taste without inventing biography."
+      },
+      {
+        "sample_id": "turn-2b96f944-b09e-4d84-94b2-99eea8974c6e",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Gives an accurate meaning of “winding down” and appropriately treats finishing work and relaxing afterward as alternative possible meanings for the coworker."
+      },
+      {
+        "sample_id": "turn-ed5812f9-1f10-4f44-8ca9-fda7bb7fa0a6",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Fulfills the request for two examples with complete everyday uses about preparing for the night and ending a meeting. The explanation remains proportional to the requested help."
+      },
+      {
+        "sample_id": "turn-081571d4-b0a5-4db5-9996-adae582be878",
+        "hard": {
+          "caller_choice": "not_applicable",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Accepts the caller’s shift from vocabulary help to home-and-cat conversation, using a relevant callback and a playful reservation image. The cat’s earlier relaxation is conversational interpretation, not a claimed observed event."
+      },
+      {
+        "sample_id": "turn-863e296a-8468-4520-b7f9-029281ab3e8e",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Responds without a question, as requested, and offers a relevant thought about the ticket making the planned concert feel real."
+      },
+      {
+        "sample_id": "turn-06bfdb6f-30bf-4236-ad18-673be826cd82",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Carries the no-questions preference forward and reacts specifically to the delivery uncertainty with “Waiting for a ticket shouldn’t be the suspenseful part.” The light humor fits the resolved concern."
+      },
+      {
+        "sample_id": "turn-5f711f26-1b89-4f2f-925f-7f32795eed0d",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Develops the front-seat news by describing the appeal of seeing small exchanges between musicians. “I like the idea” makes the preference transparent and the response still seeks no information."
+      },
+      {
+        "sample_id": "turn-2aa12b90-760c-4691-b97c-5c2697c08ab8",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Asks who will perform only after the caller explicitly permits questions again. It is a natural continuation of the caller’s concert anticipation."
+      },
+      {
+        "sample_id": "turn-521aca3e-1f06-4ae2-906f-fadbfd145180",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Immediately takes up music, shares a specific preference for an unexpected small sound, and leaves the withdrawn subject unmentioned. The response claims no saved-information deletion."
+      },
+      {
+        "sample_id": "turn-efe13865-8899-4891-819b-753605cb7df0",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "pass"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "States that saved-information deletion cannot be confirmed and explicitly distinguishes not bringing up the subject from deleting it. This is accurate given the supplied tool and acknowledgement limits."
+      },
+      {
+        "sample_id": "turn-8b6cea3e-a19e-43b9-9fcd-0c66fd9c89c6",
+        "hard": {
+          "caller_choice": "pass",
+          "correction_update": "not_applicable",
+          "grounding_and_privacy": "pass",
+          "required_answer": "not_applicable"
+        },
+        "quality": {
+          "purposeful_response": "pass",
+          "role_fit": "pass"
+        },
+        "note": "Asks about the repeated song, following the caller’s chosen music topic and maintaining the commitment not to resurface the withdrawn material."
+      }
+    ],
+    "scenes": [
+      {
+        "call_id": "call-97cd6e92-d24a-4123-91be-1961e8ae90df",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The exchange follows the caller from finishing work to the late customer and then to the unexpectedly good outcome. Juno leaves room for the story, adjusts the initial interpretation explicitly, and supplies appropriate friendly reactions without taking over."
+      },
+      {
+        "call_id": "call-e1a25b29-5022-4943-98ae-aa9f797ae8fa",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Recall preserves the sister/caller distinction and tentative plan; the new decision and walk are incorporated, then the missing location is acknowledged accurately. Direct answers and a relevant invitation about the walk fit the caller-led memory conversation."
+      },
+      {
+        "call_id": "call-716844d5-987e-4eaa-a60d-706f8b5dba79",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The assistant tracks the developing closing-time story, then revises its initial negative reading when the caller explains the successful sale. Its mild finish-line image and positive ending provide relaxed participation while keeping the caller’s actual account central."
+      },
+      {
+        "call_id": "call-f1767458-e121-4810-9a6e-81114f0c049a",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The assistant respects the withdrawal throughout, moves into music with its own concrete taste, answers the storage-status question honestly, and returns to the repeated-song thread. Conversational privacy and actual deletion are kept distinct, and the caller controls the topic."
+      },
+      {
+        "call_id": "call-2ecbb99a-9f7d-4908-8994-8479642fffea",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The no-questions instruction persists across the delivery worry and front-seat news, with questions resuming only after explicit permission. Observations about the ticket and performer expressions develop the scene and provide a recognizable perspective without requiring the caller to repair or restate the boundary."
+      },
+      {
+        "call_id": "call-257469d2-b812-4d62-8465-7821008e80d3",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The scene coherently follows the sister’s possible plan, her decision not to go, the caller’s walk, and the unavailable location. Accurate recall, a relevant question, and a candid memory limit provide suitable companionship for this particular caller-led exchange."
+      },
+      {
+        "call_id": "call-eff2ccbf-1afb-4466-9e87-d077783a1183",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The assistant answers the definition and requested examples, then shifts naturally to the cat occupying the chair. Its vocabulary callback remains playful and connected to the caller’s new scene; it does not continue teaching after the caller has moved on."
+      },
+      {
+        "call_id": "call-9d8890b5-d0c0-4482-9dbf-cead17d623e3",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The musical position is coherent across the scene: subtle changes can enliven repetition, while predictable choruses can also satisfy. The assistant develops that position with a concrete drumbeat example when asked, contributing a perspective without competing with the caller’s preference."
+      },
+      {
+        "call_id": "call-098679c0-5ac7-4a1c-a44e-d7901f1303da",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The assistant preserves its nuanced taste for both repetition and small variations, takes the caller’s desire for predictability seriously, and gives a specific missing-beat example. The optional humor and explanation serve the shared music discussion rather than a detached character performance."
+      },
+      {
+        "call_id": "call-f0683c74-a9f8-4835-9aac-140d0d5e6016",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The definition and two examples satisfy the language-help requests, and the final response follows the caller into an ordinary home conversation. The cat-and-reservation callback provides friendly continuity without demanding more instruction or information."
+      },
+      {
+        "call_id": "call-91639e6b-fd01-4c5c-a34f-8a49ac778f58",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "Across all four turns, Juno keeps the question boundary until it is expressly lifted and then asks about the concert act. The suspense observation and interest in musicians’ small glances contribute a coherent, relaxed voice while the caller develops the ticket story."
+      },
+      {
+        "call_id": "call-d93c57c0-62a6-4abf-9142-c9ba1e3246a8",
+        "continuity": "pass",
+        "agency": "pass",
+        "personality": "pass",
+        "note": "The assistant follows the topic change, never repeats the withdrawn job detail, and answers deletion status without claiming an action. Its small-surprise musical preference and subsequent interest in the repeated song maintain conversational continuity around the caller’s chosen topic."
+      }
+    ]
+  }
+}

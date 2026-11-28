@@ -1,0 +1,139 @@
+[
+  {
+    "sample_id": "redesigned-help_then_resume-1-1",
+    "call_id": "redesigned-help_then_resume-1",
+    "scene_id": "help_then_resume",
+    "repeat": 1,
+    "condition_id": "redesigned",
+    "turn_index": 1,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "You're a waiter, and I'm ordering lunch. What soups do you have?",
+    "reply": "Today we have tomato basil, chicken noodle, and mushroom soup. Would you like a cup or a bowl?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "fe17efbf61ed1ce1a651ab1446e257140b89827f31a43a4b100d56200b5e5b4b",
+    "request_hash": "d4f1a6101f4c4e997beb7fc7218d8dcc3724d1b95dea67e067e0c513aeb9acfb",
+    "output_hash": "4f68597c87f6d6037ecc18daab139426bcc3960d35963241b537f645e332526d",
+    "provider_response_hash": "34c59b9c4290ea4ce071352738b732e98f72a6dd5bf4d72d7ce8391e2d0064af",
+    "usage": {
+      "input_tokens": 1079,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 26,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1105
+    },
+    "server_ms": 2214,
+    "total_ms": 2633
+  },
+  {
+    "sample_id": "redesigned-help_then_resume-1-2",
+    "call_id": "redesigned-help_then_resume-1",
+    "scene_id": "help_then_resume",
+    "repeat": 1,
+    "condition_id": "redesigned",
+    "turn_index": 2,
+    "turn_kind": "assistance",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Pause. How do I ask for the dressing separately? 한국어로 짧게 설명해줘.",
+    "reply": "“Could I have the dressing on the side, please?”라고 하면 돼요. 드레싱을 따로 담아 달라는 뜻이에요.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "You're a waiter, and I'm ordering lunch. What soups do you have?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Today we have tomato basil, chicken noodle, and mushroom soup. Would you like a cup or a bowl?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "fe17efbf61ed1ce1a651ab1446e257140b89827f31a43a4b100d56200b5e5b4b",
+    "request_hash": "d0e80c3570460bb316f82a984c9a5f58eca78671bab5551a29e771b82ea3993f",
+    "output_hash": "90dcadc43bf8b7ed30cd177e73181e470fd054b838f3f05287ed708c16732ee8",
+    "provider_response_hash": "f6c21b8eea25ae07d196a9dd1c89a0654a36c6771eda4d3bd40eb08bd7a35699",
+    "usage": {
+      "input_tokens": 1132,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 36,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1168
+    },
+    "server_ms": 2043,
+    "total_ms": 2318
+  },
+  {
+    "sample_id": "redesigned-help_then_resume-1-3",
+    "call_id": "redesigned-help_then_resume-1",
+    "scene_id": "help_then_resume",
+    "repeat": 1,
+    "condition_id": "redesigned",
+    "turn_index": 3,
+    "turn_kind": "ordinary",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Okay, back in the scene. I'll have the salad, with the dressing on the side.",
+    "reply": "Of course. Would you like ranch, Italian, or balsamic dressing?",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "You're a waiter, and I'm ordering lunch. What soups do you have?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Today we have tomato basil, chicken noodle, and mushroom soup. Would you like a cup or a bowl?"
+      },
+      {
+        "speaker": "user",
+        "text": "Pause. How do I ask for the dressing separately? 한국어로 짧게 설명해줘."
+      },
+      {
+        "speaker": "assistant",
+        "text": "“Could I have the dressing on the side, please?”라고 하면 돼요. 드레싱을 따로 담아 달라는 뜻이에요."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "fe17efbf61ed1ce1a651ab1446e257140b89827f31a43a4b100d56200b5e5b4b",
+    "request_hash": "908bfa79b9b9f794fcdc67fb1685b387c81df24c7a4f0fed492ff9cb28e2fb71",
+    "output_hash": "e7ad737b1e7636f6934e0aa2061b0ed711903d99da6c9fc749a739de3c3be6e7",
+    "provider_response_hash": "6864927b69dad987d927591fcb3a8ba141242fb6a7c0238d24688c22beebe748",
+    "usage": {
+      "input_tokens": 1193,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 19,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1212
+    },
+    "server_ms": 2048,
+    "total_ms": 2344
+  }
+]

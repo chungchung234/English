@@ -1,0 +1,50 @@
+Persona release verification — 2026-11-28 (Asia/Seoul)
+
+Verified at: 2026-11-28T13:00:56.270149+09:00
+Release source: 22eb40a89b0d6ba702c1ca5f1e4e8225555a7306
+Persona implementation: ce59138120f0d988e03443773e5de8c0399cf954
+Baseline source: 6defaaec8c5948935e67f655a8fa95c5fd10613d
+Site: https://chungchung234.github.io/English/
+CI: https://github.com/chungchung234/English/actions/runs/46104854832
+Initial CI https://github.com/chungchung234/English/actions/runs/46103947233
+failed because the idle-time browser fixture advanced ten minutes before the
+opening transcript save ACK had settled. The release follow-up waits for exact
+client outbox removal before advancing time, retaining the no-warning assertion.
+The affected full browser suite passed locally after this test-only fix.
+
+Final CI conclusion: success. Required type/unit/database/memory/learning,
+character-presence and complete browser-flow checks passed before Pages publish.
+
+Backend project: zsapmrcurmzgsaccscwe
+Backend status/version: ACTIVE / 18
+Downloaded compiled ESZIP SHA256: 9f41270f543b3a97a08b82fffd8681565939a86104e3d98d0aa0189e52cf8713
+The compiled deployment contains Juno friend v8, all three authored-v3 policies,
+and qualified-current-turn-v1. Old Juno friend v6/v7 markers are absent.
+This checks deployed compiled markers, not byte identity with uncompiled TS.
+Migration 202611280001 was applied before the function and its recorded SHA256
+is 1f8757cc80b2a17a321047446ec971b22513b142292aaf989d0572fd1c830b3c.
+
+Published build: git:22eb40a89b0d6ba702c1ca5f1e4e8225555a7306
+Live Chromium views: 390x844 and 1280x900. Both loaded this exact build and the
+intended backend, rendered the email sign-in controls, and had no horizontal
+overflow or page errors. Actual screenshots were inspected after publication.
+The sign-in request was not sent to any real user's mailbox.
+
+Production access check used a temporary synthetic account: unapproved 403,
+database approval 200 without changing an email-list secret, revoked 403.
+All three active voice policies returned authored-v3. Temporary approval and
+account were removed. Existing customer accounts were not used for sign-in.
+
+Writing gate: final Juno v8 development 38/38 and separate holdout 48/48 passed.
+The holdout's eight original applicability disagreements and independent third
+adjudications remain in the evidence package. The rejected v7 candidate is also
+preserved. Read persona-revision-20261128.txt and artifacts/persona-20261128/
+for the complete scope, original reviews, failure records and reproducible gates.
+
+Actual provider synthesis plus native Chromium playback completed for three v8
+synthetic scripts. This is not physical microphone-to-ear or human listening
+validation. No causal speed improvement, human satisfaction or quality superiority
+over the baseline is claimed by the scripted comparison.
+
+This record is committed after release verification. That documentation-only
+commit does not change the application source or the published build above.

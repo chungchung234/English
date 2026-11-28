@@ -1,0 +1,8 @@
+{
+  "method": "Read-only check of the account identified during the earlier access investigation; no sign-in request sent. HY was an inferred name abbreviation, not a literal email prefix or a separately confirmed user identity.",
+  "state": {
+    "email_verified": true,
+    "not_banned": true,
+    "approved": true
+  }
+}

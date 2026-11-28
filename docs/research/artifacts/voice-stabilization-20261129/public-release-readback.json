@@ -1,0 +1,36 @@
+{
+  "site": "https://chungchung234.github.io/English/",
+  "expected": "git:7b523d267518fc9b4adc61535b0a49f32de8c142",
+  "screens": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "build": "git:7b523d267518fc9b4adc61535b0a49f32de8c142",
+      "project": "https://zsapmrcurmzgsaccscwe.supabase.co",
+      "email": "email",
+      "sendCode": false,
+      "overflow": false,
+      "screenshot_sha256": "d81e8174cabed8b5b689fdfc71cc2fbe1f99f6cd8b5c33928018d65f94c06713",
+      "screenshot_filename": "voice-stabilization-login-390.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "build": "git:7b523d267518fc9b4adc61535b0a49f32de8c142",
+      "project": "https://zsapmrcurmzgsaccscwe.supabase.co",
+      "email": "email",
+      "sendCode": false,
+      "overflow": false,
+      "screenshot_sha256": "b2955e6294f67ba8e6090ae029037e4b0dd3921e34e67d491985497def774aa8",
+      "screenshot_filename": "voice-stabilization-login-1280.png"
+    }
+  ],
+  "verified_at": "2026-11-29T08:53:23.469158+09:00",
+  "screenshots_visually_inspected": true,
+  "page_errors": [],
+  "customer_authentication_requests_sent": false
+}

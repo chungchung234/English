@@ -1,0 +1,16 @@
+{
+  "project": "zsapmrcurmzgsaccscwe",
+  "status": "ACTIVE",
+  "version": 20,
+  "compiled_bundle_sha256": "a355d38f4ab1da9ac2ed5f3291d8737ae2e9eed326408606b2709f954b66ed0a",
+  "compiled_policy_markers": {
+    "2026-11-29-juno-friend-v11": true,
+    "2026-11-29-juno-authored-v4": true,
+    "2026-11-28-alex-authored-v3": true,
+    "2026-11-28-mia-authored-v3": true,
+    "qualified-current-turn-v1": true,
+    "authored_dialogue_server_ready": true,
+    "turn_nonce": true
+  },
+  "method": "Management API active deployment metadata plus downloaded ESZIP compiled policy markers; not a claim of original TS byte equality"
+}

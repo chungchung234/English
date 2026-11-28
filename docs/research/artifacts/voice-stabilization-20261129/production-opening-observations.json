@@ -1,0 +1,100 @@
+{
+  "source_commit": "7b523d267518fc9b4adc61535b0a49f32de8c142",
+  "scope": "Three startup-only synthetic HTTP observations using the deployed coach function and one temporary approved account. Normal call connection, WebRTC, audio rendering, and hearing are outside this probe. Native render and software turn tests have their own evidence.",
+  "routing": {
+    "deployed_config": {
+      "elapsed_ms": 1696,
+      "response_region": "us-east-2",
+      "policy_version": "2026-11-29-juno-authored-v4",
+      "configured_region": "ap-northeast-1"
+    },
+    "production_app": "Config uses automatic routing. The selected authored companion pins context, voice, response, cancellation, and playback to its advertised invocation region.",
+    "isolated_opening": "The earlier isolated script used automatic routing for context and pinned only dialogue-response. Its unpinned context response region was not recorded. It did not establish whether the pinned worker had handled any preceding request.",
+    "deployed_probe": "This run pinned all three context and response pairs through the actual app routing helper. Headers confirm the target region on every pair. First observed cache state is unknown."
+  },
+  "observations": [
+    {
+      "sample": 1,
+      "worker_cache_state_observation": "first_observed_cache_state_unknown",
+      "context_http_ms": 2165,
+      "context_response_region": "ap-northeast-1",
+      "dialogue_response_region": "ap-northeast-1",
+      "response_http_dispatch_utc": "2026-11-28T23:46:26.672Z",
+      "response_http_headers_ms": 3792,
+      "response_first_body_bytes_ms": 3797,
+      "response_text_frame_ms": 3797,
+      "response_complete_matched_pcm_ms": 5717,
+      "context_plus_response_http_ms": 7882,
+      "reported_author_ms": 3395,
+      "reported_synthesis_ms": 1458,
+      "reported_stream_total_ms": 4853,
+      "http_minus_reported_stream_ms": 864,
+      "estimated_dispatch_to_measured_stream_begin_ms": 298,
+      "estimated_edge_ready_to_complete_pcm_ms": 566,
+      "pcm_source_frames": 80400
+    },
+    {
+      "sample": 2,
+      "worker_cache_state_observation": "preceded_by_successful_same_region_probe",
+      "context_http_ms": 341,
+      "context_response_region": "ap-northeast-1",
+      "dialogue_response_region": "ap-northeast-1",
+      "response_http_dispatch_utc": "2026-11-28T23:46:33.540Z",
+      "response_http_headers_ms": 2535,
+      "response_first_body_bytes_ms": 2536,
+      "response_text_frame_ms": 2536,
+      "response_complete_matched_pcm_ms": 4587,
+      "context_plus_response_http_ms": 4928,
+      "reported_author_ms": 1874,
+      "reported_synthesis_ms": 1537,
+      "reported_stream_total_ms": 3411,
+      "http_minus_reported_stream_ms": 1176,
+      "estimated_dispatch_to_measured_stream_begin_ms": 560,
+      "estimated_edge_ready_to_complete_pcm_ms": 616,
+      "pcm_source_frames": 69600
+    },
+    {
+      "sample": 3,
+      "worker_cache_state_observation": "preceded_by_successful_same_region_probe",
+      "context_http_ms": 688,
+      "context_response_region": "ap-northeast-1",
+      "dialogue_response_region": "ap-northeast-1",
+      "response_http_dispatch_utc": "2026-11-28T23:46:39.643Z",
+      "response_http_headers_ms": 2250,
+      "response_first_body_bytes_ms": 2254,
+      "response_text_frame_ms": 2255,
+      "response_complete_matched_pcm_ms": 4067,
+      "context_plus_response_http_ms": 4755,
+      "reported_author_ms": 1961,
+      "reported_synthesis_ms": 1600,
+      "reported_stream_total_ms": 3561,
+      "http_minus_reported_stream_ms": 506,
+      "estimated_dispatch_to_measured_stream_begin_ms": 200,
+      "estimated_edge_ready_to_complete_pcm_ms": 306,
+      "pcm_source_frames": 88800
+    }
+  ],
+  "isolated_opening_outlier": {
+    "http_dispatch_to_pcm_ms": 20453,
+    "measured_stream_ms": 3639,
+    "estimated_dispatch_to_stream_begin_ms": 16287,
+    "estimated_edge_ready_to_local_pcm_file_ms": 527,
+    "report": "voice-stabilization-opening-latency.json"
+  },
+  "interpretation": [
+    "The 20.453-second isolated observation remains in the record. These three deployed observations range from 4.067 to 5.717 seconds from response dispatch through complete PCM.",
+    "The first pinned context was slower than the subsequent two in this sample. Natural traffic and worker affinity were uncontrolled, so this does not establish a cold-start effect.",
+    "The isolated outlier primarily preceded measured stream work. Available logs lack correlated timings for client proxy transit, Supabase ingress or worker initialization, hosted authentication or approval checks, and request-body handling. They do not establish a component cause or general speed improvement.",
+    "Cross-system estimates compare client UTC and provider log timestamps without a calibrated common clock. Context and configuration include endpoint authorization. The context-plus-response sum accounts for the two measured HTTP operations only."
+  ],
+  "playback_contract": "Each response had canonical text, audio, timing and stream completion frames, the authored owner nonce matched, and the server PCM manifest reported matched transcript verification. These HTTP probes did not exercise AudioWorklet playback.",
+  "provider_usage": {
+    "calls": 6,
+    "estimated_usd": "0.0088073"
+  },
+  "cleanup": {
+    "approval": true,
+    "account": true,
+    "verified_no_rows": true
+  }
+}

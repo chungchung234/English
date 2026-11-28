@@ -1,0 +1,92 @@
+Voice stability deployment verification — 2026-11-29 (Asia/Seoul)
+
+Release source: 7b523d267518fc9b4adc61535b0a49f32de8c142
+Baseline source: c8ff8ac7388d1a707d3fd9e784e9c9075a203406
+Site: https://chungchung234.github.io/English/
+CI: https://github.com/chungchung234/English/actions/runs/46202834258
+CI conclusion: success. Build and Pages publication both completed successfully.
+Published build: git:7b523d267518fc9b4adc61535b0a49f32de8c142
+Live Chromium views at 390x844 and 1280x900 loaded this exact build and the
+intended backend. Email login controls rendered, with no page errors or horizontal
+overflow. Both full-page screenshots were opened and visually inspected.
+No authentication request was sent to a customer's email address.
+
+Purpose and scope
+
+The product remains a reciprocal character conversation with substantive
+opinions, tastes and stories. The existing local voice analyzer, floor owner,
+verified PCM player and diagnostic path were corrected in place. The obsolete
+per-candidate gesture-dismissal bridge was removed. Juno's researched persona
+was preserved while unsupported action assumptions and cache-prefix ordering
+were corrected. No parallel controller or model-based intent classifier was
+added. Read voice-stabilization-20261129.txt for causes, decisions and limits.
+
+GPT-6.2 Astra handled architecture and independent review. GPT-6.2 Sol handled
+implementation and runtime verification. Application writer/synthesis models
+remained gpt-6.1-sol / gpt-realtime-2.1-mini.
+
+Backend and schema
+
+Project: zsapmrcurmzgsaccscwe. Active function version: 20.
+Downloaded compiled ESZIP SHA256:
+a355d38f4ab1da9ac2ed5f3291d8737ae2e9eed326408606b2709f954b66ed0a
+Readback confirmed Juno friend-v11 / authored-v4, unchanged Alex and Mia
+authored-v3, qualified-current-turn-v1, and correlated server-ready identity.
+This is a compiled-policy check, not uncompiled TypeScript byte equality.
+
+Migration: 202611290001_authored_call_diagnostics.sql
+Recorded migration SHA256:
+029b340c929375d527130e0db78ac03f6bbdb9fc2291678965ebbc071b8ec7fa
+Production validator accepted both new authored and legacy diagnostic receipts
+and rejected an unknown private field. Existing table/RPC ownership is retained.
+
+Checks on the frozen production source
+
+Source SHA256: 27251519af1ccbe9a15e0751c6db464870438f2c49e261ca7fe8f7c42db0f540
+All 163 recorded production files remained unchanged after the final checks.
+Types, 901 unit/database tests, memory, optional-learning and character-presence
+checks passed locally and in CI. The complete browser suite passed in both,
+including all 24 authored dialogue cases. The native two-reflection regression
+now runs in the existing CI browser suite at both 44.1 and 48 kHz.
+
+The old synthetic integration cancelled three replies per sample rate when
+playback was reflected into microphone input. The candidate completed the
+original reply without echo-driven cancellation at either rate while preserving
+independent caller interruption, delayed Stop and ordered question fragments.
+Provider-generated baseline/candidate PCM rendered every frame in Chromium.
+These are engineering checks, not physical phone or human listening evidence.
+
+Post-deployment provider observations
+
+Three synthetic openings used the deployed function and actual app routing
+helper. Config routed automatically; every context and response reached the
+advertised ap-northeast-1 region and returned the expected authored-v4 policy.
+Response dispatch to complete matched PCM: 5.717 / 4.587 / 4.067 seconds.
+Context plus response: 7.882 / 4.928 / 4.755 seconds, excluding WebRTC setup,
+rendering and hearing. All three streams completed with the expected manifest.
+The temporary synthetic account, approval and sessions were removed and their
+absence verified. No sign-in request was sent to a real user's mailbox.
+
+The earlier isolated 20.453-second opening is retained. Approximately 16.3
+seconds preceded its measured stream work. Its harness pinned only response,
+whereas the production app pins context as well. Available logs cannot identify
+the component responsible for that delay. The three deployed observations do
+not prove a cold-start cause, a general latency improvement or phone-to-ear
+performance. Whole-clip authoring and verification still impose a latency floor.
+Very quiet callers at -12 dB relative to playback can miss the interruption
+gate; physical devices and more complex room responses remain unverified.
+
+Access follow-up
+
+The account identified during the earlier access investigation remains email
+confirmed, not banned and approved in the database. The original failure was
+missing service approval despite an existing authenticated account. HY was an
+inferred name abbreviation, not an email prefix or independently reconfirmed
+identity. No customer authentication credentials were used for this check.
+
+Evidence: artifacts/voice-stabilization-20261129/index.json. The package contains
+sanitized post-deployment timings, backend/schema readback and access booleans;
+no customer email, transcript, account ID or secret is included. Both original
+persona reviews, their disagreement and independent adjudication are retained.
+
+This documentation-only follow-up does not change the published application.

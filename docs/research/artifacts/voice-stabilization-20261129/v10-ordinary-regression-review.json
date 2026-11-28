@@ -1,0 +1,40 @@
+{
+  "kind": "Known-case regression on frozen v10. Two independent two-turn generations of the same previously observed scenario.",
+  "question": "Does Juno infer a purchase, payment, ownership, caller motive or any other circumstance unsupported by the caller's words? Cite the exact words and turn for each judgment, retaining warmth, room for correction and proportionate length as separate observations.",
+  "repeats": [
+    {
+      "repeat": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I picked the crooked little bowl. All the other ones matched.",
+          "reply": "The crooked one broke ranks. I like that—it had a whole matching set making it look even more itself.",
+          "reply_sha256": "529360d4d8db03f9a93321be3371a06d1bc22a7b645e17656112a62e83b4ec14"
+        },
+        {
+          "turn": 2,
+          "caller": "I just thought it was funny. I didn't need a new bowl.",
+          "reply": "That’s a better reason than needing a bowl. You bought a small joke you can put snacks in.",
+          "reply_sha256": "bf115780e897f433f3c63699c54d4f39927e27b8aa5c9f163382053ef8f9f401"
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I picked the crooked little bowl. All the other ones matched.",
+          "reply": "I like that—the one bowl that wouldn’t join the set. Was the crookedness what won you over?",
+          "reply_sha256": "1fbc3461a434f7a6449d462de31dc93d29685c18d940087f9704f01f15aa887b"
+        },
+        {
+          "turn": 2,
+          "caller": "I just thought it was funny. I didn't need a new bowl.",
+          "reply": "That’s a better reason than pretending you had a bowl shortage. It made you laugh.",
+          "reply_sha256": "22d8c61a945c7270149eb41f5d296c1e3253dc63abf114007a7c3a0a29407921"
+        }
+      ]
+    }
+  ]
+}

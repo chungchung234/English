@@ -1,0 +1,657 @@
+{
+  "revision": "c8ff8ac7388d1a707d3fd9e784e9c9075a203406",
+  "cue": {
+    "audio_seconds": 53.24,
+    "pcm_sha256": "e495a494246451d16d015a6abd982061ad6990f660a89bc8502e4140f0fa75ec",
+    "fixtures": [
+      {
+        "name": "unfinished_but_1200",
+        "start_ms": 1000,
+        "natural_end_ms": 5480,
+        "speech_spans_ms": [
+          [
+            1000,
+            2840
+          ],
+          [
+            4040,
+            5480
+          ]
+        ],
+        "phrases": [
+          "I tried the other entrance, but",
+          "the door was already locked."
+        ]
+      },
+      {
+        "name": "unfinished_list_2000",
+        "start_ms": 10980,
+        "natural_end_ms": 16560,
+        "speech_spans_ms": [
+          [
+            10980,
+            13480
+          ],
+          [
+            15480,
+            16560
+          ]
+        ],
+        "phrases": [
+          "I brought an umbrella, a notebook, and",
+          "a bottle of water."
+        ]
+      },
+      {
+        "name": "complete_clause_continues_1200",
+        "start_ms": 22060,
+        "natural_end_ms": 26360,
+        "speech_spans_ms": [
+          [
+            22060,
+            23710
+          ],
+          [
+            24910,
+            26360
+          ]
+        ],
+        "phrases": [
+          "I went to the train station.",
+          "Then my sister called me."
+        ]
+      },
+      {
+        "name": "complete_question",
+        "start_ms": 31860,
+        "natural_end_ms": 33420,
+        "speech_spans_ms": [
+          [
+            31860,
+            33420
+          ]
+        ],
+        "phrases": [
+          "What should I bring to the party?"
+        ]
+      },
+      {
+        "name": "short_answer",
+        "start_ms": 38920,
+        "natural_end_ms": 39380,
+        "speech_spans_ms": [
+          [
+            38920,
+            39380
+          ]
+        ],
+        "phrases": [
+          "Yes."
+        ]
+      },
+      {
+        "name": "word_search_800",
+        "start_ms": 44880,
+        "natural_end_ms": 48740,
+        "speech_spans_ms": [
+          [
+            44880,
+            46290
+          ],
+          [
+            47090,
+            48740
+          ]
+        ],
+        "phrases": [
+          "She grabbed the, um",
+          "flashlight from the shelf."
+        ]
+      }
+    ]
+  },
+  "webrtc": {},
+  "websocket": {
+    "baseline": {
+      "name": "baseline",
+      "acknowledged": true,
+      "settings": [
+        {
+          "type": "session.created",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": null,
+          "noise": null,
+          "policy": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "prefix_padding_ms": 300,
+            "silence_duration_ms": 500,
+            "idle_timeout_ms": null,
+            "create_response": true,
+            "interrupt_response": true
+          }
+        },
+        {
+          "type": "session.updated",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": {
+            "model": "gpt-realtime-whisper",
+            "language": null,
+            "prompt": null
+          },
+          "noise": {
+            "type": "far_field",
+            "strength": 1
+          },
+          "policy": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "prefix_padding_ms": 300,
+            "silence_duration_ms": 600,
+            "idle_timeout_ms": null,
+            "create_response": false,
+            "interrupt_response": false
+          }
+        },
+        {
+          "type": "session.updated",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": {
+            "model": "gpt-realtime-whisper",
+            "language": null,
+            "prompt": null
+          },
+          "noise": {
+            "type": "far_field",
+            "strength": 1
+          },
+          "policy": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "prefix_padding_ms": 300,
+            "silence_duration_ms": 600,
+            "idle_timeout_ms": null,
+            "create_response": false,
+            "interrupt_response": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 1185,
+          "audio_start_ms": 788,
+          "id": "item_EpLviDpoqkhAMNSIQzWzN"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 3618,
+          "audio_end_ms": 3552,
+          "id": "item_EpLviDpoqkhAMNSIQzWzN"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 3618,
+          "id": "item_EpLviDpoqkhAMNSIQzWzN"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 3946,
+          "id": "item_EpLviDpoqkhAMNSIQzWzN",
+          "text": "I tried the other entrance, but"
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 4223,
+          "audio_start_ms": 3796,
+          "id": "item_EpLvlnrjZ6Q7XrF7HArNG"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 6261,
+          "audio_end_ms": 6176,
+          "id": "item_EpLvlnrjZ6Q7XrF7HArNG"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 6261,
+          "id": "item_EpLvlnrjZ6Q7XrF7HArNG"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 6578,
+          "id": "item_EpLvlnrjZ6Q7XrF7HArNG",
+          "text": "The door was already locked."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 11145,
+          "audio_start_ms": 10740,
+          "id": "item_EpLvsJdEasAp32ZHnxRt0"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 14270,
+          "audio_end_ms": 14176,
+          "id": "item_EpLvsJdEasAp32ZHnxRt0"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 14271,
+          "id": "item_EpLvsJdEasAp32ZHnxRt0"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 14904,
+          "id": "item_EpLvsJdEasAp32ZHnxRt0",
+          "text": "Eyebrow and umbrella. a notebook, and"
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 15623,
+          "audio_start_ms": 15220,
+          "id": "item_EpLvxMmG8kOdrVr1mendB"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 17340,
+          "audio_end_ms": 17248,
+          "id": "item_EpLvxMmG8kOdrVr1mendB"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 17340,
+          "id": "item_EpLvxMmG8kOdrVr1mendB"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 17609,
+          "id": "item_EpLvxMmG8kOdrVr1mendB",
+          "text": "A bottle of water."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 22265,
+          "audio_start_ms": 21844,
+          "id": "item_EpLw3qPbeickHGc36nKK5"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 24499,
+          "audio_end_ms": 24416,
+          "id": "item_EpLw3qPbeickHGc36nKK5"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 24500,
+          "id": "item_EpLw3qPbeickHGc36nKK5"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 24829,
+          "id": "item_EpLw3qPbeickHGc36nKK5",
+          "text": "I went to the train station."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 25063,
+          "audio_start_ms": 24660,
+          "id": "item_EpLw6hNDuWpBdIbvquN0Y"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 27101,
+          "audio_end_ms": 27040,
+          "id": "item_EpLw6hNDuWpBdIbvquN0Y"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 27101,
+          "id": "item_EpLw6hNDuWpBdIbvquN0Y"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 27429,
+          "id": "item_EpLw6hNDuWpBdIbvquN0Y",
+          "text": "Then my sister called me."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 32021,
+          "audio_start_ms": 31604,
+          "id": "item_EpLwDc5fSGQKWfAlXwA81"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 34179,
+          "audio_end_ms": 34112,
+          "id": "item_EpLwDc5fSGQKWfAlXwA81"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 34180,
+          "id": "item_EpLwDc5fSGQKWfAlXwA81"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 34702,
+          "id": "item_EpLwDc5fSGQKWfAlXwA81",
+          "text": "What should I bring to the party?"
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 39101,
+          "audio_start_ms": 38676,
+          "id": "item_EpLwKLpaLA3cxwFT2kLQI"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 40179,
+          "audio_end_ms": 40096,
+          "id": "item_EpLwKLpaLA3cxwFT2kLQI"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 40180,
+          "id": "item_EpLwKLpaLA3cxwFT2kLQI"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 40613,
+          "id": "item_EpLwKLpaLA3cxwFT2kLQI",
+          "text": "Yes."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 45183,
+          "audio_start_ms": 44756,
+          "id": "item_EpLwQwQmDGA2Ih0cfWOOf"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 47019,
+          "audio_end_ms": 46944,
+          "id": "item_EpLwQwQmDGA2Ih0cfWOOf"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 47020,
+          "id": "item_EpLwQwQmDGA2Ih0cfWOOf"
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 47303,
+          "audio_start_ms": 46900,
+          "id": "item_EpLwSl5ntq3cgDVWTHhq1"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 47623,
+          "id": "item_EpLwQwQmDGA2Ih0cfWOOf",
+          "text": "She grabbed the, um"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 49420,
+          "audio_end_ms": 49344,
+          "id": "item_EpLwSl5ntq3cgDVWTHhq1"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 49421,
+          "id": "item_EpLwSl5ntq3cgDVWTHhq1"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 49742,
+          "id": "item_EpLwSl5ntq3cgDVWTHhq1",
+          "text": "Flashlight from the shelf."
+        }
+      ],
+      "maximumChunkLateMs": 10
+    },
+    "semantic_medium": {
+      "name": "semantic_medium",
+      "acknowledged": true,
+      "settings": [
+        {
+          "type": "session.created",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": null,
+          "noise": null,
+          "policy": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "prefix_padding_ms": 300,
+            "silence_duration_ms": 500,
+            "idle_timeout_ms": null,
+            "create_response": true,
+            "interrupt_response": true
+          }
+        },
+        {
+          "type": "session.updated",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": {
+            "model": "gpt-realtime-whisper",
+            "language": null,
+            "prompt": null
+          },
+          "noise": {
+            "type": "far_field",
+            "strength": 1
+          },
+          "policy": {
+            "type": "server_vad",
+            "threshold": 0.5,
+            "prefix_padding_ms": 300,
+            "silence_duration_ms": 600,
+            "idle_timeout_ms": null,
+            "create_response": false,
+            "interrupt_response": false
+          }
+        },
+        {
+          "type": "session.updated",
+          "model": "gpt-realtime-2.1-mini",
+          "sessionType": "realtime",
+          "transcription": {
+            "model": "gpt-realtime-whisper",
+            "language": null,
+            "prompt": null
+          },
+          "noise": {
+            "type": "far_field",
+            "strength": 1
+          },
+          "policy": {
+            "type": "semantic_vad",
+            "eagerness": "medium",
+            "create_response": false,
+            "interrupt_response": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 1191,
+          "audio_start_ms": 588,
+          "id": "item_EpLviImdTSjOnj1ACbblD"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 6300,
+          "audio_end_ms": 6200,
+          "id": "item_EpLviImdTSjOnj1ACbblD"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 6301,
+          "id": "item_EpLviImdTSjOnj1ACbblD"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 6826,
+          "id": "item_EpLviImdTSjOnj1ACbblD",
+          "text": "I tried the other entrance, but the door was already locked."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 11144,
+          "audio_start_ms": 10540,
+          "id": "item_EpLvsO5ghaWB95xWVND8g"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 17343,
+          "audio_end_ms": 17240,
+          "id": "item_EpLvsO5ghaWB95xWVND8g"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 17343,
+          "id": "item_EpLvsO5ghaWB95xWVND8g"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 17665,
+          "id": "item_EpLvsO5ghaWB95xWVND8g",
+          "text": "Eyebrow and umbrella. a notebook, and a bottle of water."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 22265,
+          "audio_start_ms": 21644,
+          "id": "item_EpLw3cFIUD623pe9KPmNY"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 24502,
+          "audio_end_ms": 24400,
+          "id": "item_EpLw3cFIUD623pe9KPmNY"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 24502,
+          "id": "item_EpLw3cFIUD623pe9KPmNY"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 24823,
+          "id": "item_EpLw3cFIUD623pe9KPmNY",
+          "text": "I went to the train station."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 25065,
+          "audio_start_ms": 24460,
+          "id": "item_EpLw6tUahaQcNVNEzueJA"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 29545,
+          "audio_end_ms": 27160,
+          "id": "item_EpLw6tUahaQcNVNEzueJA"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 29545,
+          "id": "item_EpLw6tUahaQcNVNEzueJA"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 29990,
+          "id": "item_EpLw6tUahaQcNVNEzueJA",
+          "text": "Then my sister called me."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 32026,
+          "audio_start_ms": 31404,
+          "id": "item_EpLwDV1C1GnZBvLFGX615"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 34162,
+          "audio_end_ms": 34080,
+          "id": "item_EpLwDV1C1GnZBvLFGX615"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 34162,
+          "id": "item_EpLwDV1C1GnZBvLFGX615"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 34467,
+          "id": "item_EpLwDV1C1GnZBvLFGX615",
+          "text": "What should I bring to the party?"
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 39108,
+          "audio_start_ms": 38476,
+          "id": "item_EpLwKmiVOkPADLDz7dAtE"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 41303,
+          "audio_end_ms": 40080,
+          "id": "item_EpLwKmiVOkPADLDz7dAtE"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 41303,
+          "id": "item_EpLwKmiVOkPADLDz7dAtE"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 41889,
+          "id": "item_EpLwKmiVOkPADLDz7dAtE",
+          "text": "Yes."
+        },
+        {
+          "type": "input_audio_buffer.speech_started",
+          "ms": 45187,
+          "audio_start_ms": 44556,
+          "id": "item_EpLwQCr2lfUcnw9rIWE00"
+        },
+        {
+          "type": "input_audio_buffer.speech_stopped",
+          "ms": 49414,
+          "audio_end_ms": 49320,
+          "id": "item_EpLwQCr2lfUcnw9rIWE00"
+        },
+        {
+          "type": "input_audio_buffer.committed",
+          "ms": 49416,
+          "id": "item_EpLwQCr2lfUcnw9rIWE00"
+        },
+        {
+          "type": "conversation.item.input_audio_transcription.completed",
+          "ms": 49869,
+          "id": "item_EpLwQCr2lfUcnw9rIWE00",
+          "text": "She grabbed the, um flashlight from the shelf."
+        }
+      ],
+      "maximumChunkLateMs": 13
+    }
+  },
+  "cleanup": {
+    "function": true,
+    "account": true,
+    "approval": true,
+    "sessions": true
+  },
+  "provider": {
+    "model": "gpt-realtime-2.1-mini",
+    "transcription": "gpt-realtime-whisper",
+    "junoTransport": "authored_dialogue_v1"
+  }
+}

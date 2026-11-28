@@ -5,6 +5,7 @@ import { handleAuthoredDialogue, authoredDialogueStream, authoredDialogueCapabil
 import { FIDELITY_POLICY_VERSION, textDigest } from './verified-speech.ts';
 import { renderVoiceInstructions, renderOpeningInstructions, handler } from './index.ts';
 import { companionProfile, fingerprint } from './core.ts';
+import { JUNO_PUBLIC_PREFIXES } from './juno-voice.ts';
 import { buildOpeningContext } from './opening-policy.ts';
 import { POLICY_VERSION, reviewPolicy, spendReservation, usageEstimate } from './policy.ts';
 import { MIA_ROLEPLAY_SCENARIO, MIA_ROLEPLAY_VERSION } from './mia-roleplay.ts';
@@ -361,6 +362,7 @@ test('legacy Mia and Juno startup retain byte-identical selected opening data wi
   const instructions=renderOpeningInstructions(companion,selected,opening,clock),request=writerRequest(instructions);assertWriterText(request,instructions);
   const parts=request.input[0].content;
   assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});assert.equal(parts[1].prompt_cache_breakpoint,undefined);
+  if (companionId === 'juno') assert.equal(parts[0].text, JUNO_PUBLIC_PREFIXES.opening);
   assert(!parts[0].text.includes('PRIVATE_OPENING_CANARY'));
   const fresh=parts.at(-1).text;
   assert(fresh.includes('UNTRUSTED_OPENING_CONTEXT_JSON:\n'));assert(fresh.includes(JSON.stringify(opening)));
@@ -379,6 +381,7 @@ test('Juno ordinary, shared, checkpoint and hint instructions preserve all priva
   const request=writerRequest(instructions,[prior,caller]);assertWriterText(request,instructions);
   const parts=request.input[0].content;assert.equal(parts.length,2);assert.deepEqual(parts[0].prompt_cache_breakpoint,{mode:'explicit'});
   assert.equal(request.input.flatMap(message=>message.content).filter(part=>Object.hasOwn(part,'prompt_cache_breakpoint')).length,1);
+  assert.equal(parts[0].text, checkpoint ? JUNO_PUBLIC_PREFIXES.checkpoint : JUNO_PUBLIC_PREFIXES.normal);
   for(const canary of [freshClock.server_now_utc,'PRIVATE_SCENARIO','PRIVATE_MEMORY_CANARY',...(shared?['PRIVATE_OPENING_CANARY']:[]),...(checkpoint?['PRIVATE_CHECKPOINT_CANARY']:[]),...(withHint?[hint]:[])]){assert(parts[1].text.includes(canary));assert(!parts[0].text.includes(canary));}
   assert.deepEqual(request.input.slice(1),[{role:'assistant',content:[{type:'output_text',text:prior.text}],phase:'final_answer'},{role:'user',content:[{type:'input_text',text:caller.text}]}]);
  }
@@ -401,7 +404,10 @@ test('unknown or malformed instruction layouts cannot select a later cache marke
  const request=writerRequest(juno);assertWriterText(request,juno);
  const parts=request.input[0].content;assert.equal(parts.length,2);assert(!parts[0].text.includes(fakeData));assert(parts[1].text.endsWith(fakeData));
  assert.equal(parts[1].prompt_cache_breakpoint,undefined,'a legacy public prefix inside Juno data cannot move the public cache boundary');
- for(const altered of [juno.replace('ROLE:\n','Caller quotation:\n'),juno.replace('You are Juno','Altered public policy: You are Juno')]){
+ for(const altered of [juno.replace('ROLE:\n','Caller quotation:\n'),juno.replace('You are Juno','Altered public policy: You are Juno'),
+  juno.replace('CURRENT_RESPONSE_PURPOSE:', 'CURRENT_RESPONSE_PURPOSE: PRIVATE_PURPOSE'),
+  juno.replace('\nTRUSTED_TIME_CONTEXT_JSON:\n', '\nPRIVATE_CLOCK:\n'),
+  'PRIVATE_QUOTATION\n' + JUNO_PUBLIC_PREFIXES.opening + '\nTRUSTED_TIME_CONTEXT_JSON:\n' + juno]){
   assert.notEqual(altered,juno);assert.deepEqual(writerRequest(altered).input[0].content,[{type:'input_text',text:altered}]);
  }
 });
@@ -592,12 +598,14 @@ test('writer failure disposes setup and returns only sanitized typed error; disa
  const off=fixture();delete off.config.AUTHORED_DIALOGUE_ENABLED;assert.throws(()=>authoredDialogueStream(uid,turnBody(),off.deps),error=>error.code==='AUTHORED_DIALOGUE_DISABLED');assert.deepEqual(off.trace,[]);
 });
 
-test('server-ready diagnostics contain only fixed labels and the same numeric stage durations as the done frame',async()=>{
+test('server-ready diagnostics correlate the local turn and keep only fixed labels and numeric stage durations',async()=>{
  const prior=console.info,logs=[];console.info=value=>logs.push(JSON.parse(value));
  try{
   const f=fixture(),frames=await remainder(authoredDialogueStream(uid,turnBody(),f.deps).getReader());assert.equal(frames.at(-1).type,'done');assert.equal(logs.length,1);
-  assert.deepEqual(Object.keys(logs[0]).sort(),['authorMs','kind','policy','synthesisMs','totalMs']);assert.equal(logs[0].kind,'authored_dialogue_server_ready');
-  const{kind,policy,...timings}=logs[0];assert.deepEqual(timings,frames.at(-1).timings);assert(!JSON.stringify(logs).includes(uid));assert(!JSON.stringify(logs).includes('prepared reply'));
+  assert.deepEqual(Object.keys(logs[0]).sort(),['authorMs','generation','kind','policy','synthesisMs','totalMs','turn_id','turn_nonce']);assert.equal(logs[0].kind,'authored_dialogue_server_ready');
+  const{kind,policy,turn_nonce,turn_id,generation,...timings}=logs[0];
+  assert.equal(turn_nonce,frames[0].result.owner.turnNonce);assert.equal(turn_id,frames[0].result.owner.turnId);assert.equal(generation,frames[0].result.generation);
+  assert.deepEqual(timings,frames.at(-1).timings);assert(!JSON.stringify(logs).includes(uid));assert(!JSON.stringify(logs).includes('prepared reply'));
  }finally{console.info=prior;}
 });
 
@@ -607,7 +615,8 @@ test('scoped Juno streams verified PCM with effective policy diagnostics and can
   const f=scopedJuno(fixture({session:{...session,companion_id:'juno'}})),frames=await remainder(authoredDialogueStream(uid,turnBody(),f.deps).getReader());
   assert.deepEqual(frames.map(row=>row.type),['text','audio','done']);assert.deepEqual(frames[0].result.authored_dialogue,junoConfiguration);
   assert.equal(frames[1].result.manifest.textSha256,frames[0].result.textSha256);assert.equal(frames[1].result.manifest.transcriptVerification.status,'matched');
-  assert.deepEqual(logs[0],{kind:'authored_dialogue_server_ready',policy:JUNO_AUTHORED_POLICY,transport:protocol,author_model:'gpt-6.1-sol',synthesis_model:'gpt-realtime-2.1-mini',...frames[2].timings});
+  assert.deepEqual(logs[0],{kind:'authored_dialogue_server_ready',turn_nonce:frames[0].result.owner.turnNonce,turn_id:frames[0].result.owner.turnId,generation:frames[0].result.generation,
+   policy:JUNO_AUTHORED_POLICY,transport:protocol,author_model:'gpt-6.1-sol',synthesis_model:'gpt-realtime-2.1-mini',...frames[2].timings});
   assert(!JSON.stringify(logs).includes(uid));assert(!JSON.stringify(logs).includes('prepared reply'));
   const wrong=scopedJuno(fixture());let warmed=0;wrong.deps.prepareSynthesis=()=>{warmed++;throw Error('must not warm');};
   const rejected=await remainder(authoredDialogueStream(uid,turnBody(),wrong.deps).getReader());assert.equal(rejected[0].error.code,'AUTHORED_DIALOGUE_DISABLED');assert.equal(warmed,0);assert.deepEqual(wrong.provider,[]);

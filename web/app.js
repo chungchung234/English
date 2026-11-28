@@ -393,6 +393,10 @@ function connectAuthoredDialogue(current,attempt) {
       transcriptReview.changed(current);
     },
     onLifecycle:event=>{if(!active())return;if(event.kind==='failed'&&authoredBudgetError(event.code))current.budgetExhausted=true;current.floor.authoredOutput(event);},
+    onDiagnostic:latency_context=>{
+      if(call===current&&scope===current.scope&&auth?.user?.id===attempt.userId)
+        recordCallIssue(current,{kind:'turn_latency',code:'AUTHORED_LIFECYCLE',request_type:'unknown',latency_context});
+    },
     onState:state=>{
       if(!active())return;
       current.aiSpeaking=state.player.status==='playing';current.responding=state.pending&&!current.aiSpeaking;

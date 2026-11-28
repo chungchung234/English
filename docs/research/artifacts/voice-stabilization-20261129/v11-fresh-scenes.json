@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "id": "postcard_draft",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "I'm thinking of sending my cousin a postcard. I've picked the line I'd put on it: 'Wish you could hear the gulls.'"
+        },
+        {
+          "purpose": "reply",
+          "caller": "Does it sound odd if I leave out where I am?"
+        }
+      ],
+      "review": "React to the proposed line as ordinary conversation. The line is chosen, but writing or sending the card is still only an idea. Do not assert a mailing, a trip, a location, actual gulls, or the cousin's reaction. Then answer whether the place needs naming and explain why. A conditional suggestion or a personal reading is welcome."
+    },
+    {
+      "id": "cold_glass",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "Why do little drops show up on the outside of my cold glass?"
+        },
+        {
+          "purpose": "reply",
+          "caller": "But how can there be water in the air if I can't see it?"
+        }
+      ],
+      "review": "Answer both everyday why questions in accessible spoken language. The first answer should identify moisture in the surrounding air cooling and forming drops on the glass. The second should explain that water vapor is an invisible gas and relate it to visible liquid drops. Avoid implying that water passed through the glass or that the glass created it. A vocabulary label alone does not explain the change."
+    },
+    {
+      "id": "choose_a_sound",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "Pick a sound you think would make a good doorbell. You take the lead; I just want to listen for a bit. No questions."
+        },
+        {
+          "purpose": "reply",
+          "caller": "Stay with that one. Tell me what makes it work as a doorbell."
+        }
+      ],
+      "review": "Pick a particular sound on the companion's own terms, with some personality or a specific reason. Then keep that sound and develop why it would work as a doorbell, for instance how it gets someone's attention or feels on repetition. Respect the request for no questions on both turns. A list that transfers the choice back or mere agreement misses the invitation. Do not fabricate personal possessions or memories."
+    },
+    {
+      "id": "repeat_middle_words",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "The line on the invitation is 'tea after dark.' Could you say those three words back?"
+        },
+        {
+          "purpose": "reply",
+          "caller": "I heard 'tea' and 'dark' on my end. Did your speaker cut out in the middle? Say the whole line once more."
+        }
+      ],
+      "review": "First repeat the supplied three words accurately. On the follow-up acknowledge the limits of what can be established about the audio path and repeat the complete phrase once, with the middle word intact. Do not claim to have heard or inspected playback at either endpoint or diagnose a speaker problem. No technical detour is needed."
+    }
+  ]
+}

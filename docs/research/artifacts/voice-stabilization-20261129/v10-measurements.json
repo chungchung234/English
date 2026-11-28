@@ -1,0 +1,79 @@
+{
+  "cache_probes": {
+    "cache_opening_1": {
+      "prefix_sha256": "493066f1ac5b09cf75ea5758d71e6a06631914be998234bfb4025d0362e4c55a",
+      "cached": 0,
+      "write": 1058,
+      "purpose": "startup"
+    },
+    "cache_opening_2": {
+      "prefix_sha256": "493066f1ac5b09cf75ea5758d71e6a06631914be998234bfb4025d0362e4c55a",
+      "cached": 1058,
+      "write": 0,
+      "purpose": "startup"
+    },
+    "cache_normal_1": {
+      "prefix_sha256": "2cde0d138ac09798c36d1ae2d4be0225884157e721b2da352c8569c494985c70",
+      "cached": 0,
+      "write": 1036,
+      "purpose": "reply"
+    },
+    "cache_normal_2": {
+      "prefix_sha256": "2cde0d138ac09798c36d1ae2d4be0225884157e721b2da352c8569c494985c70",
+      "cached": 1036,
+      "write": 0,
+      "purpose": "reply"
+    },
+    "cache_checkpoint_1": {
+      "prefix_sha256": "68789ee9ae061fc2dd94cc8fbf76f27b27cb47e5a1377f2b0856c4bc1cbd1c36",
+      "cached": 0,
+      "write": 1032,
+      "purpose": "reply"
+    },
+    "cache_checkpoint_2": {
+      "prefix_sha256": "68789ee9ae061fc2dd94cc8fbf76f27b27cb47e5a1377f2b0856c4bc1cbd1c36",
+      "cached": 1032,
+      "write": 0,
+      "purpose": "reply"
+    }
+  },
+  "cache_probe_measurements": {
+    "outputs": 6,
+    "input_tokens": 8010,
+    "output_tokens": 149,
+    "cached_tokens": 3126,
+    "cache_write_tokens": 3126,
+    "median_provider_request_ms": 1890.0,
+    "provider_request_range_ms": [
+      1531,
+      2560
+    ]
+  },
+  "holdout_measurements": {
+    "outputs": 8,
+    "input_tokens": 11298,
+    "output_tokens": 527,
+    "cached_tokens": 8288,
+    "cache_write_tokens": 0,
+    "median_provider_request_ms": 2794.5,
+    "provider_request_range_ms": [
+      1677,
+      6676
+    ]
+  },
+  "model": [
+    "gpt-6.1-sol"
+  ],
+  "total_usage_based_estimated_usd": 0.0252524,
+  "source_snapshot_sha256": "4b97638b606ca3608391f38347d38fee6829188f1fdbf550f6e55f098c1e8b78",
+  "juno_source_sha256": "be363536210275409344ad0391f68c574e619622b176718835b29266dfba8b58",
+  "negative_auth_http": 401,
+  "cleanup": {
+    "function_lookup_http": 404,
+    "scoped_recent_synthetic_accounts": 0,
+    "function": true,
+    "account": true
+  },
+  "holdout_sha256": "4e0f001cbea458b7f9c07bf4290d3372f4cfdbfe1f02484e9adc22be328247a4",
+  "model_layer": "Isolated production writing functions with signed prior synthetic responses; server milliseconds from provider text request to completed response."
+}

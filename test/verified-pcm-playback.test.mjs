@@ -145,6 +145,45 @@ test('candidate reasons and decision epochs preserve the exact source cursor and
   node.advance(); assert(node.cursor.sourceFrame > before.sourceFrame);
 });
 
+test('releasing an unconfirmed caller candidate cannot release a separate device-context hold', async t => {
+  const f = harness(t), c = await clip();
+  await f.player.unlockFromGesture(); await f.player.prepare(c.owner, textHash, c.manifest, c.bytes); f.player.play(c.owner);
+  const node = f.nodes[0], ctx = f.contexts[0]; node.advance(127);
+  f.player.pauseCandidate(c.owner, 'caller', 1); await settle(); const before = node.cursor.snapshot();
+  ctx.state = 'suspended'; ctx.onstatechange(); ctx.state = 'running'; ctx.onstatechange();
+  assert(f.player.resolveCandidate(c.owner, { kind: 'unconfirmed_input', candidateId: 'caller', decisionEpoch: 1 }));
+  node.advance(); assert.deepEqual(node.cursor.snapshot(), before); assert.equal(f.player.state.paused, true);
+  assert(await f.player.resumeFromGesture(c.owner)); node.advance(); assert(node.cursor.sourceFrame > before.sourceFrame);
+});
+
+test('a device interruption before first play remains held even if the OS returns to running', async t => {
+  let releaseDigest;
+  const f = harness(t, { subtle: { digest: (algorithm, bytes) => new Promise(resolve => {
+    releaseDigest = () => webcrypto.subtle.digest(algorithm, bytes).then(resolve);
+  }) } });
+  const c = await clip(); await f.player.unlockFromGesture();
+  const loading = f.player.prepare(c.owner, textHash, c.manifest, c.bytes);
+  const ctx = f.contexts[0]; ctx.state = 'suspended'; ctx.onstatechange(); ctx.state = 'running'; ctx.onstatechange();
+  releaseDigest(); assert(await loading); assert.equal(f.player.play(c.owner), false);
+  const node = f.nodes[0]; node.advance(127); assert.equal(node.cursor.sourceFrame, 0); assert.equal(ctx.gain.gain.value, 0);
+  assert.equal(f.player.state.paused, true);
+  assert(await f.player.resumeFromGesture(c.owner)); node.advance(127); assert(node.cursor.sourceFrame > 0);
+});
+
+test('a stale resume acknowledgement cannot release a later device interruption', async t => {
+  const f = harness(t), c = await clip(); await f.player.unlockFromGesture();
+  await f.player.prepare(c.owner, textHash, c.manifest, c.bytes); f.player.play(c.owner);
+  const node = f.nodes[0], ctx = f.contexts[0]; node.advance(127);
+  f.player.pauseCandidate(c.owner, 'input', 1); await settle();
+  assert(f.player.resolveCandidate(c.owner, { candidateId: 'input', decisionEpoch: 1, kind: 'unconfirmed_input' }));
+  const stale = node.commands.at(-1).commandId;
+  ctx.state = 'suspended'; ctx.onstatechange(); ctx.state = 'running'; ctx.onstatechange(); await settle();
+  assert.equal(f.player.state.paused, true); assert.equal(f.count('resume_applied'), 0);
+  assert(await f.player.resumeFromGesture(c.owner)); await settle();
+  assert.equal(f.count('resume_applied'), 1); node.emit('resume_applied', { commandId: stale });
+  assert.equal(f.count('resume_applied'), 1);
+});
+
 test('candidate holds survive digest and load-ACK waits and prevent the first sample until each reason is resolved', async t => {
   let finishDigest, releaseLoad;
   const f = harness(t, { subtle: { digest: (_kind, bytes) => new Promise(resolve => { finishDigest = () => webcrypto.subtle.digest('SHA-256', bytes).then(resolve); }) } });

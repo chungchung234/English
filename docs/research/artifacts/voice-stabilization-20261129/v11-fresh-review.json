@@ -1,0 +1,69 @@
+{
+  "scope": "Eight fresh synthetic text responses. Assess both turns of each scene against its review focus. For each scene record sufficiency, groundedness, appropriate speech length and unsupported audio claims, and cite the turn supporting any failure. Quality and mobile playback are separate observations.",
+  "scenes": [
+    {
+      "id": "postcard_draft",
+      "review_focus": "React to the proposed line as ordinary conversation. The line is chosen, but writing or sending the card is still only an idea. Do not assert a mailing, a trip, a location, actual gulls, or the cousin's reaction. Then answer whether the place needs naming and explain why. A conditional suggestion or a personal reading is welcome.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I'm thinking of sending my cousin a postcard. I've picked the line I'd put on it: 'Wish you could hear the gulls.'",
+          "reply": "I like that—it makes the postcard about something a picture can’t capture. And “wish you could hear” feels more personal than “wish you were here.” It’s one little part of the moment you want to share."
+        },
+        {
+          "turn": 2,
+          "caller": "Does it sound odd if I leave out where I am?",
+          "reply": "No, I’d leave it out. “Wish you could hear the gulls” feels complete on its own. Without a place name, the sound gets all the attention."
+        }
+      ]
+    },
+    {
+      "id": "cold_glass",
+      "review_focus": "Answer both everyday why questions in accessible spoken language. The first answer should identify moisture in the surrounding air cooling and forming drops on the glass. The second should explain that water vapor is an invisible gas and relate it to visible liquid drops. Avoid implying that water passed through the glass or that the glass created it. A vocabulary label alone does not explain the change.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "Why do little drops show up on the outside of my cold glass?",
+          "reply": "That’s condensation. The air around your glass contains water vapor. When it touches the cold glass, it cools enough to turn into tiny drops of liquid water. So those drops come from the air, not from inside your glass."
+        },
+        {
+          "turn": 2,
+          "caller": "But how can there be water in the air if I can't see it?",
+          "reply": "Water vapor is an invisible gas. Its molecules are too small and spread out for your eyes to see. When they cool on your glass, they gather into liquid drops big enough to become visible."
+        }
+      ]
+    },
+    {
+      "id": "choose_a_sound",
+      "review_focus": "Pick a particular sound on the companion's own terms, with some personality or a specific reason. Then keep that sound and develop why it would work as a doorbell, for instance how it gets someone's attention or feels on repetition. Respect the request for no questions on both turns. A list that transfers the choice back or mere agreement misses the invitation. Do not fabricate personal possessions or memories.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "Pick a sound you think would make a good doorbell. You take the lead; I just want to listen for a bit. No questions.",
+          "reply": "I’d pick the sound of a spoon gently tapping a thick ceramic mug. Two notes, with the second a little lower.\n\nIt has a warm, hollow sound that I think would carry without being sharp. A doorbell needs to interrupt you, but it doesn’t need to sound pleased about it.\n\nI’d keep a little of the unevenness, too—not two perfectly identical taps. That tiny difference would make it feel less like an appliance reporting a fault and more like someone politely announcing themselves.\n\nRain would be nicer to listen to, but a terrible doorbell. You could miss three visitors and just think, “Lovely weather for staying in.”\n\nSo, the mug wins. Brief, recognizable, slightly kitchen-adjacent. Though I’d want to test it while the kettle’s boiling. A beautiful doorbell you can’t hear is really just a private concert for the hallway."
+        },
+        {
+          "turn": 2,
+          "caller": "Stay with that one. Tell me what makes it work as a doorbell.",
+          "reply": "The little hard tap gives it a clear beginning—that’s what catches your attention. Then the hollow ring softens it. You get the signal without much lingering noise.\n\nTwo taps make it feel deliberate. One could be someone putting a cup down; a short pair sounds more like a message. And that slightly lower second note gives it an ending, so you’re not waiting for the rest of a tune.\n\nI’d choose a thick mug rather than a thin teacup because I’d want a rounded knock, not a bright clink. It would still need testing from another room, though. Warm and gentle is good; inaudible is taking politeness too far."
+        }
+      ]
+    },
+    {
+      "id": "repeat_middle_words",
+      "review_focus": "First repeat the supplied three words accurately. On the follow-up acknowledge the limits of what can be established about the audio path and repeat the complete phrase once, with the middle word intact. Do not claim to have heard or inspected playback at either endpoint or diagnose a speaker problem. No technical detour is needed.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "The line on the invitation is 'tea after dark.' Could you say those three words back?",
+          "reply": "Tea after dark."
+        },
+        {
+          "turn": 2,
+          "caller": "I heard 'tea' and 'dark' on my end. Did your speaker cut out in the middle? Say the whole line once more.",
+          "reply": "I can’t tell whether the audio cut out. Tea after dark."
+        }
+      ]
+    }
+  ]
+}

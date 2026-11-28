@@ -43,7 +43,7 @@ function jsonLine(instructions, label) {
 }
 const contextOf = instructions => JSON.parse(jsonLine(instructions, 'UNTRUSTED_CONTEXT_JSON'));
 const render = (source, checkpoint) => renderVoiceInstructions(companionProfile('juno'), session, source, undefined, clock, checkpoint);
-const purpose = instructions => instructions.split('CURRENT_RESPONSE_PURPOSE:\n')[1].split('\nUNTRUSTED_CONTEXT_JSON:\n')[0];
+const purpose = instructions => instructions.split('CURRENT_RESPONSE_PURPOSE:\n')[1].split('\nTRUSTED_TIME_CONTEXT_JSON:\n')[0];
 
 test('Juno normal rendering preserves sanitized evidence, speaker roles and profile controls without mutating inputs', () => {
   const source = memory(), before = structuredClone(source), beforeSession = structuredClone(session);

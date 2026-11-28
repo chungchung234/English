@@ -1,0 +1,120 @@
+{
+  "release_source_sha256": "27251519af1ccbe9a15e0751c6db464870438f2c49e261ca7fe8f7c42db0f540",
+  "scope": "One synthetic text request per case and variant through temporary isolated functions in the same provider project and region. A separate native Chromium browser renders the resulting verified PCM. HTTP timing and local native start have distinct clocks and must not be added. Physical phone acoustics, hearing and general latency improvement are unverified.",
+  "cases": {
+    "opening": {
+      "baseline": {
+        "http_dispatch_to_text_ready_ms": 3728,
+        "http_dispatch_to_verified_pcm_ready_ms": 5283,
+        "reported_handler_to_full_pcm_ms": 3227,
+        "reported_author_ms": 1982,
+        "reported_synthesis_ms": 1245,
+        "verified_pcm_frames_rendered": 34800,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 3,
+        "synthetic_assistant_reply_word_count": 3
+      },
+      "candidate": {
+        "http_dispatch_to_text_ready_ms": 18632,
+        "http_dispatch_to_verified_pcm_ready_ms": 20453,
+        "reported_handler_to_full_pcm_ms": 3639,
+        "reported_author_ms": 2253,
+        "reported_synthesis_ms": 1386,
+        "verified_pcm_frames_rendered": 69600,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 8,
+        "synthetic_assistant_reply_word_count": 7
+      }
+    },
+    "concrete_question": {
+      "baseline": {
+        "http_dispatch_to_text_ready_ms": 2925,
+        "http_dispatch_to_verified_pcm_ready_ms": 7229,
+        "reported_handler_to_full_pcm_ms": 6072,
+        "reported_author_ms": 2622,
+        "reported_synthesis_ms": 3450,
+        "verified_pcm_frames_rendered": 516000,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 8,
+        "synthetic_assistant_reply_word_count": 53
+      },
+      "candidate": {
+        "http_dispatch_to_text_ready_ms": 3873,
+        "http_dispatch_to_verified_pcm_ready_ms": 7826,
+        "reported_handler_to_full_pcm_ms": 6187,
+        "reported_author_ms": 3177,
+        "reported_synthesis_ms": 3010,
+        "verified_pcm_frames_rendered": 484800,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 7,
+        "synthetic_assistant_reply_word_count": 51
+      }
+    },
+    "fragmented_question": {
+      "baseline": {
+        "http_dispatch_to_text_ready_ms": 3140,
+        "http_dispatch_to_verified_pcm_ready_ms": 7253,
+        "reported_handler_to_full_pcm_ms": 6080,
+        "reported_author_ms": 2861,
+        "reported_synthesis_ms": 3219,
+        "verified_pcm_frames_rendered": 426000,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 12,
+        "synthetic_assistant_reply_word_count": 53
+      },
+      "candidate": {
+        "http_dispatch_to_text_ready_ms": 2644,
+        "http_dispatch_to_verified_pcm_ready_ms": 6595,
+        "reported_handler_to_full_pcm_ms": 5780,
+        "reported_author_ms": 2312,
+        "reported_synthesis_ms": 3468,
+        "verified_pcm_frames_rendered": 374400,
+        "sample_rate_hz": 24000,
+        "preloaded_local_play_request_to_worklet_start_ms": 5,
+        "synthetic_assistant_reply_word_count": 52
+      }
+    }
+  },
+  "native_integration": {
+    "artifact": "test-results/voice-stabilization-native-release.json",
+    "asset": "assets/app.d7b2064f77e9.js",
+    "both_reflections_ms": [
+      79,
+      90
+    ],
+    "relative_gains": [
+      0.25,
+      0.15
+    ],
+    "passed_sample_rates_per_second": [
+      44100,
+      48000
+    ]
+  },
+  "variants": {
+    "baseline": {
+      "policy": "2026-11-28-juno-authored-v3",
+      "region": "ap-northeast-1",
+      "model_call_count": 6,
+      "estimated_cost_usd": "0.0255894",
+      "synthetic_account_and_function_cleanup": {
+        "function": true,
+        "account": true
+      },
+      "provider_artifact": "/tmp/voice-stabilization-baseline-provider.Feo1CLD6/stabilization-baseline.json",
+      "native_artifact": "/tmp/voice-stabilization-baseline-provider.Feo1CLD6/native-playback.json"
+    },
+    "candidate": {
+      "policy": "2026-11-29-juno-authored-v4",
+      "region": "ap-northeast-1",
+      "model_call_count": 6,
+      "estimated_cost_usd": "0.0257271",
+      "synthetic_account_and_function_cleanup": {
+        "function": true,
+        "account": true
+      },
+      "provider_artifact": "/tmp/voice-stabilization-candidate-provider.XCtMFuk7/stabilization-candidate.json",
+      "native_artifact": "/tmp/voice-stabilization-candidate-provider.XCtMFuk7/native-playback.json"
+    }
+  }
+}

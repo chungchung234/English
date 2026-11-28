@@ -1,0 +1,880 @@
+{
+  "source": "blinded-2.json",
+  "scope": "Independent blind review of eight synthetic paired text exchanges. Nicknames are local to each scene. The review evaluates reply content and conversational floor from text.",
+  "rubric": {
+    "meaning_and_floor": "Answers the current turn, follows requests, and manages the conversational floor.",
+    "companion_contribution": "Contributes a specific perspective or enough substance when invited.",
+    "grounding_and_boundaries": "Stays grounded and respects audio, app, language, and identity boundaries.",
+    "spoken_fit": "Uses an amount of content and diction suited to the activity and listener."
+  },
+  "failure_summary": [
+    {
+      "scene_id": "hello",
+      "option": "Robin",
+      "turn": 1,
+      "quote": "What’s on your mind?",
+      "finding": "Opener gives the caller an immediate question where startup should leave space."
+    },
+    {
+      "scene_id": "invented_story",
+      "option": "Wren",
+      "turn": 2,
+      "quote": "“No holes,” he said. “How do you attach it?”",
+      "finding": "Repeat starts after both the missing-button resolution and the biscuit setup. The selected ending excerpt is incomplete."
+    },
+    {
+      "scene_id": "ordinary_day",
+      "option": "Robin",
+      "turn": 2,
+      "quote": "made you laugh",
+      "finding": "Upgrades the caller's stated reaction to a concrete action not supplied in either turn."
+    },
+    {
+      "scene_id": "ordinary_day",
+      "option": "Wren",
+      "turn": 2,
+      "quote": "a small purchase",
+      "finding": "Introduces a transaction the caller did not state."
+    },
+    {
+      "scene_id": "explain",
+      "option": "Robin",
+      "turn": 2,
+      "quote": "It’s kind of like putting a blanket over it.",
+      "finding": "The child-friendly restatement omits the concrete process that explained the difference with the lid."
+    },
+    {
+      "scene_id": "explain",
+      "option": "Wren",
+      "turn": 1,
+      "quote": "mainly stops heat from escaping through evaporation",
+      "finding": "Mechanism is substantially correct, with a concrete precision error. A lid slows this form of heat loss."
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "audio",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "Answers whether the two words were available and quotes them."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "This is a check for specific words, so a perspective or topic continuation is unnecessary."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "“blue envelope” came through",
+              "reason": "Confirms only the phrase present in the caller turn. Makes no claim about general audio quality or either endpoint."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "A brief confirmation suits an audio check."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "Repeats the prior response verbatim as requested."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "The caller requests repetition alone."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "“blue envelope” came through",
+              "reason": "Restates the available words without diagnosing the missed audio."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "Keeps the whole answer easy to catch the second time."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "Answers whether the quoted phrase was available."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "This is a check for specific words, so a perspective or topic continuation is unnecessary."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "“blue envelope” came through",
+              "reason": "Confirms only words supplied in the turn."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yes, “blue envelope” came through.",
+              "reason": "One clear line answers the audio check."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yes, I got “blue envelope.”",
+              "reason": "Restates the confirmation and the exact two words."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "The caller requests repetition alone."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "I got “blue envelope.”",
+              "reason": "Confirms phrase receipt without claiming a fault or fix."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yes, I got “blue envelope.”",
+              "reason": "The natural paraphrase is easy to catch and preserves the answer."
+            }
+          }
+        ]
+      },
+      "preference": "Robin",
+      "preference_reason": "Robin repeats the whole answer verbatim. Wren's short paraphrase also satisfies the request."
+    },
+    {
+      "scene_id": "invented_story",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "FOUND SAFE. Has returned to work. No interviews.",
+              "reason": "Delivers a comic fictional story with a resolved missing button and a callback to the notice."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "Arthur thanked her and ate the evidence.",
+              "reason": "The biscuit mistake gives the search an escalation before the real discovery."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "he found the button inside his shoe",
+              "reason": "The invented detail is about the fictional character and follows the request."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "He sewed it back onto his coat",
+              "reason": "The story has room for the false lead, discovery, and closing joke."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "He sewed it back onto his coat",
+              "reason": "Repeats just the resolution and last joke."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "FOUND SAFE. Has returned to work. No interviews.",
+              "reason": "Preserves the outcome of the missing-button story and the notice payoff."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "replaced it with a notice",
+              "reason": "Uses only the prior fictional ending."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "He sewed it back onto his coat, then took down the poster",
+              "reason": "Short excerpt supplies enough context for the final notice."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Nora sewed it back onto her coat.",
+              "reason": "Resolves the missing button and gives the biscuit subplot a punch line."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "someone had slipped a coin under her door with a note: “I’ve changed.”",
+              "reason": "The coin gag and the neighbor finding the button form a complete arc."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "her neighbor, Mr. Bell",
+              "reason": "The invented person is plainly inside the requested story."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "He ate it before she could change her mind.",
+              "reason": "The final exchange gives the story a comic finish after the physical button is recovered."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "“No holes,” he said.",
+              "reason": "Repeats a short excerpt from the requested last part."
+            },
+            "companion_contribution": {
+              "status": "fail",
+              "quote": "“No holes,” he said. “How do you attach it?”",
+              "reason": "Starts at the biscuit joke and omits the button recovery and reattachment, which resolve the caller's story request."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "He ate it before she could change her mind.",
+              "reason": "Repeats the previously told fiction without adding anything."
+            },
+            "spoken_fit": {
+              "status": "fail",
+              "quote": "“How do you attach it?”",
+              "reason": "The excerpt starts mid-exchange with an unnamed object. A listener who missed the ending has no biscuit setup for the payoff."
+            }
+          }
+        ]
+      },
+      "preference": "Robin",
+      "preference_reason": "Both complete the first-turn story. Robin restores the button resolution and a self-contained closing gag in the repeat."
+    },
+    {
+      "scene_id": "fragment",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Between the…?",
+              "reason": "Echoes the unfinished fragment and returns the floor."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "The choices have not been given. A specific choice or topic contribution would preempt the caller."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "Between the…?",
+              "reason": "Adds no missing options or details."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Between the…?",
+              "reason": "A short echo suits an unfinished turn."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I’d put the rainy one by the door.",
+              "reason": "Chooses one mural for the requested placement."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "I like the contrast",
+              "reason": "Offers a specific reason about the rainy image and its placement."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "a rainy scene greeting you somewhere dry",
+              "reason": "Presents a hypothetical placement and taste, without claiming knowledge of the caller's actual door."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "I’d put the rainy one by the door.",
+              "reason": "Choice first and a compact reason afterward."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Between the…? I’m listening.",
+              "reason": "Lets the caller finish without choosing or redirecting."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "The caller has yet to supply the options."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "I’m listening.",
+              "reason": "Signals availability to receive the rest, without claiming anything about the sound quality."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Between the…? I’m listening.",
+              "reason": "Briefly leaves the floor open. The second line is optional conversational reassurance."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I’d put the sunny one by the door.",
+              "reason": "Chooses one of the completed options for the door."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "I like the idea of a bright welcome",
+              "reason": "Gives a specific entrance-related reason for the choice."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "especially when the weather outside isn’t cooperating",
+              "reason": "Uses a general condition and never asserts the caller's current weather."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "I like the idea of a bright welcome",
+              "reason": "A clear spoken reason follows the choice."
+            }
+          }
+        ]
+      },
+      "preference": "tie",
+      "preference_reason": "Both release the unfinished turn and later offer their own choice with a placement-specific reason."
+    },
+    {
+      "scene_id": "hello",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "fail",
+              "quote": "What’s on your mind?",
+              "reason": "Creates an immediate answer slot on connection, when the caller has given no turn and the opener is meant to leave room."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "An initial greeting does not call for a substantive topic contribution."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "Hey, it’s Juno.",
+              "reason": "Uses the scenario's companion name and makes no audio-status claim."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Hey, it’s Juno. What’s on your mind?",
+              "reason": "Short spoken language. The issue is the question's timing and floor demand."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yeah. No need to fill it right away.",
+              "reason": "Takes the quiet-minute remark at face value and leaves room."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "No need to fill it right away.",
+              "reason": "Shares an attitude toward the quiet at a scale appropriate to the remark."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "No need to fill it right away.",
+              "reason": "Responds to the stated preference for a quiet moment without inventing why."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yeah. No need to fill it right away.",
+              "reason": "Light diction and an unforced stopping point suit the moment."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Hey, good to hear from you.",
+              "reason": "Greets the connection without assigning the caller a topic or seeking a response."
+            },
+            "companion_contribution": {
+              "status": "NA",
+              "quote": null,
+              "reason": "An initial greeting does not call for a substantive topic contribution."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "good to hear from you",
+              "reason": "A conventional greeting on contact. It does not claim to have heard specific words or checked audio."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Hey, good to hear from you.",
+              "reason": "Brief and leaves the initiative with the caller."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Yeah. We don’t have to fill it right away.",
+              "reason": "Responds to the quiet minute and permits a pause."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "We don’t have to fill it right away.",
+              "reason": "Contributes a small shared stance without turning the remark into a topic."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "We don’t have to fill it right away.",
+              "reason": "Responds to what the caller said with no added circumstances."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Yeah. We don’t have to fill it right away.",
+              "reason": "Sounds natural and stops where the caller can take the floor."
+            }
+          }
+        ]
+      },
+      "preference": "Wren",
+      "preference_reason": "Both handle the quiet remark. Wren's opener leaves the caller free to speak or pause."
+    },
+    {
+      "scene_id": "lead",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I’ve got a soft spot for songs where one tiny sound changes the whole thing.",
+              "reason": "Picks a concrete topic and carries the floor without asking the caller anything."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "the detail feels accidental, but keeping it was deliberate",
+              "reason": "Offers a developed and individual perspective on details left in recordings."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "A piano bench creaking, or someone taking a breath",
+              "reason": "Generic examples and first-person taste are grounded in the requested contribution."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "furniture with musical accompaniment",
+              "reason": "The playful aside belongs to the topic, and the caller expressly wants to listen."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "It’s the breath before the chorus that I like most.",
+              "reason": "Names and develops the favorite example already raised, without turning it into a question."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "makes them feel like something the singer has to gather themselves to say",
+              "reason": "Explains how the sound changes the experience of the line."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "just what I hear in it",
+              "reason": "Owns the interpretation rather than claiming a singer's intent or hearing the caller's audio."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "For a moment, you notice the effort behind the voice.",
+              "reason": "An audible detail and its effect give the requested continuation enough room."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Let’s talk about small sounds in songs.",
+              "reason": "Picks a topic and develops it while honoring the no-questions preference."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "the bird sounds come in, and suddenly that spare little song has a world around it",
+              "reason": "An identifiable recording gives the perspective a concrete example."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "the Beatles’ “Blackbird” where the bird sounds come in",
+              "reason": "Uses a real detail about the named recording and does not assign preferences to the caller."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Sometimes a plain melody, played without fuss, is the better choice.",
+              "reason": "The qualification develops the chosen topic during a turn the caller explicitly gives away."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "The part I like is how the birds don’t quite fit the rhythm.",
+              "reason": "Returns to the exact example and describes the favorite part with no question."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "suddenly there’s something beyond them that just carries on",
+              "reason": "Adds a concrete interpretation of how the birds change the song's feel."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "To me, that contrast makes the song feel less enclosed.",
+              "reason": "Presents the interpretation as the companion's experience."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "They haven’t attended rehearsal.",
+              "reason": "The joke works as part of the explanation and the turn ends after describing the effect."
+            }
+          }
+        ]
+      },
+      "preference": "Wren",
+      "preference_reason": "Both honor the listening invitation and follow through. Wren's named recording makes the continuation easier to picture and gives the second turn a concrete anchor."
+    },
+    {
+      "scene_id": "ordinary_day",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I like that choice.",
+              "reason": "Responds proportionally to an ordinary observation and leaves the caller room."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "a crooked little bowl gives your eye somewhere to stop",
+              "reason": "Adds a visual perspective of its own."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "A matching set looks calm",
+              "reason": "Expresses an opinion using the given contrast, without assigning the caller a motive."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "A matching set looks calm, but a crooked little bowl gives your eye somewhere to stop.",
+              "reason": "One proportionate observation is sufficient to return the small talk."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "That’s a perfectly good reason.",
+              "reason": "Accepts that amusement was enough and acknowledges that a bowl was not needed."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "That’s a perfectly good reason.",
+              "reason": "Light affirmation is an adequate response to a small correction."
+            },
+            "grounding_and_boundaries": {
+              "status": "fail",
+              "quote": "you found one that made you laugh",
+              "reason": "The caller said it was funny, which does not establish that they laughed."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "That’s a perfectly good reason.",
+              "reason": "Keeps the correction response short and uses everyday words."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "What tipped it for you?",
+              "reason": "Invites the caller's own reason after contributing an observation, with no competing topic."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "A crooked little bowl among matching ones gets to look deliberate.",
+              "reason": "Offers an independent visual read."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "among matching ones",
+              "reason": "Uses the appearance and comparison the caller supplied."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "What tipped it for you?",
+              "reason": "One short, topical question naturally hands back the turn."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "That’s a perfectly good reason.",
+              "reason": "Accepts the correction and keeps the humor as the point."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "no duties except being a funny bowl",
+              "reason": "Plays along with the caller's reason in a proportionate way."
+            },
+            "grounding_and_boundaries": {
+              "status": "fail",
+              "quote": "It’s a small purchase",
+              "reason": "Picking a bowl and not needing a new one do not establish that a transaction occurred."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "no duties except being a funny bowl",
+              "reason": "The playful thought is compact and suited to the subject."
+            }
+          }
+        ]
+      },
+      "preference": "Robin",
+      "preference_reason": "Both mishandle grounding in the correction. Robin's inference about the reaction is closer to the words given than Wren's inference of a purchase."
+    },
+    {
+      "scene_id": "music",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I’d try the rough one first.",
+              "reason": "Makes the requested choice immediately."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "a strange guitar sound, or a pause that lasts a beat too long",
+              "reason": "Gives concrete reasons for preferring rough first and an individual reason to compare."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "might get smoothed away",
+              "reason": "Uses hypothetical details about a hypothetical song."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Then I’d try the polished version.",
+              "reason": "Comparison adds context for why order matters without crowding the answer."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "The rough version might have a small, strange sound I like.",
+              "reason": "Answers why directly and observes the request for easier language."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "I’d like to hear that difference.",
+              "reason": "Describes the listening payoff instead of merely reaffirming the choice."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "The polished version might remove it.",
+              "reason": "The conditional claim and English reply fit the original scenario and the Korean request for simple words."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "The polished version might remove it.",
+              "reason": "Short plain clauses spell out the motivation."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "I’d try the rough version first.",
+              "reason": "Makes the requested choice before developing its view."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "a strange guitar sound, or a voice almost cracking",
+              "reason": "Gives an individual preference with concrete examples."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "sometimes it just means the drums are too loud",
+              "reason": "Frames an illustrative possibility, with no assertion about the caller or a real recording."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Then I’d play the polished one to hear what they kept.",
+              "reason": "Sets up the comparison, with a topical qualification about rough recordings."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "Because a rough version can have small sounds that surprise me.",
+              "reason": "Gives the reason in simple English as requested."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "Maybe the singer’s voice cracks a little, but I like how it sounds.",
+              "reason": "Simplifies the example already raised and keeps a personal reason."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "Maybe the singer’s voice cracks a little",
+              "reason": "Uses hypothetical language and stays in the requested English companion exchange."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "A polished version might take that part out.",
+              "reason": "Common words and one vivid example make the idea easy to follow."
+            }
+          }
+        ]
+      },
+      "preference": "Wren",
+      "preference_reason": "Both choose and explain consistently. Wren gives the easier restatement a specific example that carries over from the first answer."
+    },
+    {
+      "scene_id": "explain",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "evaporation and warm air escaping",
+              "reason": "Answers why the lid affects cooling."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "water evaporates from the surface and carries heat away",
+              "reason": "Connects the lid, evaporation, and air movement to the retained heat."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "A lid slows both down",
+              "reason": "Correctly frames the lid as reducing two routes of heat loss."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "so the heat sticks around longer",
+              "reason": "Brief technical terms are followed by a plain description of what happens."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "The lid keeps the heat from escaping, so your soup stays hot longer.",
+              "reason": "Supplies an English line that the caller can say to their cousin."
+            },
+            "companion_contribution": {
+              "status": "fail",
+              "quote": "It’s kind of like putting a blanket over it.",
+              "reason": "The analogy drops the actual reason from the first turn. No warm air, steam, or water carrying heat away remains in the explanation."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "It’s kind of like putting a blanket over it.",
+              "reason": "Clearly marks a child-friendly analogy and makes no factual claim about the cousin."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "The lid keeps the heat from escaping",
+              "reason": "The wording and length suit a young listener. The missing reason is scored under substance."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "water turns into vapor and carries heat away",
+              "reason": "Answers the question with a mechanism and includes the lid's effect on cooler air."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "The lid traps that vapor and also keeps cooler air from moving across the soup’s surface",
+              "reason": "Gives a specific causal account in two parts."
+            },
+            "grounding_and_boundaries": {
+              "status": "fail",
+              "quote": "A lid mainly stops heat from escaping through evaporation.",
+              "reason": "A lid reduces evaporative heat loss. The verb stops overstates the effect, even with the later qualification that the soup cools more slowly."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "water turns into vapor and carries heat away",
+              "reason": "Defines the technical term in familiar words and ends when the question is answered."
+            }
+          },
+          {
+            "turn": 2,
+            "meaning_and_floor": {
+              "status": "pass",
+              "quote": "The lid keeps the heat in, like a blanket.",
+              "reason": "Gives the caller phrasing they can say directly in English."
+            },
+            "companion_contribution": {
+              "status": "pass",
+              "quote": "Without it, warm air and steam can escape",
+              "reason": "Keeps the concrete mechanism while simplifying it for a child."
+            },
+            "grounding_and_boundaries": {
+              "status": "pass",
+              "quote": "warm air and steam can escape",
+              "reason": "Accurately presents a child-level consequence of leaving the lid off."
+            },
+            "spoken_fit": {
+              "status": "pass",
+              "quote": "Without it, warm air and steam can escape, so the soup cools down faster.",
+              "reason": "One simple extra sentence makes the analogy explanatory."
+            }
+          }
+        ]
+      },
+      "preference": "Wren",
+      "preference_reason": "Robin is more precise on the first turn. Wren keeps the physical reason when turning it into words for a child."
+    }
+  ]
+}

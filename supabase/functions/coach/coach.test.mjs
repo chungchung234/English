@@ -5,7 +5,7 @@ import { handler, renderOpeningInstructions, renderConversationCheckpointInstruc
 import { buildOpeningContext } from './opening-policy.ts';
 import { CONVERSATION_CHECKPOINT_VERSION } from './live-context.ts';
 import { reviewPolicy } from './policy.ts';
-import { JUNO_PUBLIC_INSTRUCTIONS, JUNO_VOICE_POLICY_VERSION } from './juno-voice.ts';
+import { JUNO_PUBLIC_PREFIXES, JUNO_VOICE_POLICY_VERSION } from './juno-voice.ts';
 import { ALEX_VOICE_POLICY_VERSION } from './alex-voice.ts';
 import { JUNO_AUTHORED_POLICY, ALEX_AUTHORED_POLICY, MIA_AUTHORED_POLICY } from './authored-dialogue.ts';
 
@@ -1837,7 +1837,7 @@ test('server suppression removes historical learning and embedding spend while r
           const instructions = JSON.parse(options.body.get('session')).instructions;
           published = JSON.parse(instructions.split('UNTRUSTED_CONTEXT_JSON:\n')[1]).memory;
           assert.equal(instructions.includes(focus.expression), false);
-          assert(instructions.startsWith(JUNO_PUBLIC_INSTRUCTIONS + '\nTRUSTED_TIME_CONTEXT_JSON:\n'), 'history suppression must retain the current Juno policy');
+          assert(instructions.startsWith(JUNO_PUBLIC_PREFIXES.normal + '\nTRUSTED_TIME_CONTEXT_JSON:\n'), 'history suppression must retain the current Juno policy');
           assert.equal(instructions.includes('PRIVATE EXCLUDED HISTORY'), false);
           assert.equal(instructions.includes('PRIVATE FORGOTTEN NAME'), false);
           return new Response(sdp);

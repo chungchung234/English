@@ -70,6 +70,20 @@ test('server receipts remove only sent IDs; explicit capacity drops settle while
   assert.equal(f.client.list()[0].code, 'error_2');
 });
 
+test('partial acknowledgements drain only the IDs eligible when the flush started', async () => {
+  const batches = [];
+  const f = fixture({ send: async rows => {
+    batches.push(rows);
+    f.client.record({ ...base, code: 'new_' + batches.length });
+    return { event_ids: [rows[0].event_id] };
+  } });
+  for (let i = 0; i < 8; i++) f.client.record({ ...base, code: 'old_' + i });
+  await f.client.flush();
+  assert.deepEqual(batches.map(rows => rows.length), [8, 7, 6, 5, 4, 3, 2, 1]);
+  assert(f.client.list().every(row => row.code.startsWith('new_')));
+  assert.equal(f.client.list().length, 8);
+});
+
 test('account changes cannot send the previous queue or apply its acknowledgement to the new account', async () => {
   let resolve; const sent = [], f = fixture({ send: (rows, owner) => { sent.push({ rows, owner }); return new Promise(done => { resolve = done; }); } });
   f.client.record(base); const running = f.client.flush();

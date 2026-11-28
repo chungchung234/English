@@ -1,0 +1,6452 @@
+{
+  "source": "/tmp/english-stabilization-baseline",
+  "purpose": "Synthetic mic-channel injection from native post-gain PCM in a built app; WASM and PCM are real Chromium paths. Auth, database, RTC, ASR and generated reply text are fixture responses. Physical acoustic path is unverified.",
+  "results": [
+    {
+      "rate": 44100,
+      "delayMs": 79.5,
+      "echo": {
+        "probe": {
+          "rate": 44100,
+          "delayMs": 79.5,
+          "echoGain": 0.25,
+          "nearFrames": 0,
+          "nearOffset": 0,
+          "nearGain": 0,
+          "referenceSignalBlocks": 257,
+          "referenceSignalFrames": 236531,
+          "echoFrames": 238441,
+          "nearMixedFrames": 0,
+          "blocks": 385,
+          "maxRef": 0.7580317258834839
+        },
+        "pcm": [
+          {
+            "kind": "loaded",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 3295.2000000001863
+          },
+          {
+            "kind": "started",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 3323.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 3357.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 3410.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 3459.7000000001863
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 5015,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 9216
+            },
+            "at": 3507.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 6269,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11520
+            },
+            "at": 3556.800000000745
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 6478,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11904
+            },
+            "at": 3570.5
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4005.600000000559
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4010.800000000745
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4527.200000000186
+          },
+          {
+            "kind": "started",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 4537.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 4587.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 4646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 4696.700000000186
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 4597,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 8448
+            },
+            "at": 4737.300000000745
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4932.700000000186
+          },
+          {
+            "kind": "started",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 4936.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 4976.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 5038.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 5086.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 5015,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 9216
+            },
+            "at": 5140.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 6269,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11520
+            },
+            "at": 5203.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 7523,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 13824
+            },
+            "at": 5256.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 8777,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 16128
+            },
+            "at": 5309.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 10031,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 18432
+            },
+            "at": 5418.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 11284,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 20736
+            },
+            "at": 5490.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 12538,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 23040
+            },
+            "at": 5540.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 13792,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 25344
+            },
+            "at": 5627.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 15046,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 27648
+            },
+            "at": 5687.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 16300,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 29952
+            },
+            "at": 5736.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 17554,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 32256
+            },
+            "at": 5788.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 18808,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 34560
+            },
+            "at": 5847
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 20062,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 36864
+            },
+            "at": 5906.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 21315,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 39168
+            },
+            "at": 5956.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 22569,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 41472
+            },
+            "at": 6007.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 23823,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 43776
+            },
+            "at": 6056.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 25077,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 46080
+            },
+            "at": 6116.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 26331,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 48384
+            },
+            "at": 6186.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 27585,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 50688
+            },
+            "at": 6226.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 28839,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 52992
+            },
+            "at": 6286.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 30093,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 55296
+            },
+            "at": 6336.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 31346,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 57600
+            },
+            "at": 6396.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 32600,
+              "phaseNumerator": 36000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 59904
+            },
+            "at": 6446.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 33854,
+              "phaseNumerator": 30600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 62208
+            },
+            "at": 6507
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 35108,
+              "phaseNumerator": 25200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 64512
+            },
+            "at": 6588.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 36362,
+              "phaseNumerator": 19800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 66816
+            },
+            "at": 6636.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 37616,
+              "phaseNumerator": 14400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 69120
+            },
+            "at": 6696.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 38870,
+              "phaseNumerator": 9000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 71424
+            },
+            "at": 6748.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 40124,
+              "phaseNumerator": 3600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 73728
+            },
+            "at": 6808.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 41377,
+              "phaseNumerator": 42300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 76032
+            },
+            "at": 6887
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 42631,
+              "phaseNumerator": 36900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 78336
+            },
+            "at": 6942.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 43885,
+              "phaseNumerator": 31500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 80640
+            },
+            "at": 6996.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 45139,
+              "phaseNumerator": 26100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 82944
+            },
+            "at": 7048.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 46393,
+              "phaseNumerator": 20700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 85248
+            },
+            "at": 7116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 47647,
+              "phaseNumerator": 15300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 87552
+            },
+            "at": 7183.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 48901,
+              "phaseNumerator": 9900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 89856
+            },
+            "at": 7236
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 50155,
+              "phaseNumerator": 4500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 92160
+            },
+            "at": 7294.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 51408,
+              "phaseNumerator": 43200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 94464
+            },
+            "at": 7339.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 52662,
+              "phaseNumerator": 37800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 96768
+            },
+            "at": 7407.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 53916,
+              "phaseNumerator": 32400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 99072
+            },
+            "at": 7456.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 55170,
+              "phaseNumerator": 27000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 101376
+            },
+            "at": 7517.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 56424,
+              "phaseNumerator": 21600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 103680
+            },
+            "at": 7584.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 57678,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 105984
+            },
+            "at": 7636.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 58932,
+              "phaseNumerator": 10800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 108288
+            },
+            "at": 7707.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 60186,
+              "phaseNumerator": 5400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 110592
+            },
+            "at": 7756.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 61440,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 112896
+            },
+            "at": 7822.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 62693,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 115200
+            },
+            "at": 7884.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 63947,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 117504
+            },
+            "at": 7936.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 65201,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 119808
+            },
+            "at": 8002
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 66455,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 122112
+            },
+            "at": 8046.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 67709,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 124416
+            },
+            "at": 8098.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 68963,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 126720
+            },
+            "at": 8159.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 70217,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 129024
+            },
+            "at": 8219.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 71471,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 131328
+            },
+            "at": 8266.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 72724,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 133632
+            },
+            "at": 8316.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 73978,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 135936
+            },
+            "at": 8384.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 75232,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 138240
+            },
+            "at": 8426.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 76486,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 140544
+            },
+            "at": 8485.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 77740,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 142848
+            },
+            "at": 8526.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 78994,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 145152
+            },
+            "at": 8591.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 80248,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 147456
+            },
+            "at": 8646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 81502,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 149760
+            },
+            "at": 8716.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 82755,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 152064
+            },
+            "at": 8788.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 84009,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 154368
+            },
+            "at": 8827
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 85263,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 156672
+            },
+            "at": 8885.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 86517,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 158976
+            },
+            "at": 8936.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 87771,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 161280
+            },
+            "at": 8989.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 89025,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 163584
+            },
+            "at": 9039.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 90279,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 165888
+            },
+            "at": 9099.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 91533,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 168192
+            },
+            "at": 9157.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 92786,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 170496
+            },
+            "at": 9217.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 94040,
+              "phaseNumerator": 36000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 172800
+            },
+            "at": 9290.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 95294,
+              "phaseNumerator": 30600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 175104
+            },
+            "at": 9316.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 96548,
+              "phaseNumerator": 25200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 177408
+            },
+            "at": 9386.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 97802,
+              "phaseNumerator": 19800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 179712
+            },
+            "at": 9436.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 99056,
+              "phaseNumerator": 14400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 182016
+            },
+            "at": 9486.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 100310,
+              "phaseNumerator": 9000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 184320
+            },
+            "at": 9536.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 101564,
+              "phaseNumerator": 3600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 186624
+            },
+            "at": 9586.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 102817,
+              "phaseNumerator": 42300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 188928
+            },
+            "at": 9646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 104071,
+              "phaseNumerator": 36900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 191232
+            },
+            "at": 9696.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 105325,
+              "phaseNumerator": 31500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 193536
+            },
+            "at": 9746.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 106579,
+              "phaseNumerator": 26100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 195840
+            },
+            "at": 9796.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 107833,
+              "phaseNumerator": 20700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 198144
+            },
+            "at": 9856.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 109087,
+              "phaseNumerator": 15300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 200448
+            },
+            "at": 9906.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 110341,
+              "phaseNumerator": 9900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 202752
+            },
+            "at": 9956.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 111595,
+              "phaseNumerator": 4500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 205056
+            },
+            "at": 10006.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 112848,
+              "phaseNumerator": 43200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 207360
+            },
+            "at": 10057
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 114102,
+              "phaseNumerator": 37800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 209664
+            },
+            "at": 10116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 115356,
+              "phaseNumerator": 32400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 211968
+            },
+            "at": 10166.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 116610,
+              "phaseNumerator": 27000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 214272
+            },
+            "at": 10216.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 117864,
+              "phaseNumerator": 21600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 216576
+            },
+            "at": 10267.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 119118,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 218880
+            },
+            "at": 10327.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 120372,
+              "phaseNumerator": 10800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 221184
+            },
+            "at": 10377.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 121626,
+              "phaseNumerator": 5400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 223488
+            },
+            "at": 10426.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 122880,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 225792
+            },
+            "at": 10477.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 124133,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 228096
+            },
+            "at": 10526.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 125387,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 230400
+            },
+            "at": 10588.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 126641,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 232704
+            },
+            "at": 10637.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 127895,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 235008
+            },
+            "at": 10686.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 129149,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 237312
+            },
+            "at": 10737.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 130403,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 239616
+            },
+            "at": 10796.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 131657,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 241920
+            },
+            "at": 10846.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 132911,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 244224
+            },
+            "at": 10896.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 134164,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 246528
+            },
+            "at": 10946.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 135418,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 248832
+            },
+            "at": 10996.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 136672,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 251136
+            },
+            "at": 11058.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 137926,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 253440
+            },
+            "at": 11106.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 139180,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 255744
+            },
+            "at": 11156.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 140434,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 258048
+            },
+            "at": 11206.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 141688,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 260352
+            },
+            "at": 11269.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 142942,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 262656
+            },
+            "at": 11333.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 144195,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 264960
+            },
+            "at": 11366.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 145449,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 267264
+            },
+            "at": 11416.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 146703,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 269568
+            },
+            "at": 11466.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 147957,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 271872
+            },
+            "at": 11526.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 149211,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 274176
+            },
+            "at": 11576.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 150465,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 276480
+            },
+            "at": 11626.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 151719,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 278784
+            },
+            "at": 11676.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 152973,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 281088
+            },
+            "at": 11736.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 154226,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 283392
+            },
+            "at": 11786.600000000559
+          },
+          {
+            "kind": "render_drained",
+            "token": "pcm-4",
+            "sourceFrames": 155074,
+            "cursor": {
+              "sourceFrame": 155074,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 284949
+            },
+            "at": 11826.800000000745
+          }
+        ],
+        "rawAsr": 3,
+        "replies": 4,
+        "cancels": 3
+      },
+      "failure": "echo was not promoted to a new turn\n\n4 !== 1\n",
+      "last": {
+        "probe": {
+          "rate": 44100,
+          "delayMs": 79.5,
+          "echoGain": 0.25,
+          "nearFrames": 0,
+          "nearOffset": 0,
+          "nearGain": 0,
+          "referenceSignalBlocks": 257,
+          "referenceSignalFrames": 236531,
+          "echoFrames": 238969,
+          "nearMixedFrames": 0,
+          "blocks": 386,
+          "maxRef": 0.7580317258834839
+        },
+        "pcm": [
+          {
+            "kind": "loaded",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 3295.2000000001863
+          },
+          {
+            "kind": "started",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 3323.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 3357.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 3410.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 3459.7000000001863
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 5015,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 9216
+            },
+            "at": 3507.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 6269,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11520
+            },
+            "at": 3556.800000000745
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 6478,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11904
+            },
+            "at": 3570.5
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4005.600000000559
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4010.800000000745
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4527.200000000186
+          },
+          {
+            "kind": "started",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 4537.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 4587.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 4646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 4696.700000000186
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 4597,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 8448
+            },
+            "at": 4737.300000000745
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 0
+            },
+            "at": 4932.700000000186
+          },
+          {
+            "kind": "started",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 69,
+              "phaseNumerator": 29100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 128
+            },
+            "at": 4936.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 1253,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 2304
+            },
+            "at": 4976.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 2507,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 4608
+            },
+            "at": 5038.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 3761,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 6912
+            },
+            "at": 5086.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 5015,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 9216
+            },
+            "at": 5140.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 6269,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 11520
+            },
+            "at": 5203.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 7523,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 13824
+            },
+            "at": 5256.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 8777,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 16128
+            },
+            "at": 5309.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 10031,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 18432
+            },
+            "at": 5418.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 11284,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 20736
+            },
+            "at": 5490.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 12538,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 23040
+            },
+            "at": 5540.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 13792,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 25344
+            },
+            "at": 5627.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 15046,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 27648
+            },
+            "at": 5687.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 16300,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 29952
+            },
+            "at": 5736.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 17554,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 32256
+            },
+            "at": 5788.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 18808,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 34560
+            },
+            "at": 5847
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 20062,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 36864
+            },
+            "at": 5906.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 21315,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 39168
+            },
+            "at": 5956.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 22569,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 41472
+            },
+            "at": 6007.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 23823,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 43776
+            },
+            "at": 6056.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 25077,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 46080
+            },
+            "at": 6116.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 26331,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 48384
+            },
+            "at": 6186.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 27585,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 50688
+            },
+            "at": 6226.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 28839,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 52992
+            },
+            "at": 6286.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 30093,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 55296
+            },
+            "at": 6336.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 31346,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 57600
+            },
+            "at": 6396.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 32600,
+              "phaseNumerator": 36000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 59904
+            },
+            "at": 6446.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 33854,
+              "phaseNumerator": 30600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 62208
+            },
+            "at": 6507
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 35108,
+              "phaseNumerator": 25200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 64512
+            },
+            "at": 6588.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 36362,
+              "phaseNumerator": 19800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 66816
+            },
+            "at": 6636.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 37616,
+              "phaseNumerator": 14400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 69120
+            },
+            "at": 6696.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 38870,
+              "phaseNumerator": 9000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 71424
+            },
+            "at": 6748.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 40124,
+              "phaseNumerator": 3600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 73728
+            },
+            "at": 6808.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 41377,
+              "phaseNumerator": 42300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 76032
+            },
+            "at": 6887
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 42631,
+              "phaseNumerator": 36900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 78336
+            },
+            "at": 6942.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 43885,
+              "phaseNumerator": 31500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 80640
+            },
+            "at": 6996.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 45139,
+              "phaseNumerator": 26100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 82944
+            },
+            "at": 7048.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 46393,
+              "phaseNumerator": 20700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 85248
+            },
+            "at": 7116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 47647,
+              "phaseNumerator": 15300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 87552
+            },
+            "at": 7183.9000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 48901,
+              "phaseNumerator": 9900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 89856
+            },
+            "at": 7236
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 50155,
+              "phaseNumerator": 4500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 92160
+            },
+            "at": 7294.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 51408,
+              "phaseNumerator": 43200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 94464
+            },
+            "at": 7339.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 52662,
+              "phaseNumerator": 37800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 96768
+            },
+            "at": 7407.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 53916,
+              "phaseNumerator": 32400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 99072
+            },
+            "at": 7456.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 55170,
+              "phaseNumerator": 27000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 101376
+            },
+            "at": 7517.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 56424,
+              "phaseNumerator": 21600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 103680
+            },
+            "at": 7584.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 57678,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 105984
+            },
+            "at": 7636.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 58932,
+              "phaseNumerator": 10800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 108288
+            },
+            "at": 7707.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 60186,
+              "phaseNumerator": 5400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 110592
+            },
+            "at": 7756.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 61440,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 112896
+            },
+            "at": 7822.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 62693,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 115200
+            },
+            "at": 7884.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 63947,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 117504
+            },
+            "at": 7936.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 65201,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 119808
+            },
+            "at": 8002
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 66455,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 122112
+            },
+            "at": 8046.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 67709,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 124416
+            },
+            "at": 8098.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 68963,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 126720
+            },
+            "at": 8159.4000000003725
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 70217,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 129024
+            },
+            "at": 8219.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 71471,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 131328
+            },
+            "at": 8266.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 72724,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 133632
+            },
+            "at": 8316.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 73978,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 135936
+            },
+            "at": 8384.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 75232,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 138240
+            },
+            "at": 8426.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 76486,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 140544
+            },
+            "at": 8485.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 77740,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 142848
+            },
+            "at": 8526.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 78994,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 145152
+            },
+            "at": 8591.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 80248,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 147456
+            },
+            "at": 8646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 81502,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 149760
+            },
+            "at": 8716.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 82755,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 152064
+            },
+            "at": 8788.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 84009,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 154368
+            },
+            "at": 8827
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 85263,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 156672
+            },
+            "at": 8885.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 86517,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 158976
+            },
+            "at": 8936.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 87771,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 161280
+            },
+            "at": 8989.300000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 89025,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 163584
+            },
+            "at": 9039.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 90279,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 165888
+            },
+            "at": 9099.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 91533,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 168192
+            },
+            "at": 9157.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 92786,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 170496
+            },
+            "at": 9217.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 94040,
+              "phaseNumerator": 36000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 172800
+            },
+            "at": 9290.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 95294,
+              "phaseNumerator": 30600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 175104
+            },
+            "at": 9316.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 96548,
+              "phaseNumerator": 25200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 177408
+            },
+            "at": 9386.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 97802,
+              "phaseNumerator": 19800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 179712
+            },
+            "at": 9436.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 99056,
+              "phaseNumerator": 14400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 182016
+            },
+            "at": 9486.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 100310,
+              "phaseNumerator": 9000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 184320
+            },
+            "at": 9536.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 101564,
+              "phaseNumerator": 3600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 186624
+            },
+            "at": 9586.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 102817,
+              "phaseNumerator": 42300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 188928
+            },
+            "at": 9646.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 104071,
+              "phaseNumerator": 36900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 191232
+            },
+            "at": 9696.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 105325,
+              "phaseNumerator": 31500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 193536
+            },
+            "at": 9746.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 106579,
+              "phaseNumerator": 26100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 195840
+            },
+            "at": 9796.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 107833,
+              "phaseNumerator": 20700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 198144
+            },
+            "at": 9856.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 109087,
+              "phaseNumerator": 15300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 200448
+            },
+            "at": 9906.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 110341,
+              "phaseNumerator": 9900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 202752
+            },
+            "at": 9956.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 111595,
+              "phaseNumerator": 4500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 205056
+            },
+            "at": 10006.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 112848,
+              "phaseNumerator": 43200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 207360
+            },
+            "at": 10057
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 114102,
+              "phaseNumerator": 37800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 209664
+            },
+            "at": 10116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 115356,
+              "phaseNumerator": 32400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 211968
+            },
+            "at": 10166.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 116610,
+              "phaseNumerator": 27000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 214272
+            },
+            "at": 10216.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 117864,
+              "phaseNumerator": 21600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 216576
+            },
+            "at": 10267.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 119118,
+              "phaseNumerator": 16200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 218880
+            },
+            "at": 10327.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 120372,
+              "phaseNumerator": 10800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 221184
+            },
+            "at": 10377.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 121626,
+              "phaseNumerator": 5400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 223488
+            },
+            "at": 10426.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 122880,
+              "phaseNumerator": 0,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 225792
+            },
+            "at": 10477.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 124133,
+              "phaseNumerator": 38700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 228096
+            },
+            "at": 10526.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 125387,
+              "phaseNumerator": 33300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 230400
+            },
+            "at": 10588.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 126641,
+              "phaseNumerator": 27900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 232704
+            },
+            "at": 10637.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 127895,
+              "phaseNumerator": 22500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 235008
+            },
+            "at": 10686.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 129149,
+              "phaseNumerator": 17100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 237312
+            },
+            "at": 10737.400000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 130403,
+              "phaseNumerator": 11700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 239616
+            },
+            "at": 10796.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 131657,
+              "phaseNumerator": 6300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 241920
+            },
+            "at": 10846.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 132911,
+              "phaseNumerator": 900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 244224
+            },
+            "at": 10896.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 134164,
+              "phaseNumerator": 39600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 246528
+            },
+            "at": 10946.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 135418,
+              "phaseNumerator": 34200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 248832
+            },
+            "at": 10996.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 136672,
+              "phaseNumerator": 28800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 251136
+            },
+            "at": 11058.100000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 137926,
+              "phaseNumerator": 23400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 253440
+            },
+            "at": 11106.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 139180,
+              "phaseNumerator": 18000,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 255744
+            },
+            "at": 11156.800000000745
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 140434,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 258048
+            },
+            "at": 11206.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 141688,
+              "phaseNumerator": 7200,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 260352
+            },
+            "at": 11269.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 142942,
+              "phaseNumerator": 1800,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 262656
+            },
+            "at": 11333.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 144195,
+              "phaseNumerator": 40500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 264960
+            },
+            "at": 11366.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 145449,
+              "phaseNumerator": 35100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 267264
+            },
+            "at": 11416.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 146703,
+              "phaseNumerator": 29700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 269568
+            },
+            "at": 11466.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 147957,
+              "phaseNumerator": 24300,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 271872
+            },
+            "at": 11526.900000000373
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 149211,
+              "phaseNumerator": 18900,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 274176
+            },
+            "at": 11576.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 150465,
+              "phaseNumerator": 13500,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 276480
+            },
+            "at": 11626.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 151719,
+              "phaseNumerator": 8100,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 278784
+            },
+            "at": 11676.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 152973,
+              "phaseNumerator": 2700,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 281088
+            },
+            "at": 11736.600000000559
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 154226,
+              "phaseNumerator": 41400,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 283392
+            },
+            "at": 11786.600000000559
+          },
+          {
+            "kind": "render_drained",
+            "token": "pcm-4",
+            "sourceFrames": 155074,
+            "cursor": {
+              "sourceFrame": 155074,
+              "phaseNumerator": 12600,
+              "phaseDenominator": 44100,
+              "renderedContextFrames": 284949
+            },
+            "at": 11826.800000000745
+          }
+        ],
+        "callStatus": "듣고 있어요 · 편하게 말씀하세요",
+        "notices": ""
+      },
+      "counts": {
+        "cancels": 3,
+        "replies": 4,
+        "receipts": 1,
+        "saved": 7
+      },
+      "routeErrors": []
+    },
+    {
+      "rate": 48000,
+      "delayMs": 80.25,
+      "echo": {
+        "probe": {
+          "rate": 48000,
+          "delayMs": 80.25,
+          "echoGain": 0.25,
+          "nearFrames": 0,
+          "nearOffset": 0,
+          "nearGain": 0,
+          "referenceSignalBlocks": 278,
+          "referenceSignalFrames": 256697,
+          "echoFrames": 260279,
+          "nearMixedFrames": 0,
+          "blocks": 419,
+          "maxRef": 0.764190673828125
+        },
+        "pcm": [
+          {
+            "kind": "loaded",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 2995.2000000001863
+          },
+          {
+            "kind": "started",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 3003.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 3043.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 3103.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 3172.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 3229.2999999998137
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 5056,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 10112
+            },
+            "at": 3236.5999999996275
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 3835.7999999998137
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 3841.0999999996275
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 4251.899999999441
+          },
+          {
+            "kind": "started",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 4277.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 4314.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 4373.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 4416.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 4476
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 5248,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 10496
+            },
+            "at": 4495.700000000186
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 4634
+          },
+          {
+            "kind": "started",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 4642.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 4685.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 4745.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 4799.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 4846.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 6080,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 12160
+            },
+            "at": 4898.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 7296,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 14592
+            },
+            "at": 4945.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 8512,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 17024
+            },
+            "at": 4995.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 9728,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 19456
+            },
+            "at": 5046
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 10944,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 21888
+            },
+            "at": 5096.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 12160,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 24320
+            },
+            "at": 5146.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 13376,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 26752
+            },
+            "at": 5196.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 14592,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 29184
+            },
+            "at": 5248.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 15808,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 31616
+            },
+            "at": 5352
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 17024,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 34048
+            },
+            "at": 5386.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 18240,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 36480
+            },
+            "at": 5435.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 19456,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 38912
+            },
+            "at": 5485.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 20672,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 41344
+            },
+            "at": 5528.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 21888,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 43776
+            },
+            "at": 5577
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 23104,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 46208
+            },
+            "at": 5627.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 24320,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 48640
+            },
+            "at": 5687.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 25536,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 51072
+            },
+            "at": 5737.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 26752,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 53504
+            },
+            "at": 5787.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 27968,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 55936
+            },
+            "at": 5837.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 29184,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 58368
+            },
+            "at": 5887.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 30400,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 60800
+            },
+            "at": 5938.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 31616,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 63232
+            },
+            "at": 5988.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 32832,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 65664
+            },
+            "at": 6038.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 34048,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 68096
+            },
+            "at": 6088.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 35264,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 70528
+            },
+            "at": 6138.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 36480,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 72960
+            },
+            "at": 6188.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 37696,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 75392
+            },
+            "at": 6239.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 38912,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 77824
+            },
+            "at": 6295.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 40128,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 80256
+            },
+            "at": 6338.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 41344,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 82688
+            },
+            "at": 6400.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 42560,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 85120
+            },
+            "at": 6449.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 43776,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 87552
+            },
+            "at": 6512.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 44992,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 89984
+            },
+            "at": 6573.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 46208,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 92416
+            },
+            "at": 6619.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 47424,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 94848
+            },
+            "at": 6685.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 48640,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 97280
+            },
+            "at": 6730
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 49856,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 99712
+            },
+            "at": 6799.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 51072,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 102144
+            },
+            "at": 6849.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 52288,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 104576
+            },
+            "at": 6901.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 53504,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 107008
+            },
+            "at": 6996.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 54720,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 109440
+            },
+            "at": 7020.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 55936,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 111872
+            },
+            "at": 7076.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 57152,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 114304
+            },
+            "at": 7120.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 58368,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 116736
+            },
+            "at": 7182.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 59584,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 119168
+            },
+            "at": 7232.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 60800,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 121600
+            },
+            "at": 7291.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 62016,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 124032
+            },
+            "at": 7344.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 63232,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 126464
+            },
+            "at": 7401.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 64448,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128896
+            },
+            "at": 7475
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 65664,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 131328
+            },
+            "at": 7511.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 66880,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 133760
+            },
+            "at": 7577.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 68096,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 136192
+            },
+            "at": 7634.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 69312,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 138624
+            },
+            "at": 7695.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 70528,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 141056
+            },
+            "at": 7742.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 71744,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 143488
+            },
+            "at": 7813.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 72960,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 145920
+            },
+            "at": 7875.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 74176,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 148352
+            },
+            "at": 7921.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 75392,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 150784
+            },
+            "at": 7982.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 76608,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 153216
+            },
+            "at": 8035
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 77824,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 155648
+            },
+            "at": 8092.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 79040,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 158080
+            },
+            "at": 8142.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 80256,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 160512
+            },
+            "at": 8202.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 81472,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 162944
+            },
+            "at": 8252.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 82688,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 165376
+            },
+            "at": 8303.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 83904,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 167808
+            },
+            "at": 8357.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 85120,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 170240
+            },
+            "at": 8407
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 86336,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 172672
+            },
+            "at": 8483.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 87552,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 175104
+            },
+            "at": 8523.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 88768,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 177536
+            },
+            "at": 8584.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 89984,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 179968
+            },
+            "at": 8644.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 91200,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 182400
+            },
+            "at": 8697.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 92416,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 184832
+            },
+            "at": 8743.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 93632,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 187264
+            },
+            "at": 8794.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 94848,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 189696
+            },
+            "at": 8848.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 96064,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 192128
+            },
+            "at": 8896.099999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 97280,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 194560
+            },
+            "at": 8944.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 98496,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 196992
+            },
+            "at": 8994.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 99712,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 199424
+            },
+            "at": 9044.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 100928,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 201856
+            },
+            "at": 9097
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 102144,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 204288
+            },
+            "at": 9149.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 103360,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 206720
+            },
+            "at": 9194.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 104576,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 209152
+            },
+            "at": 9245.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 105792,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 211584
+            },
+            "at": 9294.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 107008,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 214016
+            },
+            "at": 9345.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 108224,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 216448
+            },
+            "at": 9398.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 109440,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 218880
+            },
+            "at": 9447.099999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 110656,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 221312
+            },
+            "at": 9509.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 111872,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 223744
+            },
+            "at": 9555.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 113088,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 226176
+            },
+            "at": 9605.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 114304,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 228608
+            },
+            "at": 9656.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 115520,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 231040
+            },
+            "at": 9706
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 116736,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 233472
+            },
+            "at": 9773.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 117952,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 235904
+            },
+            "at": 9818.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 119168,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 238336
+            },
+            "at": 9868.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 120384,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 240768
+            },
+            "at": 9916.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 121600,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 243200
+            },
+            "at": 9972
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 122816,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 245632
+            },
+            "at": 10016.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 124032,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 248064
+            },
+            "at": 10075.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 125248,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 250496
+            },
+            "at": 10116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 126464,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 252928
+            },
+            "at": 10171.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 127680,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 255360
+            },
+            "at": 10216.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 128896,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 257792
+            },
+            "at": 10277.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 130112,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 260224
+            },
+            "at": 10326.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 131328,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 262656
+            },
+            "at": 10377.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 132544,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 265088
+            },
+            "at": 10437.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 133760,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 267520
+            },
+            "at": 10487.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 134976,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 269952
+            },
+            "at": 10537.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 136192,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 272384
+            },
+            "at": 10587.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 137408,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 274816
+            },
+            "at": 10637.599999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 138624,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 277248
+            },
+            "at": 10687.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 139840,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 279680
+            },
+            "at": 10738.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 141056,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 282112
+            },
+            "at": 10787.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 142272,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 284544
+            },
+            "at": 10838
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 143488,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 286976
+            },
+            "at": 10889.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 144704,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 289408
+            },
+            "at": 10938.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 145920,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 291840
+            },
+            "at": 10988.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 147136,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 294272
+            },
+            "at": 11038.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 148352,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 296704
+            },
+            "at": 11088.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 149568,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 299136
+            },
+            "at": 11139.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 150784,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 301568
+            },
+            "at": 11188.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 152000,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 304000
+            },
+            "at": 11240.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 153216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 306432
+            },
+            "at": 11290
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 154432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 308864
+            },
+            "at": 11349
+          },
+          {
+            "kind": "render_drained",
+            "token": "pcm-4",
+            "sourceFrames": 155074,
+            "cursor": {
+              "sourceFrame": 155074,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 310148
+            },
+            "at": 11373.5
+          }
+        ],
+        "rawAsr": 3,
+        "replies": 4,
+        "cancels": 3
+      },
+      "failure": "echo was not promoted to a new turn\n\n4 !== 1\n",
+      "last": {
+        "probe": {
+          "rate": 48000,
+          "delayMs": 80.25,
+          "echoGain": 0.25,
+          "nearFrames": 0,
+          "nearOffset": 0,
+          "nearGain": 0,
+          "referenceSignalBlocks": 278,
+          "referenceSignalFrames": 256697,
+          "echoFrames": 260774,
+          "nearMixedFrames": 0,
+          "blocks": 421,
+          "maxRef": 0.764190673828125
+        },
+        "pcm": [
+          {
+            "kind": "loaded",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 2995.2000000001863
+          },
+          {
+            "kind": "started",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 3003.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 3043.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 3103.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 3172.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 3229.2999999998137
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-1",
+            "cursor": {
+              "sourceFrame": 5056,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 10112
+            },
+            "at": 3236.5999999996275
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 3835.7999999998137
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-2",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 3841.0999999996275
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 4251.899999999441
+          },
+          {
+            "kind": "started",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 4277.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 4314.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 4373.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 4416.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 4476
+          },
+          {
+            "kind": "pause_applied",
+            "token": "pcm-3",
+            "cursor": {
+              "sourceFrame": 5248,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 10496
+            },
+            "at": 4495.700000000186
+          },
+          {
+            "kind": "loaded",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 0,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 0
+            },
+            "at": 4634
+          },
+          {
+            "kind": "started",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 64,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128
+            },
+            "at": 4642.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 1216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 2432
+            },
+            "at": 4685.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 2432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 4864
+            },
+            "at": 4745.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 3648,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 7296
+            },
+            "at": 4799.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 4864,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 9728
+            },
+            "at": 4846.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 6080,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 12160
+            },
+            "at": 4898.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 7296,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 14592
+            },
+            "at": 4945.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 8512,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 17024
+            },
+            "at": 4995.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 9728,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 19456
+            },
+            "at": 5046
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 10944,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 21888
+            },
+            "at": 5096.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 12160,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 24320
+            },
+            "at": 5146.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 13376,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 26752
+            },
+            "at": 5196.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 14592,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 29184
+            },
+            "at": 5248.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 15808,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 31616
+            },
+            "at": 5352
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 17024,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 34048
+            },
+            "at": 5386.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 18240,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 36480
+            },
+            "at": 5435.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 19456,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 38912
+            },
+            "at": 5485.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 20672,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 41344
+            },
+            "at": 5528.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 21888,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 43776
+            },
+            "at": 5577
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 23104,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 46208
+            },
+            "at": 5627.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 24320,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 48640
+            },
+            "at": 5687.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 25536,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 51072
+            },
+            "at": 5737.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 26752,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 53504
+            },
+            "at": 5787.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 27968,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 55936
+            },
+            "at": 5837.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 29184,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 58368
+            },
+            "at": 5887.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 30400,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 60800
+            },
+            "at": 5938.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 31616,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 63232
+            },
+            "at": 5988.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 32832,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 65664
+            },
+            "at": 6038.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 34048,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 68096
+            },
+            "at": 6088.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 35264,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 70528
+            },
+            "at": 6138.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 36480,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 72960
+            },
+            "at": 6188.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 37696,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 75392
+            },
+            "at": 6239.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 38912,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 77824
+            },
+            "at": 6295.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 40128,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 80256
+            },
+            "at": 6338.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 41344,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 82688
+            },
+            "at": 6400.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 42560,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 85120
+            },
+            "at": 6449.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 43776,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 87552
+            },
+            "at": 6512.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 44992,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 89984
+            },
+            "at": 6573.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 46208,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 92416
+            },
+            "at": 6619.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 47424,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 94848
+            },
+            "at": 6685.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 48640,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 97280
+            },
+            "at": 6730
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 49856,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 99712
+            },
+            "at": 6799.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 51072,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 102144
+            },
+            "at": 6849.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 52288,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 104576
+            },
+            "at": 6901.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 53504,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 107008
+            },
+            "at": 6996.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 54720,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 109440
+            },
+            "at": 7020.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 55936,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 111872
+            },
+            "at": 7076.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 57152,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 114304
+            },
+            "at": 7120.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 58368,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 116736
+            },
+            "at": 7182.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 59584,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 119168
+            },
+            "at": 7232.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 60800,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 121600
+            },
+            "at": 7291.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 62016,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 124032
+            },
+            "at": 7344.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 63232,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 126464
+            },
+            "at": 7401.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 64448,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 128896
+            },
+            "at": 7475
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 65664,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 131328
+            },
+            "at": 7511.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 66880,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 133760
+            },
+            "at": 7577.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 68096,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 136192
+            },
+            "at": 7634.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 69312,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 138624
+            },
+            "at": 7695.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 70528,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 141056
+            },
+            "at": 7742.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 71744,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 143488
+            },
+            "at": 7813.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 72960,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 145920
+            },
+            "at": 7875.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 74176,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 148352
+            },
+            "at": 7921.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 75392,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 150784
+            },
+            "at": 7982.0999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 76608,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 153216
+            },
+            "at": 8035
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 77824,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 155648
+            },
+            "at": 8092.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 79040,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 158080
+            },
+            "at": 8142.5999999996275
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 80256,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 160512
+            },
+            "at": 8202.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 81472,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 162944
+            },
+            "at": 8252.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 82688,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 165376
+            },
+            "at": 8303.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 83904,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 167808
+            },
+            "at": 8357.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 85120,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 170240
+            },
+            "at": 8407
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 86336,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 172672
+            },
+            "at": 8483.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 87552,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 175104
+            },
+            "at": 8523.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 88768,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 177536
+            },
+            "at": 8584.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 89984,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 179968
+            },
+            "at": 8644.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 91200,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 182400
+            },
+            "at": 8697.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 92416,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 184832
+            },
+            "at": 8743.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 93632,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 187264
+            },
+            "at": 8794.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 94848,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 189696
+            },
+            "at": 8848.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 96064,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 192128
+            },
+            "at": 8896.099999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 97280,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 194560
+            },
+            "at": 8944.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 98496,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 196992
+            },
+            "at": 8994.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 99712,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 199424
+            },
+            "at": 9044.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 100928,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 201856
+            },
+            "at": 9097
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 102144,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 204288
+            },
+            "at": 9149.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 103360,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 206720
+            },
+            "at": 9194.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 104576,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 209152
+            },
+            "at": 9245.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 105792,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 211584
+            },
+            "at": 9294.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 107008,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 214016
+            },
+            "at": 9345.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 108224,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 216448
+            },
+            "at": 9398.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 109440,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 218880
+            },
+            "at": 9447.099999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 110656,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 221312
+            },
+            "at": 9509.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 111872,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 223744
+            },
+            "at": 9555.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 113088,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 226176
+            },
+            "at": 9605.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 114304,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 228608
+            },
+            "at": 9656.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 115520,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 231040
+            },
+            "at": 9706
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 116736,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 233472
+            },
+            "at": 9773.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 117952,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 235904
+            },
+            "at": 9818.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 119168,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 238336
+            },
+            "at": 9868.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 120384,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 240768
+            },
+            "at": 9916.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 121600,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 243200
+            },
+            "at": 9972
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 122816,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 245632
+            },
+            "at": 10016.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 124032,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 248064
+            },
+            "at": 10075.799999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 125248,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 250496
+            },
+            "at": 10116.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 126464,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 252928
+            },
+            "at": 10171.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 127680,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 255360
+            },
+            "at": 10216.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 128896,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 257792
+            },
+            "at": 10277.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 130112,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 260224
+            },
+            "at": 10326.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 131328,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 262656
+            },
+            "at": 10377.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 132544,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 265088
+            },
+            "at": 10437.200000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 133760,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 267520
+            },
+            "at": 10487.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 134976,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 269952
+            },
+            "at": 10537.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 136192,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 272384
+            },
+            "at": 10587.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 137408,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 274816
+            },
+            "at": 10637.599999999627
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 138624,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 277248
+            },
+            "at": 10687.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 139840,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 279680
+            },
+            "at": 10738.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 141056,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 282112
+            },
+            "at": 10787.899999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 142272,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 284544
+            },
+            "at": 10838
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 143488,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 286976
+            },
+            "at": 10889.399999999441
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 144704,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 289408
+            },
+            "at": 10938.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 145920,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 291840
+            },
+            "at": 10988.299999999814
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 147136,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 294272
+            },
+            "at": 11038.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 148352,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 296704
+            },
+            "at": 11088.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 149568,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 299136
+            },
+            "at": 11139.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 150784,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 301568
+            },
+            "at": 11188.700000000186
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 152000,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 304000
+            },
+            "at": 11240.5
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 153216,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 306432
+            },
+            "at": 11290
+          },
+          {
+            "kind": "progress",
+            "token": "pcm-4",
+            "cursor": {
+              "sourceFrame": 154432,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 308864
+            },
+            "at": 11349
+          },
+          {
+            "kind": "render_drained",
+            "token": "pcm-4",
+            "sourceFrames": 155074,
+            "cursor": {
+              "sourceFrame": 155074,
+              "phaseNumerator": 0,
+              "phaseDenominator": 48000,
+              "renderedContextFrames": 310148
+            },
+            "at": 11373.5
+          }
+        ],
+        "callStatus": "듣고 있어요 · 편하게 말씀하세요",
+        "notices": ""
+      },
+      "counts": {
+        "cancels": 3,
+        "replies": 4,
+        "receipts": 1,
+        "saved": 7
+      },
+      "routeErrors": []
+    }
+  ]
+}

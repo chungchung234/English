@@ -1,6 +1,6 @@
 // Full application with real Chromium AudioContext/AudioWorklet and local VAD
 // WASM. Auth, database, writer, synthesis, RTC and ASR packets are synthetic.
-// Fixture PCM is a tone, not speech; this cannot establish model or acoustic quality.
+// Synthetic tone and speech PCM exercise native rendering and turn control.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -21,6 +21,12 @@ const speech=Array.from({length:speechData.length/2},(_,i)=>speechData.readInt16
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const outputPcm=Buffer.alloc(24000*15*2);for(let i=0;i<outputPcm.length/2;i++)outputPcm.writeInt16LE(Math.round(Math.sin(i*2*Math.PI*220/24000)*1200),i*2);
 const shortPcm=outputPcm.subarray(0,24000*2);
+const speechPcm=Buffer.alloc(Math.floor(speech.length*24000/speechRate)*2);
+for(let i=0;i<speechPcm.length/2;i++){
+ const position=i*speechRate/24000,index=Math.floor(position),fraction=position-index;
+ const sample=(1-fraction)*speech[index]+fraction*(speech[index+1]??0);
+ speechPcm.writeInt16LE(Math.round(sample*32767),i*2);
+}
 const root=fileURLToPath(new URL('../',import.meta.url)),directory=await mkdtemp(path.join(tmpdir(),'authored-browser-'));
 // AudioWorklet module fetches must reach a real HTTP server. Page.route does
 // not reliably intercept this execution context and would hide asset failures.
@@ -66,9 +72,9 @@ async function budgetLayout(page){
  }
  await page.evaluate(()=>{for(const{node,inline}of window.fixture.budgetFonts)node.style.fontSize=inline;});await page.setViewportSize(originalViewport);
 }
-async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0,keyedJuno=false,keyedCompanion=keyedJuno?'juno':null,advertiseOthers=false,invocationRegion,expectedRegion=null,networkFailure=false,playbackFailures=0,postTextFailure=false}={}){
+async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=false,short=false,weak=false,failPrune=0,budgetCode=null,recoveryFailures=0,keyedJuno=false,keyedCompanion=keyedJuno?'juno':null,advertiseOthers=false,invocationRegion,expectedRegion=null,networkFailure=false,playbackFailures=0,postTextFailure=false,echoRate=null}={}){
  const context=await browser.newContext({permissions:['microphone'],viewport:{width:390,height:844},reducedMotion:'reduce'});
- await context.addInitScript(({speech,speechRate,holdPolicy,instructions,weak,failPrune,postTextFailure})=>{
+ await context.addInitScript(({speech,speechRate,holdPolicy,instructions,weak,failPrune,postTextFailure,echoRate})=>{
   window.fixture={nodes:[],pcmEvents:[],detectors:[],messages:[],holdPolicy,instructions,weak,failPrune,nodeErrors:[],moduleErrors:[],audioContexts:[]};
   if(postTextFailure){
    const nativeFetch=window.fetch.bind(window);let intercepted=false;
@@ -86,10 +92,42 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
     return new Response(stream,{status:response.status,headers:response.headers});
    };
   }
-  const NativeContext=window.AudioContext;window.AudioContext=new Proxy(NativeContext,{construct(Target,args){const context=Reflect.construct(Target,args);window.fixture.audioContexts.push(context);const close=context.close.bind(context);context.close=()=>{if(window.fixture.trackAuthClose&&window.fixture.nodes.some(node=>node.context===context))sessionStorage.setItem('authored-auth-close-count',String(Number(sessionStorage.getItem('authored-auth-close-count')||0)+1));return close();};const add=context.audioWorklet.addModule.bind(context.audioWorklet);context.audioWorklet.addModule=(...params)=>add(...params).catch(error=>{window.fixture.moduleErrors.push({name:error.name,message:error.message,params});throw error;});return context;}});
+  const NativeContext=window.AudioContext;window.AudioContext=new Proxy(NativeContext,{construct(Target,args){const context=Reflect.construct(Target,echoRate?[{...args[0],sampleRate:echoRate}]:args);window.fixture.audioContexts.push(context);const close=context.close.bind(context);context.close=()=>{if(window.fixture.trackAuthClose&&window.fixture.nodes.some(node=>node.context===context))sessionStorage.setItem('authored-auth-close-count',String(Number(sessionStorage.getItem('authored-auth-close-count')||0)+1));return close();};const add=context.audioWorklet.addModule.bind(context.audioWorklet);context.audioWorklet.addModule=(...params)=>add(...params).catch(error=>{window.fixture.moduleErrors.push({name:error.name,message:error.message,params});throw error;});return context;}});
   const NativeNode=window.AudioWorkletNode;window.AudioWorkletNode=new Proxy(NativeNode,{construct(Target,args){let node;try{node=Reflect.construct(Target,args);}catch(error){window.fixture.nodeErrors.push({name:error.name,message:error.message});throw error;}const fixtureNodeIndex=window.fixture.nodes.length;window.fixture.nodes.push(node);node.port.addEventListener('message',event=>window.fixture.pcmEvents.push({...event.data,fixtureNodeIndex,fixtureReceivedAt:performance.now()}));node.port.start();return node;}});
   if(weak)AudioContext.prototype.getOutputTimestamp=undefined;
-  const create=AudioContext.prototype.createScriptProcessor;AudioContext.prototype.createScriptProcessor=function(...args){const node=create.apply(this,args);let callback;Object.defineProperty(node,'onaudioprocess',{configurable:true,get:()=>callback,set:value=>{callback=value;}});window.fixture.detectors.push(node);return node;};
+  const create=AudioContext.prototype.createScriptProcessor;
+  AudioContext.prototype.createScriptProcessor=function(...args){
+   const node=create.apply(this,args);
+   if(echoRate&&args[0]===1024&&args[1]===2){
+    // Channel 1 receives native post-gain output. Replace only channel 0
+    // with a controlled microphone signal containing two reflections.
+    const rate=this.sampleRate,history=new Float32Array(Math.ceil(rate*.09)+2);
+    const echo=window.fixture.echo={rate,enabled:false,referenceFrames:0,twoPathFrames:0};
+    const delayed=position=>{
+     if(position<0)return 0;
+     const index=Math.floor(position),fraction=position-index;
+     return history[index%history.length]*(1-fraction)+history[(index+1)%history.length]*fraction;
+    };
+    let frame=0;
+    const nativeHandler=Object.getOwnPropertyDescriptor(ScriptProcessorNode.prototype,'onaudioprocess');
+    Object.defineProperty(node,'onaudioprocess',{configurable:true,set(handler){
+     nativeHandler.set.call(node,handler&&function(event){
+      const mic=event.inputBuffer.getChannelData(0),ref=event.inputBuffer.getChannelData(1);
+      for(let i=0;i<mic.length;i++,frame++){
+       history[frame%history.length]=ref[i];
+       if(Math.abs(ref[i])>.001)echo.referenceFrames++;
+       const first=echo.enabled ? .25*delayed(frame-rate*.079) : 0;
+       const second=echo.enabled ? .15*delayed(frame-rate*.09) : 0;
+       if(Math.abs(first)>.0001&&Math.abs(second)>.0001)echo.twoPathFrames++;
+       mic[i]=first+second;
+      }
+      handler.call(this,event);
+     });
+    }});
+    return node;
+   }
+   let callback;Object.defineProperty(node,'onaudioprocess',{configurable:true,get:()=>callback,set:value=>{callback=value;}});window.fixture.detectors.push(node);return node;
+  };
   window.feedLocalAudio=async()=>{const node=[...window.fixture.detectors].reverse().find(node=>typeof node.onaudioprocess==='function'&&node.context.state==='running');if(!node)throw Error('Missing local analyzer');const rate=node.context.sampleRate,size=1024;for(let offset=0;offset<rate*.7;offset+=size){const mic=new Float32Array(size),ref=new Float32Array(size),out=new Float32Array(size);for(let i=0;i<size;i++){const pos=(offset+i)*speechRate/rate,left=Math.floor(pos),fraction=pos-left;mic[i]=(speech[left]||0)+((speech[left+1]||0)-(speech[left]||0))*fraction;}node.onaudioprocess({inputBuffer:{numberOfChannels:2,getChannelData:index=>index===0?mic:ref},outputBuffer:{numberOfChannels:1,getChannelData:()=>out}});await new Promise(resolve=>setTimeout(resolve,20));}};
   window.RTCPeerConnection=class{
    constructor(){window.fixture.peer=this;this.connectionState='new';this.tracks=[];}
@@ -100,7 +138,7 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
    async setRemoteDescription(){this.remote=new MediaStream([this.tracks[0].clone()]);this.ontrack?.({streams:[this.remote],track:this.remote.getAudioTracks()[0]});this.emit({type:'session.created',session:{instructions:window.fixture.instructions,audio:{input:{turn_detection:{type:'server_vad',create_response:true,interrupt_response:true}}}}});this.connectionState='connected';this.onconnectionstatechange?.();this.dc.onopen?.();}
    close(){this.connectionState='closed';this.dc.readyState='closed';this.remote?.getTracks().forEach(track=>track.stop());}
   };
- },{speech,speechRate,holdPolicy,instructions,weak,failPrune,postTextFailure});
+ },{speech,speechRate,holdPolicy,instructions,weak,failPrune,postTextFailure,echoRate});
  const page=await context.newPage();page.setDefaultTimeout(15000);
  const sessions=[],saved=new Map(),turns=[],syntheses=[],responses=[],cancels=[],reports=[],contexts=[],errors=[],routeErrors=[],diagnostics=[],consoleErrors=[],requestedUrls=[];let generation=0,authorityGeneration=1,memoryRevision=0,releaseRaw,scopedDisabled=false;
  const rawAck=new Promise(resolve=>{releaseRaw=resolve;});if(!holdRaw)releaseRaw();
@@ -130,7 +168,8 @@ async function setup({holdPolicy=false,holdRaw=false,holdOld=false,badManifest=f
     generation++;const id=randomUUID(),text='Synthetic authored reply with its own perspective.';
     const owner={scope:project+'|'+uid,sessionId:body.sessionId,companionId:sessions[0].companion_id,callEpoch:body.callEpoch,turnNonce:body.turnNonce,turnId:randomUUID(),assistantEventId:id,authorityGeneration:body.authorityGeneration,expectedMemoryRevision:body.expectedMemoryRevision,playbackEpoch:body.playbackEpoch};
     const assistantEvent={id,session_id:body.sessionId,event_key:'authored:'+body.turnNonce,speaker:'assistant',text,occurred_at:new Date().toISOString(),storage:'server'};saved.set(id,assistantEvent);
-    const written={protocol,owner,generation,text,textSha256:digest(text),assistantEvent},pcm=short?shortPcm:outputPcm;
+    const written={protocol,owner,generation,text,textSha256:digest(text),assistantEvent};
+    const pcm=echoRate?speechPcm:short?shortPcm:outputPcm;
     syntheses.push({protocol,owner:structuredClone(owner),generation});
     const audio={manifest:{version:'verified-pcm-candidate-v1',owner,textSha256:digest(text),pcmSha256:badManifest?'0'.repeat(64):digest(pcm),format:'pcm_s16le',sampleRate:24000,channels:1,sourceFrames:pcm.length/2,byteLength:pcm.length,synthesisId:randomUUID(),transcriptVerification:{status:'matched',policyVersion:'lexical-fidelity-v1',approvedTextSha256:digest(text)},synthesisSpeed:.85},pcmBase64:pcm.toString('base64')};
     return route.fulfill({status:200,headers:{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store'},body:[{type:'text',result:written},...(postTextFailure&&responses.length===1?[{type:'error',error:{code:'SYNTHESIS_UNAVAILABLE',message:'Synthetic reader stopped making progress.'}}]:[]),{type:'audio',result:audio},{type:'done',timings:{totalMs:2,authorMs:1,synthesisMs:1}}].map(frame=>JSON.stringify(frame)+'\n').join('')});
@@ -187,10 +226,24 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
  await f.input('noise','');await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.some(event=>event.kind==='resume_applied')),'empty ASR resumes same PCM');
  const resumed=await f.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='resume_applied').at(-1).cursor);assert.equal(resumed.sourceFrame,before.sourceFrame);assert.equal(resumed.phaseNumerator,before.phaseNumerator);assert.equal(f.syntheses.length,1);assert.equal(f.cancels.length,0);assert(!/다시 연결|확인하지 못/.test(await f.page.locator('#call-status').textContent()),'optional ASR buffer cleanup failure cannot block the reply');
  results.push({case:'empty ASR resumes exact cursor without generation',passed:true});
- await f.emit({type:'input_audio_buffer.speech_started',item_id:'uncertain'});await f.local();await f.input('uncertain','',true);await eventually(async()=>await f.page.locator('#manual-reply').textContent()==='이어 듣기','uncertain ASR explicit resume');await layout(f.page,'resume');
- await f.page.locator('#manual-reply').click();await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='resume_applied').length>=2),'gesture resumes same buffer');assert.equal(f.syntheses.length,1);
- results.push({case:'ASR failure explicit same-buffer resume',passed:true});
+ await f.emit({type:'input_audio_buffer.speech_started',item_id:'uncertain'});await f.local();await f.input('uncertain','',true);
+ await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='resume_applied').length>=2),'failed ASR releases the paused cursor automatically');
+ assert.equal(await f.page.locator('#manual-reply').isVisible(),false);assert.equal(f.syntheses.length,1);assert.equal(f.cancels.length,0);
+ results.push({case:'failed ASR releases the same PCM automatically',passed:true});
+ await f.page.evaluate(()=>window.fixture.nodes.at(-1).context.suspend());
+ await eventually(async()=>await f.page.locator('#manual-reply').textContent()==='이어 듣기','suspended output context offers explicit resume');await layout(f.page,'resume');
+ await f.page.locator('#manual-reply').click();await eventually(()=>f.page.evaluate(()=>window.fixture.pcmEvents.filter(event=>event.kind==='resume_applied').length>=3),'gesture resumes suspended output');
+ assert.equal(f.syntheses.length,1);results.push({case:'suspended audio context explicit same-buffer resume',passed:true});
  await f.emit({type:'input_audio_buffer.speech_started',item_id:'real-user'});await f.local();await f.input('real-user','A current synthetic caller thought.');await eventually(()=>f.cancels.length===1,'real speech cancels old output');await new Promise(resolve=>setTimeout(resolve,150));assert.equal(f.turns.length,1,'raw server ACK must precede writer');
+ const startupTrace=()=>f.diagnostics.find(row=>row.code==='AUTHORED_LIFECYCLE'&&row.latency_context?.turn_key===f.turns[0].turnNonce);
+ await eventually(startupTrace,'native authored lifecycle reaches the account diagnostics RPC');
+ const {session_id:observedSession,latency_context:observed}=startupTrace();
+ assert.equal(observedSession,f.sessions[0].id);assert.equal(observed.outcome,'cancelled_locally');assert.equal(observed.reason,'accepted_turn');assert.equal(observed.cancel_status,'cancelled');
+ assert(observed.audio_received_ms<=observed.first_audio_ms&&observed.first_audio_ms<=observed.terminal_ms&&observed.terminal_ms<=observed.cancel_ack_ms);
+ assert(observed.source_frame>0&&observed.context_sample_rate>0);
+ assert(observed.transitions.some(step=>step.kind==='context_interrupted'&&step.context_state==='suspended'));
+ assert(observed.transitions.some(step=>step.kind==='resume_applied'&&step.context_state==='running'));
+ assert(!JSON.stringify(observed).includes('real-user'));
  await f.emit({type:'input_audio_buffer.speech_started',item_id:'continued-user'});await f.local();await f.input('continued-user','And this is the rest of my question.');await eventually(()=>f.cancels.length===2,'continuing caller speech cancels the request still waiting for its raw ACK');
  assert.equal(f.turns.length,1,'neither caller fragment has entered the writer history yet');f.releaseRaw();await eventually(()=>f.turns.length===2,'both saved caller fragments receive one reply');assert.equal(f.turns[1].purpose,'reply');assert.equal(f.turns[1].currentUserEventIds.length,2);assert.equal(f.turns[1].acceptedHistoryEventIds.length,0,'unadmitted caller fragments and cancelled AI text cannot enter writer history');
  assert.deepEqual(f.turns[1].currentUserEventIds.map(id=>f.saved.get(id).text),['A current synthetic caller thought.','And this is the rest of my question.']);
@@ -271,6 +324,30 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
  assert.equal(await bad.page.locator('#mute-call').isDisabled(),true,'mute cannot bypass writer recovery');
  assert.equal(bad.turns.length,2);assert.deepEqual(bad.errors,[]);assert.deepEqual(bad.routeErrors,[]);await bad.context.close();results.push({case:'bad PCM recovery clears only its own notice after fresh authority',passed:true});
  const strong=await setup({short:true});await eventually(()=>strong.reports.length===1,'real output-position playback report',20000);assert.equal(strong.reports[0].qualifiedUserEventIds.length,0);assert.equal(strong.turns.length,1);assert.deepEqual(strong.errors,[]);assert.deepEqual(strong.routeErrors,[]);await strong.context.close();results.push({case:'native output timestamp permits strong report',passed:true});
+ for(const rate of [44100,48000]){
+  const fixture=await setup({echoRate:rate,keyedJuno:true});
+  await fixture.page.waitForFunction(()=>window.fixture.echo?.referenceFrames>3000);
+  await fixture.page.evaluate(()=>{window.fixture.echo.enabled=true;});
+  for(const [index,text] of ['Hey','Yep','My'].entries()){
+   const id='echo-'+index;
+   await fixture.emit({type:'input_audio_buffer.speech_started',item_id:id});
+   await fixture.page.waitForTimeout(380);
+   await fixture.input(id,text);
+   await eventually(()=>[...fixture.saved.values()].filter(row=>row.speaker==='user'&&row.text===text).length===1,'raw echo ASR persists exactly once');
+  }
+  await eventually(()=>fixture.reports.length===1,'native startup completion survives echo');
+  const {echo,pcmEvents}=await fixture.page.evaluate(()=>({echo:window.fixture.echo,pcmEvents:window.fixture.pcmEvents}));
+  assert.equal(echo.rate,rate);
+  assert(echo.twoPathFrames>3500,'the native graph delivered both synthetic reflections');
+  assert.equal(fixture.cancels.length,0,'echo must not cancel the active reply');
+  assert.equal(fixture.responses.length,1,'echo must not create any replacement reply');
+  assert(!pcmEvents.some(event=>event.kind==='pause_applied'),'echo must not pause native output');
+  assert.equal(pcmEvents.find(event=>event.kind==='render_drained')?.sourceFrames,speechPcm.length/2);
+  assert.equal(fixture.reports[0].owner.turnNonce,fixture.responses[0].turnNonce);
+  assert.deepEqual(fixture.errors,[]);assert.deepEqual(fixture.routeErrors,[]);
+  await fixture.context.close();
+  results.push({case:`two-reflection native echo preserves raw ASR and uninterrupted playback at ${rate} Hz`,passed:true});
+ }
  for(const companion of ['juno','alex','mia']){
  const regional=await setup({short:true,keyedCompanion:companion,invocationRegion:'ap-northeast-1',expectedRegion:'ap-northeast-1',playbackFailures:1});await eventually(()=>regional.reports.length===1,'regional native playback reaches its held acknowledgement',20000);
  const durable=await regional.page.evaluate(async()=>{const db=await new Promise((resolve,reject)=>{const request=indexedDB.open('loop-authored-playback-v1',1);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});try{return await new Promise((resolve,reject)=>{const request=db.transaction('learning','readonly').objectStore('learning').getAll();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}finally{db.close();}});
@@ -307,6 +384,6 @@ assert(script);assert.equal(createHash('sha256').update(await readFile(path.join
   await limited.page.locator('#end-call').click();await eventually(()=>limited.sessions[0].status==='ended','budget call normal finish ACK');await eventually(()=>limited.page.evaluate(()=>window.fixture.peer.connectionState==='closed'),'budget call closes after saving');assert.match(await limited.page.locator('#save-status').textContent(),/^(저장 완료|대화 저장을 확인했어요)$/);assert([...limited.saved.values()].some(row=>row.text==='My synthetic thought before the daily limit.'));assert.deepEqual(limited.errors,[]);assert.deepEqual(limited.routeErrors,[]);await limited.context.close();results.push({case:code+' is terminal for generation but preserves raw save and hangup',passed:true});
  }
  const weak=await setup({short:true,weak:true});await eventually(()=>weak.page.evaluate(()=>window.fixture.pcmEvents.some(event=>event.kind==='render_drained')),'weak source renders');await new Promise(resolve=>setTimeout(resolve,5500));assert.equal(weak.reports.length,0,'estimated drain must not produce a receipt');assert.deepEqual(weak.errors,[]);assert.deepEqual(weak.routeErrors,[]);await weak.context.close();results.push({case:'missing output timestamp never reports strong completion',passed:true});
- await writeFile('test-results/authored-dialogue-layout.json',JSON.stringify(screens,null,2));await writeFile('test-results/authored-dialogue-results.json',JSON.stringify({fixtureOrigin:base,buildScript:script[1],scriptSri:script[2],limits:'Synthetic auth/DB/models/ASR/RTC. Native Chromium AudioWorklet and WASM. Tone PCM; no real microphone, model, speech fidelity or physical acoustics proven.',results},null,2));
+ await writeFile('test-results/authored-dialogue-layout.json',JSON.stringify(screens,null,2));await writeFile('test-results/authored-dialogue-results.json',JSON.stringify({fixtureOrigin:base,buildScript:script[1],scriptSri:script[2],limits:'Synthetic auth, database, models, ASR, RTC and PCM. Native Chromium AudioWorklet and WASM. Physical acoustics and live model behavior are outside this fixture.',results},null,2));
  console.log(`Authored dialogue browser: ${results.length}/${results.length} passed`);
 }finally{try{await browser?.close();}finally{try{await new Promise(resolve=>server.close(resolve));}finally{await rm(directory,{recursive:true,force:true});}}}

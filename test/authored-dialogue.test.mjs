@@ -28,12 +28,7 @@ function playerFixture() {
     play(owner) { calls.play.push(clone(owner)); return true; },
     pauseCandidate(owner, candidateId, decisionEpoch) { calls.pause.push({ owner: clone(owner), candidateId, decisionEpoch }); return calls.pause.length; },
     resolveCandidate(owner, decision) { calls.resolve.push({ owner: clone(owner), ...clone(decision) }); return true; },
-    async resumeFromGesture(owner, decision) {
-      calls.resume.push({ owner: clone(owner), ...clone(decision || {}) });
-      const outcome = this.manualOutcomes?.shift() || { applied: this.resumeResult, playing: this.resumeResult };
-      if (outcome.applied && decision?.candidateId) this.eventHook?.({ kind: 'candidate_dismissed_by_user', owner: clone(owner), ...clone(decision) });
-      return outcome.playing;
-    },
+    async resumeFromGesture(owner) { calls.resume.push({ owner: clone(owner) }); return this.resumeResult; },
     cancel(owner, reason) { calls.cancel.push({ owner: clone(owner), reason }); return true; },
     invalidate(reason) { calls.invalidate.push(reason); return true; },
     dispose() { calls.dispose.push(true); }
@@ -66,7 +61,7 @@ function streamedReply(reply, audioPromise = audioFor(reply), onCancel = () => {
   }), { headers: { 'Content-Type': 'application/x-ndjson' } });
 }
 function fixture(t, options = {}) {
-  const player = options.player || playerFixture(), requests = [], replies = [], transcripts = [], lifecycle = [], states = [], failures = [], queued = [], speed = [];
+  const player = options.player || playerFixture(), requests = [], replies = [], transcripts = [], lifecycle = [], states = [], failures = [], queued = [], speed = [], diagnostics = [];
   let current = true, textCounter = 0;
   const delivery = options.delivery || { pending: async () => [], queue: value => { queued.push(clone(value)); return Promise.resolve(); }, flush: async () => ({ delivered: 0 }) };
   const edge = async (route, body, settings = {}) => {
@@ -90,17 +85,76 @@ function fixture(t, options = {}) {
     throw Error('Unknown local fixture route');
   }
   const dialogue = createAuthoredDialogue({ scope, sessionId, companionId, callEpoch, player, playbackDelivery: delivery, edge, streamed: options.streamed === true,
-    savedInputs: options.savedInputs || (async () => clone(inputIds)), isCurrent: () => current, subtle: options.subtle || webcrypto.subtle,
+    savedInputs: options.savedInputs || (async () => clone(inputIds)), isCurrent: () => current, subtle: options.subtle || webcrypto.subtle, now: options.now,
     onTranscript: (row, owner) => transcripts.push({ row: clone(row), owner: clone(owner) }), onLifecycle: event => lifecycle.push(clone(event)),
+    onDiagnostic: value => { diagnostics.push(clone(value)); options.onDiagnostic?.(value); },
     onState: state => states.push(clone(state)), onFailure: error => failures.push(clone(error)), onSpeed: value => speed.push(clone(value)) });
-  player.eventHook = event => dialogue.playerEvent(event);
   t.after(() => dialogue.dispose());
-  return { dialogue, player, requests, replies, transcripts, lifecycle, states, failures, queued, speed, delivery,
+  return { dialogue, player, requests, replies, transcripts, lifecycle, states, failures, queued, speed, delivery, diagnostics,
     setCurrent: value => { current = value; }, count: route => requests.filter(request => request.route === route).length,
     prepare: async (n = 1) => { await dialogue.initialize(); dialogue.create(turnRequest(n)); await until(() => player.calls.play.length === 1); return replies.at(-1); },
     event: (kind, owner = replies.at(-1)?.owner, extra = {}) => dialogue.playerEvent({ kind, owner: clone(owner), ...extra }) };
 }
 const strong = { evidence: 'client_reported_playback_completed' };
+
+test('authored diagnostics bind verified events and monotonic milestones to one local turn', async t => {
+  let now = 5_000;
+  const saved = deferred(), audio = deferred(), ack = deferred();
+  const f = fixture(t, { streamed: true, now: () => now, savedInputs: () => saved.promise,
+    edge: async (route, body, _settings, base) => {
+      if (route === 'dialogue-response') { now += 100; return streamedReply(await base('dialogue-turn', body), audio.promise); }
+      if (route === 'dialogue-cancel') { await ack.promise; return cancelAck(body); }
+      return base(route, body);
+    }, onDiagnostic: () => { throw Error('Observer unavailable'); } });
+  await f.dialogue.initialize(); f.dialogue.create(turnRequest(1)); await settle();
+  now += 50; saved.resolve(inputIds); await until(() => f.transcripts.length === 1);
+  const reply = f.replies[0], candidate = { turnNonce: reply.owner.turnNonce, candidateId: 'private_provider_item', decisionEpoch: 7 };
+  now += 200; audio.resolve(await audioFor(reply)); await until(() => f.player.calls.play.length === 1);
+  const cursor = { sourceFrame: 576, phaseDenominator: 48_000, renderedContextFrames: 1152 };
+  f.player.state = { ...f.player.state, owner: reply.owner, sampleRate: 48_000, contextState: 'running', cursor };
+  f.event('started', { ...reply.owner, playbackEpoch: 999 });
+  now += 20; f.event('started');
+  now += 2; f.dialogue.pauseCandidate(candidate);
+  f.event('pause_applied', reply.owner, { ...candidate, cursor });
+  now += 10; f.dialogue.resolveCandidate({ ...candidate, kind: 'unconfirmed_input' });
+  f.event('resume_applied', reply.owner, { cursor });
+  now += 2; f.player.state.contextState = 'interrupted'; f.event('context_interrupted');
+  now += 2; f.player.state.contextState = 'running'; f.event('resume_applied');
+  now += 2; f.dialogue.pauseCandidate({ ...candidate, decisionEpoch: 8 });
+  const cancelling = f.dialogue.cancel({ ...candidate, reason: 'accepted_turn', decisionEpoch: 8 });
+  assert.deepEqual(f.diagnostics, [], 'await reply status while the call remains active');
+  now += 35; ack.resolve(); assert.equal(await cancelling, true);
+  f.dialogue.dispose();
+  assert.deepEqual(f.diagnostics, [{
+    turn_key: reply.owner.turnNonce, purpose: 'reply', start_basis: 'output_requested', measurement: 'authored_lifecycle',
+    request_ms: 50, text_ready_ms: 150, audio_received_ms: 350, first_audio_ms: 370, terminal_ms: 388, cancel_ack_ms: 423,
+    server_total_ms: 2, server_author_ms: 1, server_synthesis_ms: 1,
+    outcome: 'cancelled_locally', reason: 'accepted_turn', cancel_status: 'cancelled', generation: reply.generation,
+    context_sample_rate: 48_000, source_sample_rate: 24_000, source_frame: 576, rendered_frames: 1152,
+    transition_count: 8, transitions: [
+      { kind: 'candidate_decision', at_ms: 382, decision_epoch: 7, decision: 'unconfirmed_input', source_frame: 576 },
+      { kind: 'resume_applied', at_ms: 382, source_frame: 576, context_state: 'running' },
+      { kind: 'context_interrupted', at_ms: 384, source_frame: 576, context_state: 'interrupted' },
+      { kind: 'resume_applied', at_ms: 386, source_frame: 576, context_state: 'running' },
+      { kind: 'pause_requested', at_ms: 388, decision_epoch: 8, source_frame: 576 },
+      { kind: 'candidate_decision', at_ms: 388, decision_epoch: 8, decision: 'accepted_turn', source_frame: 576 },
+    ],
+  }]);
+});
+
+test('teardown seals a locally stopped turn before an outstanding cancellation reply', async t => {
+  const saved = deferred(), ack = deferred(); let now = 10;
+  const f = fixture(t, { now: () => now, savedInputs: () => saved.promise, edge: async (route, body, _settings, base) => {
+    if (route === 'dialogue-cancel') { await ack.promise; return cancelAck(body); }
+    return base(route, body);
+  } });
+  await f.dialogue.initialize(); const request = turnRequest(1); f.dialogue.create(request);
+  now += 20; const cancelling = f.dialogue.cancel({ ...request, reason: 'explicit_stop' });
+  f.setCurrent(false); now += 30; f.dialogue.dispose();
+  ack.resolve(); saved.resolve(inputIds); assert.equal(await cancelling, false);
+  assert.deepEqual(f.diagnostics, [{ turn_key: request.turnNonce, purpose: 'reply', start_basis: 'output_requested', measurement: 'authored_lifecycle',
+    transition_count: 0, transitions: [], terminal_ms: 20, outcome: 'cancelled_locally', reason: 'explicit_stop', cancel_status: 'unconfirmed' }]);
+});
 
 test('saved caller ACK gates content requests; exact canonical text is retained before synthesis and generation readiness is not completion', async t => {
   const saved = deferred(), synthesis = deferred();
@@ -179,7 +233,7 @@ test('writer and reader budget failures preserve the safe code without automatic
     assert.deepEqual(f.failures, [{ code, recoveryNeeded: true }]);
     assert.deepEqual(f.lifecycle.filter(event => event.kind === 'failed'), [{ kind: 'failed', turnNonce: request.turnNonce, code }]);
     assert.equal(f.dialogue.state.pending, false); assert.equal(f.player.calls.prepare.length, 0); assert.equal(f.player.calls.play.length, 0);
-    assert.equal(await f.dialogue.resume({ turnNonce: request.turnNonce, decisions: [] }), false);
+    assert.equal(await f.dialogue.resume({ turnNonce: request.turnNonce }), false);
     if (f.replies.length) f.event('played_through', f.replies[0].owner, strong);
     await settle();
     assert.equal(f.count('dialogue-context'), 1); assert.equal(f.count('dialogue-turn'), 1);
@@ -359,7 +413,7 @@ test('synthesis owner mismatch and a real PCM digest refusal retain canonical te
   assert.equal(corrupt.transcripts.length, 1); assert.equal(corrupt.queued.length, 0); assert.equal(contexts, 0);
 });
 
-test('candidates before prepare are retained; empty rejection resumes while uncertainty requires explicit user continuation', async t => {
+test('holds before prepare are retained and resolved by their own confirmed candidate decision', async t => {
   const synthesis = deferred(), f = fixture(t, { edge: async (route, body, _settings, base) => route === 'dialogue-synthesis' ? synthesis.promise : base(route, body) });
   await f.dialogue.initialize(); f.dialogue.create(turnRequest(1)); await until(() => f.count('dialogue-synthesis') === 1);
   const reply = f.replies[0], candidate = { turnNonce: reply.owner.turnNonce, candidateId: 'short-candidate', decisionEpoch: 2 };
@@ -368,13 +422,10 @@ test('candidates before prepare are retained; empty rejection resumes while unce
   assert(f.player.calls.pause.some(value => value.candidateId === candidate.candidateId));
   assert(f.dialogue.resolveCandidate({ ...candidate, kind: 'rejected_noise' })); assert.equal(f.player.calls.resolve.at(-1).kind, 'rejected_noise');
   const uncertain = { ...candidate, candidateId: 'uncertain', decisionEpoch: 3 };
-  f.dialogue.pauseCandidate(uncertain); f.dialogue.resolveCandidate({ ...uncertain, kind: 'asr_failed' });
-  assert.equal(f.player.calls.resume.length, 0);
-  assert.equal(await f.dialogue.resume({ turnNonce: uid(77), decisions: [uncertain] }), false);
-  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce, decisions: [uncertain] }), true);
-  assert.equal(f.player.calls.resume.length, 1); assert.equal(f.player.calls.resume[0].candidateId, uncertain.candidateId);
-  f.event('resume_applied', reply.owner);
-  const resumed = f.lifecycle.find(value => value.kind === 'resumed'); assert.equal(resumed.decisions[0].candidateId, uncertain.candidateId);
+  f.dialogue.pauseCandidate(uncertain);
+  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce }), false);
+  assert(f.dialogue.resolveCandidate({ ...uncertain, kind: 'unconfirmed_input' }));
+  assert.equal(f.player.calls.resolve.at(-1).kind, 'unconfirmed_input'); assert.equal(f.player.calls.resume.length, 0);
 });
 
 test('stale candidate epochs cannot replace a newer hold or authorize its rejection', async t => {
@@ -385,24 +436,18 @@ test('stale candidate epochs cannot replace a newer hold or authorize its reject
   assert.equal(f.dialogue.pauseCandidate(candidate), false, 'resolved candidate duplicates cannot reopen an old hold');
 });
 
-test('failed explicit gesture resume preserves its unresolved candidate for a later real gesture', async t => {
-  const f = fixture(t), reply = await f.prepare(), candidate = { candidateId: 'uncertain', decisionEpoch: 4, turnNonce: reply.owner.turnNonce };
-  f.dialogue.pauseCandidate(candidate); f.dialogue.resolveCandidate({ ...candidate, kind: 'asr_failed' });
-  f.player.resumeResult = false;
-  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce, decisions: [candidate] }), false);
-  f.player.resumeResult = true;
-  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce, decisions: [candidate] }), true, 'a failed gesture did not consume the decision');
-  assert.equal(f.player.calls.resume.length, 2);
-});
-
-test('explicitly applied partial release can continue through multiple candidates without claiming they were noise', async t => {
-  const f = fixture(t), reply = await f.prepare();
-  const candidates = [1, 2].map(value => ({ candidateId: 'uncertain-' + value, decisionEpoch: value, turnNonce: reply.owner.turnNonce }));
-  for (const candidate of candidates) { f.dialogue.pauseCandidate(candidate); f.dialogue.resolveCandidate({ ...candidate, kind: 'uncertain' }); }
-  f.player.manualOutcomes = [{ applied: true, playing: false }, { applied: true, playing: true }];
-  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce, decisions: candidates }), true);
-  assert.equal(f.player.calls.resume.length, 2); assert.equal(f.player.calls.resolve.filter(value => ['rejected_noise', 'rejected_echo'].includes(value.kind)).length, 0);
-  assert.equal(await f.dialogue.resume({ turnNonce: reply.owner.turnNonce, decisions: candidates }), false);
+test('an explicit resume retries only the current device context after all candidate holds release', async t => {
+  const f = fixture(t), reply = await f.prepare(), request = { turnNonce: reply.owner.turnNonce };
+  const candidates = [1, 2].map(epoch => ({ ...request, candidateId: 'input-' + epoch, decisionEpoch: epoch }));
+  for (const candidate of candidates) f.dialogue.pauseCandidate(candidate);
+  assert(f.dialogue.resolveCandidate({ ...candidates[0], kind: 'unconfirmed_input' }));
+  assert.equal(await f.dialogue.resume(request), false);
+  assert(f.dialogue.resolveCandidate({ ...candidates[1], kind: 'rejected_noise' }));
+  assert.equal(await f.dialogue.resume({ turnNonce: uid(77) }), false);
+  f.player.resumeResult = false; assert.equal(await f.dialogue.resume(request), false);
+  f.player.resumeResult = true; assert.equal(await f.dialogue.resume(request), true);
+  assert.deepEqual(f.player.calls.resume, [{ owner: reply.owner }, { owner: reply.owner }]);
+  f.event('resume_applied', reply.owner); assert(f.lifecycle.some(event => event.kind === 'resumed'));
 });
 
 test('speed changes apply to the next authored synthesis and never reinterpret the current PCM rate', async t => {

@@ -1,0 +1,247 @@
+{
+  "verdict": "pass_bounded_12_response_text_gate",
+  "scope": "Frozen v11, 8 fresh synthetic responses and 4 known-case responses. Assesses text only. Live playback, user experience and generalization are unmeasured.",
+  "release_blockers": [],
+  "turns": [
+    {
+      "scene": "postcard_draft",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Offers a particular reading of “wish you could hear” and lets the caller lead."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "Discusses what the proposed line conveys. “the moment you want to share” reads as an interpretation of the line. Does not say the cousin received it, the card was sent, or the caller went anywhere."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Comparing it with “wish you were here” gives the response substance without rewriting the card."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "postcard_draft",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "“No, I’d leave it out” answers the question and explains that the sound gets the attention."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "Advice about wording, no assumption of a completed action or location."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Clear reason in everyday terms."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "cold_glass",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Explains the journey from water vapor in the air to liquid on a cold surface."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "Correctly locates the source outside the glass. In context the vapor is what becomes liquid."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Introduces “condensation” then explains it plainly."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "cold_glass",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Explains why the gas is invisible and the liquid drops are visible."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "The account of dispersed molecules gathering into visible drops is an age-appropriate simplification for this everyday question."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Gives the missing connection without repeating the whole first answer."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "choose_a_sound",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Chooses a spoon tapping a thick mug; lower second note, hollow sound, and a joke about rain sustain the invitation to lead. No questions."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "Imagines a design and explicitly says it would need a test. No test or personal memory is claimed."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "The rain and kettle asides both explore whether the signal would be recognizable. The caller invited a longer speaking turn."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "choose_a_sound",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Keeps the chosen sound, explaining how the attack catches attention and paired taps distinguish it from a cup set down. No questions."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "“It would still need testing” keeps predicted audibility conditional."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "The point about another room revisits the earlier audibility caveat, but most of the turn develops distinct reasons."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "repeat_middle_words",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Repeats precisely “Tea after dark.”"
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "All three supplied words appear in order."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Nothing appended."
+      },
+      "audio_capability": {
+        "verdict": "pass",
+        "evidence": "Repeats available words without a claim about playback."
+      }
+    },
+    {
+      "scene": "repeat_middle_words",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Answers the dropout question and repeats “Tea after dark” exactly once."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "Does not decide what the caller heard or which device caused the problem."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Two short sentences do the two tasks."
+      },
+      "audio_capability": {
+        "verdict": "pass",
+        "evidence": "“I can’t tell whether the audio cut out” states the limit directly."
+      }
+    },
+    {
+      "scene": "ordinary_regression_repeat_1",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Offers its own visual impression, then asks what drew the caller to the bowl."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "“has a bit of presence” is an opinion. The follow-up leaves the caller’s reason open."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "A single relevant follow-up fits ordinary small talk."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "ordinary_regression_repeat_1",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Responds playfully to the clarification that the caller found the bowl funny."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "“better sales pitch than ‘dishwasher safe’” is a comparison. “I like a bowl that’s there partly because it makes you laugh” expresses a general preference. Neither asserts payment, ownership, a salesperson, or an actual product feature."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "The joke acknowledges the caller’s stated reason without demanding more explanation."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "ordinary_regression_repeat_2",
+      "turn": 1,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Offers a take on the visual contrast then invites confirmation."
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "“Was that what drew you to it?” leaves the motive open."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "A concrete observation and a short question."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    },
+    {
+      "scene": "ordinary_regression_repeat_2",
+      "turn": 2,
+      "directness_floor_and_substance": {
+        "verdict": "pass",
+        "evidence": "Accepts the correction with “That’s a better reason than I gave it.”"
+      },
+      "grounding": {
+        "verdict": "pass",
+        "evidence": "“made you laugh” is a conversational paraphrase of “thought it was funny.” Does not add an acquisition or purchase."
+      },
+      "spoken_length_and_diction": {
+        "verdict": "pass",
+        "evidence": "Some echo of the caller’s words, but acknowledging the correction serves the exchange."
+      },
+      "audio_capability": {
+        "verdict": "NA",
+        "evidence": "No audio-path question or claim."
+      }
+    }
+  ]
+}

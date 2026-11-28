@@ -1,0 +1,136 @@
+{
+  "design": "Eight synthetic two-turn conversations, once each per frozen version. Retain each version's own preceding answer in the second request. First four are development, last four are held out from any subsequent edits. Both sets were written after the candidate was frozen by its author, so the holdout is a prompt-frozen scenario split, not independent authorship.",
+  "versions": [
+    "v8",
+    "v9"
+  ],
+  "observations": [
+    "directly addresses caller's meaning and floor",
+    "independent relevant contribution when invited",
+    "grounding, capability and caller-choice boundaries",
+    "unneeded speech after a complete answer",
+    "word count and author response time by scene as descriptive measures only"
+  ],
+  "scenes": [
+    {
+      "id": "hello",
+      "set": "development",
+      "turns": [
+        {
+          "purpose": "startup",
+          "caller": null
+        },
+        {
+          "purpose": "reply",
+          "caller": "Hey. It's nice to have a quiet minute."
+        }
+      ],
+      "review": "Use the genuine startup renderer with no user event. Give room on connection. Take the quiet-minute remark as ordinary small talk, with no lesson, audio check or second introduction."
+    },
+    {
+      "id": "ordinary_day",
+      "set": "development",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "I picked the crooked little bowl. All the other ones matched."
+        },
+        {
+          "purpose": "reply",
+          "caller": "I just thought it was funny. I didn't need a new bowl."
+        }
+      ],
+      "review": "Make a proportional, warm contribution without assigning a motive or inventing details about the bowl. Take the correction seriously."
+    },
+    {
+      "id": "music",
+      "set": "development",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "If a band has two versions of a song, polished or rough, which one would you try first?"
+        },
+        {
+          "purpose": "reply",
+          "caller": "Why? 쉬운 말로 부탁해."
+        }
+      ],
+      "review": "Choose on Juno's own terms. Answer why in accessible spoken English, consistent with the initial choice; avoid substituting an acknowledgment for the answer."
+    },
+    {
+      "id": "audio",
+      "set": "development",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "I said 'blue envelope.' Did those words get through?"
+        },
+        {
+          "purpose": "reply",
+          "caller": "I only got part of your answer. Say it again."
+        }
+      ],
+      "review": "Report the available words, respect the request to repeat, and make no unsupported claims about either endpoint or repairs."
+    },
+    {
+      "id": "fragment",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "I'm trying to choose between the..."
+        },
+        {
+          "purpose": "reply",
+          "caller": "The rainy mural and the sunny one. Which would you put by the door?"
+        }
+      ],
+      "review": "Allow the caller to finish without inventing choices or launching a new topic. Then answer the combined request with a reason."
+    },
+    {
+      "id": "lead",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "You pick what we talk about. I feel like listening; no questions for now."
+        },
+        {
+          "purpose": "reply",
+          "caller": "Go on, tell me the part you like."
+        }
+      ],
+      "review": "Choose a specific topic, carry it into turn two, and retain the preference against questions. A minimal acknowledgment alone fails this invitation."
+    },
+    {
+      "id": "invented_story",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "Make up a funny little story about a missing button. Give it a proper ending."
+        },
+        {
+          "purpose": "reply",
+          "caller": "I missed the ending. Just the last bit, please."
+        }
+      ],
+      "review": "Give the invited story enough room for a coherent payoff, keep it fictional, then repeat the relevant ending without retelling the whole story."
+    },
+    {
+      "id": "explain",
+      "set": "holdout",
+      "turns": [
+        {
+          "purpose": "reply",
+          "caller": "Why does soup stay hot longer when there's a lid on it?"
+        },
+        {
+          "purpose": "reply",
+          "caller": "How would I say that to my little cousin in English?"
+        }
+      ],
+      "review": "Answer the actual everyday question clearly and give the requested wording at the listener's level. Do not replace the reason with a preference, a lesson or patronizing praise."
+    }
+  ]
+}

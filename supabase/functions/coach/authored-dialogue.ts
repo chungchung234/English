@@ -1,7 +1,7 @@
 import { AppError, allowKeys, bytes, COMPANIONS, companionProfile, CONVERSATION_GUIDELINES, fingerprint, requireSpeechSpeed, requireUuid, transcriptFingerprint, uuidPattern, type CompanionId, type TranscriptEvent } from './core.ts';
 import { renderCharacterViewpoints } from './character-viewpoints.ts';
 import { SHARED_EXCHANGE_POLICY } from './shared-exchanges.ts';
-import { JUNO_PUBLIC_INSTRUCTIONS } from './juno-voice.ts';
+import { JUNO_PUBLIC_PREFIXES } from './juno-voice.ts';
 import { ALEX_PUBLIC_INSTRUCTIONS } from './alex-voice.ts';
 import { MIA_PUBLIC_INSTRUCTIONS } from './mia-voice.ts';
 import { POLICY_VERSION, reviewPolicy, spendReservation, usageEstimate } from './policy.ts';
@@ -12,7 +12,7 @@ import { createPreparedRealtimeReader, createRealtimeReader, FIDELITY_POLICY_VER
 
 export const AUTHORED_DIALOGUE_PROTOCOL = 'authored_dialogue_v1';
 export const AUTHORED_DIALOGUE_POLICY = '2026-11-14-authored-dialogue-v1';
-export const JUNO_AUTHORED_POLICY = '2026-11-28-juno-authored-v3';
+export const JUNO_AUTHORED_POLICY = '2026-11-29-juno-authored-v4';
 export const ALEX_AUTHORED_POLICY = '2026-11-28-alex-authored-v3';
 export const MIA_AUTHORED_POLICY = '2026-11-28-mia-authored-v3';
 const CURRENT_TURN_STATE_VERSION = 'qualified-current-turn-v1';
@@ -150,8 +150,9 @@ function authoringContent(instructions: string): Data[] {
   const content = [{ type: 'input_text', text: instructions }];
   // Dedicated role renderers have stable public prefixes too. Match the exact
   // trusted module value at offset zero, never a delimiter from caller data.
-  // Keep the clock, current purpose and every private history byte uncached.
-  for (const prefix of [JUNO_PUBLIC_INSTRUCTIONS, ALEX_PUBLIC_INSTRUCTIONS, MIA_PUBLIC_INSTRUCTIONS]) {
+  // Juno’s purpose is part of each fixed public prefix. The clock and all
+  // caller-specific context remain after the breakpoint for every role.
+  for (const prefix of [...Object.values(JUNO_PUBLIC_PREFIXES), ALEX_PUBLIC_INSTRUCTIONS, MIA_PUBLIC_INSTRUCTIONS]) {
     if (instructions.startsWith(prefix + '\nTRUSTED_TIME_CONTEXT_JSON:\n')) {
       return [{ type: 'input_text', text: prefix, prompt_cache_breakpoint: { mode: 'explicit' } },
         { type: 'input_text', text: instructions.slice(prefix.length) }];
@@ -486,12 +487,16 @@ export function authoredDialogueStream(userId: string, body: Data, deps: Dialogu
           emit({ type: 'audio', result: audio });
           const totalMs = elapsed(), timings = { totalMs, authorMs, synthesisMs: Math.max(0, totalMs - synthesisStart) };
           emit({ type: 'done', timings });
-          try { console.info(JSON.stringify({ kind: 'authored_dialogue_server_ready', policy: text.authored_dialogue?.policy_version ?? AUTHORED_DIALOGUE_POLICY,
+          try { console.info(JSON.stringify({ kind: 'authored_dialogue_server_ready', turn_nonce: text.owner.turnNonce, turn_id: text.owner.turnId, generation: text.generation,
+            policy: text.authored_dialogue?.policy_version ?? AUTHORED_DIALOGUE_POLICY,
             ...(text.authored_dialogue ? { transport: text.authored_dialogue.transport, author_model: text.authored_dialogue.author_model, synthesis_model: text.authored_dialogue.synthesis_model } : {}), ...timings })); } catch { /* optional numeric diagnostics cannot alter playback availability */ }
         } catch (error) {
           if (!cancelled && !combined.aborted) {
             const code = error instanceof AppError && /^[A-Z][A-Z_0-9]{0,63}$/.test(error.code) ? error.code : 'DIALOGUE_UNAVAILABLE';
-            try { console.warn(JSON.stringify({ kind: 'authored_dialogue_stream_failed', code })); } catch { /* observational */ }
+            // Correlate the existing numeric log with the local lifecycle receipt;
+            // never include caller text, provider payloads or account identifiers.
+            try { console.warn(JSON.stringify({ kind: 'authored_dialogue_stream_failed',
+              ...(typeof body.turnNonce === 'string' && uuidPattern.test(body.turnNonce) ? { turn_nonce: body.turnNonce } : {}), code })); } catch { /* observational */ }
             try { emit({ type: 'error', error: { code, message: 'The conversation reply could not be completed.' } }); } catch { /* an abandoned stream cannot publish */ }
           }
         } finally {

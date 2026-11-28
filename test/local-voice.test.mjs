@@ -31,6 +31,14 @@ function feed(analyzer, mic, rate, reference = null, chunk = 1024, start = 0) {
     analyzer.push(mic.subarray(index, end), reference?.subarray(index, end), rate, start + end / rate * 1000);
   }
 }
+function delayed(reference, rate, ms, gain) {
+  return Float32Array.from(reference, (_, index) => {
+    const point = index - rate * ms / 1000;
+    if (point < 0) return 0;
+    const left = Math.floor(point), fraction = point - left;
+    return gain * (reference[left] * (1 - fraction) + (reference[left + 1] ?? 0) * fraction);
+  });
+}
 function white(length, amplitude = .1, seed = 123) {
   return Float32Array.from({ length }, () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 2 ** 32 * 2 - 1) * amplitude; });
 }
@@ -73,22 +81,86 @@ test('real classifier plus persistence and noise rejection ignores silence, a si
   }
 });
 
-test('strong delayed waveform echo is excluded while unrelated active reference does not block speech', async () => {
-  const rate = 48000, reference = resample(fixture.samples, fixture.rate, rate), delay = Math.round(rate * .08);
-  const echo = Float32Array.from(reference, (_, index) => index >= delay ? reference[index - delay] * .25 : 0);
-  const echoObservations = [], echoAnalyzer = await createLocalVoiceAnalyzer({ onVoice: time => echoObservations.push(time) });
-  try { feed(echoAnalyzer, echo, rate, reference); assert.deepEqual(echoObservations, [], 'a scaled delayed copy is speaker echo, not barge-in evidence'); }
-  finally { echoAnalyzer.dispose(); }
-  const humanObservations = [], humanAnalyzer = await createLocalVoiceAnalyzer({ onVoice: time => humanObservations.push(time) });
-  try { feed(humanAnalyzer, reference, rate, white(reference.length, .2)); assert(humanObservations.length > 5, 'reference activity alone must not suppress a different waveform'); }
-  finally { humanAnalyzer.dispose(); }
+test('only speaker echo at off-grid and fractional delays is excluded across capture rates', async () => {
+  for (const [rate, cases] of [
+    [8000, [[80.125, .3]]],
+    [44100, [[79, .25], [80.25, -.25], [80.5, .1], [80.75, .25]]],
+    [48000, [[79, .25], [80.125, .25], [80.25, -.25], [81, .5], [299.875, -.09], [300, .25]]],
+    [96000, [[80.125, .3]]],
+  ]) {
+    const reference = resample(fixture.samples, fixture.rate, rate);
+    for (const [lag, gain] of cases) {
+      const observations = [], analyzer = await createLocalVoiceAnalyzer({ onVoice: time => observations.push(time) });
+      try {
+        feed(analyzer, delayed(reference, rate, lag, gain), rate, reference, 997);
+        assert.deepEqual(observations, [], `echo at ${rate} Hz / ${lag} ms / ${gain} gain`);
+      } finally { analyzer.dispose(); }
+    }
+  }
 });
 
-test('normalized echo helper finds an 80ms delayed copy within the 300ms reference window', () => {
+test('two strong delayed copies of playback do not qualify as caller speech', async () => {
+  for (const [rate, gains] of [[44100, [-.15, .15]], [48000, [.10, .15]]]) {
+    const reference = resample(fixture.samples, fixture.rate, rate), direct = delayed(reference, rate, 79, .25);
+    for (const gain of gains) {
+      const reflection = delayed(reference, rate, 90, gain);
+      const mic = Float32Array.from(direct, (value, index) => value + reflection[index]);
+      const observations = [], analyzer = await createLocalVoiceAnalyzer({ onVoice: time => observations.push(time) });
+      try {
+        feed(analyzer, mic, rate, reference);
+        assert.deepEqual(observations, [], `pure echo at ${rate} Hz with ${gain} reflection gain`);
+      } finally { analyzer.dispose(); }
+    }
+  }
+});
+
+test('quiet independent speech and double-talk remain eligible during direct and reflected playback', async () => {
+  const rate = 48000, reference = resample(fixture.samples, fixture.rate, rate), echo = delayed(reference, rate, 80.125, .25);
+  const reflection = delayed(reference, rate, 90, .15);
+  // Use different words of the same synthetic voice to overlap the two signals.
+  const speech = Float32Array.from(reference, (_, index) => (reference[index + Math.round(rate * 1.4)] ?? 0) * .08);
+  const mixture = Float32Array.from(echo, (value, index) => value + speech[index]);
+  const reflectedMixture = Float32Array.from(mixture, (value, index) => value + reflection[index]);
+  for (const mic of [speech, mixture, reflectedMixture]) {
+    const observations = [], analyzer = await createLocalVoiceAnalyzer({ onVoice: time => observations.push(time) });
+    try {
+      feed(analyzer, mic, rate, reference);
+      const overlaps = observations.filter(time => {
+        const end = Math.floor(rate * time / 1000);
+        return echo.subarray(end - rate * .06, end).some(value => Math.abs(value) > .025);
+      });
+      assert(overlaps.length > 2, 'voice observations must include overlap with active playback');
+    }
+    finally { analyzer.dispose(); }
+  }
+});
+
+test('reference history covers trailing echo during silence and clears on a stream change', async () => {
+  const rate = 48000, delay = 300, reference = resample(fixture.samples, fixture.rate, rate).slice(0, 2 * rate);
+  const paddedReference = new Float32Array(reference.length + rate * delay / 1000);
+  paddedReference.set(reference);
+  const echo = delayed(paddedReference, rate, delay, .25);
+  for (const clear of [false, true]) {
+    const observations = [], analyzer = await createLocalVoiceAnalyzer({ onVoice: time => observations.push(time) });
+    try {
+      feed(analyzer, echo.subarray(0, reference.length), rate, reference);
+      assert.deepEqual(observations, []);
+      if (clear) analyzer.clearReference();
+      feed(analyzer, echo.subarray(reference.length), rate, null, 1024, 2000);
+      if (clear) assert(observations.length > 0, 'new stream input cannot be matched against a removed reference');
+      else assert.deepEqual(observations, [], 'speaker tail can still be matched when reference samples become silent');
+    } finally { analyzer.dispose(); }
+  }
+});
+
+test('normalized echo search verifies full-waveform matches at exact and fractional sample offsets', () => {
   const rate = 16000, reference = white(6400, .4);
-  const delay = rate * .08, mic = Float32Array.from(reference, (_, index) => index >= delay ? reference[index - delay] * .1 : 0);
-  const result = normalizedEchoCorrelation(mic, reference, rate);
-  assert(result.correlation > .99); assert(Math.abs(result.lagMs - 80) <= 2);
+  for (const lag of [0, 79, 80.03125, 80.125, 299.96875, 300]) {
+    const result = normalizedEchoCorrelation(delayed(reference, rate, lag, -.1), reference, rate);
+    assert(result.correlation > .99, `correlation at ${lag} ms was ${result.correlation}`);
+    assert(Math.abs(result.lagMs - lag) < .02, `reported ${result.lagMs} ms for ${lag} ms`);
+  }
+  assert(normalizedEchoCorrelation(delayed(reference, rate, 320, .1), reference, rate).correlation < .5);
   assert.equal(normalizedEchoCorrelation(new Float32Array(960), new Float32Array(5760)).correlation, 0);
   assert(normalizedEchoCorrelation(reference, white(reference.length, .1, 987), rate).correlation < .5);
 });

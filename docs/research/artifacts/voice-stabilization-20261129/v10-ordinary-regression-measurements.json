@@ -1,0 +1,13 @@
+{
+  "source_snapshot_sha256": "4b97638b606ca3608391f38347d38fee6829188f1fdbf550f6e55f098c1e8b78",
+  "juno_sha256": "be363536210275409344ad0391f68c574e619622b176718835b29266dfba8b58",
+  "model": "gpt-6.1-sol",
+  "calls": 4,
+  "sum_input_tokens": 5540,
+  "sum_output_tokens": 99,
+  "sum_cached_tokens": 4144,
+  "usage_based_estimated_usd": 0.0041964,
+  "negative_auth_http": 401,
+  "removed_function_http": 404,
+  "scoped_recent_synthetic_accounts": 0
+}

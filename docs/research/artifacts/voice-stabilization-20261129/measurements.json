@@ -1,0 +1,84 @@
+{
+  "v8": {
+    "turns": 16,
+    "model_ids": [
+      "gpt-6.1-sol"
+    ],
+    "model_layer": "provider Responses HTTP request to full text response (no synthesis, no mobile audio)",
+    "word_count_method": "whitespace split (descriptive)",
+    "median_words": 22.5,
+    "word_range": [
+      4,
+      114
+    ],
+    "median_provider_ms": 2336.0,
+    "provider_ms_range": [
+      1430,
+      4768
+    ],
+    "p90_provider_ms": 4497.0,
+    "sum_input_tokens": 26595,
+    "sum_output_tokens": 751,
+    "cache_hits": 15,
+    "sum_cached_tokens": 19050,
+    "sum_cache_write_tokens": 1270,
+    "usage_based_estimated_usd": 0.02514,
+    "negative_auth_http": 401,
+    "cleanup": {
+      "function": true,
+      "account": true
+    },
+    "source_snapshot_sha256": "59df53c6cc0ea9f1c7b95f6ac666d29d0a837fb1b9a720a0b1ffc50bf69c496c",
+    "arm_request_order": [
+      "hello",
+      "ordinary_day",
+      "music",
+      "audio",
+      "fragment",
+      "lead",
+      "invented_story",
+      "explain"
+    ]
+  },
+  "v9": {
+    "turns": 16,
+    "model_ids": [
+      "gpt-6.1-sol"
+    ],
+    "model_layer": "provider Responses HTTP request to full text response (no synthesis, no mobile audio)",
+    "word_count_method": "whitespace split (descriptive)",
+    "median_words": 21.5,
+    "word_range": [
+      2,
+      127
+    ],
+    "median_provider_ms": 2193.0,
+    "provider_ms_range": [
+      1179,
+      5604
+    ],
+    "p90_provider_ms": 4407.5,
+    "sum_input_tokens": 22328,
+    "sum_output_tokens": 753,
+    "cache_hits": 0,
+    "sum_cached_tokens": 0,
+    "sum_cache_write_tokens": 0,
+    "usage_based_estimated_usd": 0.052186,
+    "negative_auth_http": 401,
+    "cleanup": {
+      "function": true,
+      "account": true
+    },
+    "source_snapshot_sha256": "563ceaa4899e1331fcfd9dc14c44c352b0010c3ed81268ce3e2fa758b3dd7ab8",
+    "arm_request_order": [
+      "hello",
+      "ordinary_day",
+      "music",
+      "audio",
+      "fragment",
+      "lead",
+      "invented_story",
+      "explain"
+    ]
+  }
+}

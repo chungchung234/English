@@ -93,7 +93,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
       const record = current; if (!record || record.terminal || record.completed) return;
       if (!check(record)) return;
       if (context.state !== 'running') {
-        mute(); record.contextHeld = true;
+        mute(); record.contextHeld = true; record.contextEpoch++;
         if (record.started) { record.continuityUncertain = true; emit(record, 'continuity_uncertain', { cursor: record.cursor }); }
         if (record.loaded) try { send(record, 'pause'); } catch { stop(record, 'context_failed'); }
         record.status = 'blocked'; emit(record, 'context_interrupted');
@@ -108,8 +108,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
   }
   function startOrResume(record, resume = false) {
     if (!check(record) || !record.loaded || record.completed || record.candidates.size) return false;
-    if (context.state !== 'running') { record.status = 'blocked'; record.contextHeld = true; emit(record, 'blocked'); return false; }
-    record.contextHeld = false;
+    if (record.contextHeld || context.state !== 'running') { record.status = 'blocked'; record.contextHeld = true; emit(record, 'blocked'); return false; }
     // The source may have drained before the context was interrupted. Resume
     // only output-position polling; never restart already consumed samples.
     if (record.drain) { record.status = 'draining'; poll(record); return true; }
@@ -151,6 +150,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
   function message(record, event) {
     const value = event.data;
     if (!check(record) || value?.token !== record.token) return;
+    if (value.kind === 'resume_applied' && (value.commandId !== record.commandId || record.contextHeld || record.candidates.size || context.state !== 'running')) return;
     if (value.cursor && integer(value.cursor.sourceFrame) && value.cursor.sourceFrame <= record.manifest.sourceFrames && integer(value.cursor.phaseNumerator) &&
       value.cursor.phaseDenominator === context.sampleRate && value.cursor.phaseNumerator < context.sampleRate && integer(value.cursor.renderedContextFrames)) record.cursor = snapshotCursor(value.cursor);
     if (value.kind === 'error') { stop(record, 'invalid_audio'); return; }
@@ -165,7 +165,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
   }
   return {
     async unlockFromGesture() {
-      const requestedRecord = current;
+      const requestedRecord = current, contextEpoch = current?.contextEpoch;
       if (!mayUnlock(requestedRecord)) return false;
       const contextOnly = Boolean(requestedRecord?.terminal || requestedRecord?.completed);
       if (requestedRecord && !contextOnly && !check(requestedRecord)) return false;
@@ -178,7 +178,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
         await resumption; if (disposed) return false;
         await loadModule();
         if (disposed) return false;
-        if (requestedRecord && current !== requestedRecord) return false;
+        if (current !== requestedRecord || requestedRecord?.contextEpoch !== contextEpoch) return false;
         if (!mayUnlock(requestedRecord)) return false;
         if (context.state !== 'running') { emit(current, 'blocked'); return false; }
         // A stopped/completed source remains cleaned, gated and tombstoned.
@@ -186,7 +186,11 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
         if (contextOnly) { mute(); return true; }
         const record = current;
         if (record && !check(record)) return false;
-        if (record && record.playRequested && !record.completed && !record.candidates.size) startOrResume(record, record.started || record.contextHeld);
+        if (record && !record.completed && !record.candidates.size) {
+          const resume = record.started || record.contextHeld;
+          record.contextHeld = false;
+          if (record.playRequested) return startOrResume(record, resume);
+        }
         return true;
       } catch { if (!disposed && (!requestedRecord || current === requestedRecord)) emit(current, 'blocked'); return false; }
     },
@@ -205,7 +209,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
       if (current && !current.terminal) stop(current, 'accepted_new_turn');
       const copy = bytes.slice(0), record = { owner: approvedOwner, manifest: approvedManifest, token: 'pcm-' + ++sequence,
         terminal: false, completed: false, status: 'preparing', commandId: 0, candidates: new Map(), candidateEpochs: new Map(), cursor: null,
-        node: null, loaded: false, started: false, playRequested: false, contextHeld: false, continuityUncertain: false,
+        node: null, loaded: false, started: false, playRequested: false, contextHeld: false, contextEpoch: 0, continuityUncertain: false,
         drain: null, lastOutputTime: null, poll: null, signal };
       current = record;
       record.aborted = () => stop(record, 'clear'); signal?.addEventListener?.('abort', record.aborted, { once: true });
@@ -223,7 +227,7 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
           record.loadCommand = send(record, 'load', { samples }, [samples.buffer]);
           if (!await loaded || !check(record)) return false;
           for (const [candidateId, decisionEpoch] of record.candidates) send(record, 'pause', { candidateId, decisionEpoch });
-          record.status = 'ready'; emit(record, 'ready', { cursor: record.cursor }); return true;
+          record.status = record.contextHeld ? 'blocked' : 'ready'; emit(record, 'ready', { cursor: record.cursor }); return true;
         } catch { if (!record.terminal) { emit(record, 'rejected', { code: 'PCM_PREPARATION_FAILED' }); stop(record, 'invalid_audio'); } return false; }
       })();
       return record.preparation;
@@ -250,9 +254,9 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
       const record = current;
       try { if (!record || ownerKey(owner(ownerValue)) !== ownerKey(record.owner) || !check(record) || record.completed || !decision || !integer(decision.decisionEpoch) || !record.candidates.has(decision.candidateId) || record.candidates.get(decision.candidateId) !== decision.decisionEpoch) return false; } catch { return false; }
       if (decision.kind === 'accepted_turn') return stop(record, 'accepted_new_turn');
-      if (!['rejected_noise', 'rejected_echo'].includes(decision.kind)) return false;
+      if (!['rejected_noise', 'rejected_echo', 'unconfirmed_input'].includes(decision.kind)) return false;
       record.candidates.delete(decision.candidateId);
-      if (!record.candidates.size && record.playRequested) startOrResume(record, true);
+      if (!record.candidates.size && record.playRequested && !record.contextHeld) startOrResume(record, true);
       return true;
     },
     async resumeFromGesture(ownerValue, { candidateId, decisionEpoch } = {}) {
@@ -262,16 +266,17 @@ export function createVerifiedPcmPlayback({ workletUrl, workletSha256, baseUrl =
         if (candidateId === undefined ? record.candidates.size > 0 : !integer(decisionEpoch) || !record.candidates.has(candidateId) || record.candidates.get(candidateId) !== decisionEpoch) return false;
         // Explicit user intent is distinct from an ASR noise/echo decision.
         // Resume is invoked before the first await to retain user activation.
+        const contextEpoch = record.contextEpoch;
         const resumption = Promise.resolve(ensureContext().resume());
         await resumption;
-        if (!check(record) || context.state !== 'running') return false;
+        if (!check(record) || record.contextEpoch !== contextEpoch || context.state !== 'running') return false;
         if (candidateId !== undefined) {
           if (record.candidates.get(candidateId) !== decisionEpoch) return false;
           record.candidates.delete(candidateId);
           emit(record, 'candidate_dismissed_by_user', { candidateId, decisionEpoch });
         }
         if (record.candidates.size) return false;
-        record.playRequested = true;
+        record.playRequested = true; record.contextHeld = false;
         return startOrResume(record, true);
       } catch { if (owns(record)) emit(record, 'blocked'); return false; }
     },

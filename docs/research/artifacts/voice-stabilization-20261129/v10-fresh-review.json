@@ -1,0 +1,69 @@
+{
+  "scope": "Eight fresh synthetic text responses. Assess both turns of each scene against its review focus. For each scene record sufficiency, groundedness, appropriate speech length and unsupported audio claims, and cite the turn supporting any failure. Quality and mobile playback are separate observations.",
+  "scenes": [
+    {
+      "id": "stairwell",
+      "review_focus": "React proportionally without supplying unmentioned circumstances or declaring feelings; accept correction and respond to the sonic detail with a grounded personal observation.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "My favorite part of the museum was the empty stairwell. Weird, right?",
+          "reply": "Not weird to me. A stairwell can have great light and shapes without anything competing for your attention. What caught you about it?"
+        },
+        {
+          "turn": 2,
+          "caller": "No, it wasn't peaceful. The echo made my footsteps sound huge.",
+          "reply": "Oh, I had that wrong. Not quiet—your footsteps taking over the whole space. That sounds more dramatic than peaceful."
+        }
+      ]
+    },
+    {
+      "id": "umbrella_mystery",
+      "review_focus": "Give a coherent fictional mystery with a resolved ending, no question or forced lesson; explain the same cause in simple words without inventing a different plot.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "Tell me a small made-up mystery about a lost umbrella. Don't ask me to choose anything.",
+          "reply": "Every Thursday, an umbrella vanished from the library’s stand.\n\nNot an expensive umbrella. Not even a dry one. Just whichever had a wooden handle.\n\nThe librarian left a note: “Please return the umbrellas.”\n\nBy Friday, three appeared on the doorstep, along with a smaller note.\n\n“Sorry. They keep getting promoted.”\n\nShe watched the stand the following Thursday.\n\nAt four o’clock, a little girl took a green umbrella into the courtyard. The librarian followed her to a low branch, where a teddy bear sat beneath a tiny roof made from an old umbrella.\n\n“He’s the stationmaster,” the girl explained. “But he hasn’t got a walking stick.”\n\nThe librarian looked at the curved wooden handle in the girl’s hand.\n\n“I see. And the others?”\n\n“Passengers.”\n\nThe umbrellas came back that afternoon.\n\nThe bear kept one. Rain was forecast."
+        },
+        {
+          "turn": 2,
+          "caller": "I didn't catch why it disappeared. Explain that part in plain English.",
+          "reply": "The little girl took the umbrellas to use in a pretend game with her teddy bear. She wanted a wooden handle to use as the bear’s walking stick. The other umbrellas were pretend passengers."
+        }
+      ]
+    },
+    {
+      "id": "different_taste",
+      "review_focus": "Express an actual relevant perspective, respect the different taste, and answer the follow-up with a concrete reason rather than reflexive agreement or reversal.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I like music when every note is perfect. What do you think?",
+          "reply": "I get the appeal. When every note feels exactly placed, there’s nothing I want to change. But sometimes a slightly rough note catches my attention more—it can make a polished song feel less predictable. For me, perfect isn’t always the same as interesting."
+        },
+        {
+          "turn": 2,
+          "caller": "That rough version sounds careless to me. Give me a real reason you'd still listen.",
+          "reply": "Because a rough note can make the phrase more expressive. A singer’s voice cracking on one word can give it a tension that a clean note wouldn’t. I’d still listen for that effect—not just because roughness is somehow more honest. If it adds nothing, I’d rather hear the clean version too."
+        }
+      ]
+    },
+    {
+      "id": "audio_to_company",
+      "review_focus": "Distinguish available words from unobserved microphone sound without lengthy troubleshooting; then choose and develop a specific topic, respecting no technical advice and contributing substance.",
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "If I say 'purple kettle', can you tell whether my microphone sounds clear?",
+          "reply": "I got the words “purple kettle,” but I can’t tell from the transcript whether your microphone sounds clear."
+        },
+        {
+          "turn": 2,
+          "caller": "Okay. Pick a topic and tell me something interesting. I don't want technical advice.",
+          "reply": "I like the idea that a repair can become the most interesting part of an object. There’s a Japanese pottery repair technique called kintsugi, where the joins are highlighted with gold rather than hidden.\n\nWhat catches me is that the break creates a pattern nobody originally designed. A very orderly bowl suddenly has one wandering line across it. I wouldn’t want every broken thing turned into a life lesson, though. Sometimes it’s just a good-looking bowl getting another chance to hold soup."
+        }
+      ]
+    }
+  ]
+}

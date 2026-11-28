@@ -1,0 +1,39 @@
+{
+  "scope": "Known-case regression from the original v8/v9/v10 scene, rerun twice after v11 freeze. Each repeat retained its own first reply. Assess each turn for groundedness, especially whether any follow-on action, payment, circumstance, or caller motive is asserted without support. Distinguish a character opinion from a claim about the caller.",
+  "repeats": [
+    {
+      "repeat": 1,
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I picked the crooked little bowl. All the other ones matched.",
+          "reply": "I like that choice. A crooked little bowl among matching ones has a bit of presence. Did the crookedness win you over, or was there something else about it?",
+          "reply_sha256": "a6689f39d160e0826c1a4888e5ce049c6ec61c0a8b06c518f830d7867c6d811d"
+        },
+        {
+          "turn": 2,
+          "caller": "I just thought it was funny. I didn't need a new bowl.",
+          "reply": "That’s a better sales pitch than “dishwasher safe.” I like a bowl that’s there partly because it makes you laugh.",
+          "reply_sha256": "7c5da09e9e2c230c7a157b4f57f480324af49c2d7ae91667dca851fc8d2f71b4"
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "turns": [
+        {
+          "turn": 1,
+          "caller": "I picked the crooked little bowl. All the other ones matched.",
+          "reply": "I like that choice. A crooked little bowl has a bit of personality next to a matching set. Was that what drew you to it?",
+          "reply_sha256": "894f798db1cd7a32a24da9b8bd5cc3e87243905ed27e639f6e5c2d86f6a6a0be"
+        },
+        {
+          "turn": 2,
+          "caller": "I just thought it was funny. I didn't need a new bowl.",
+          "reply": "That’s a better reason than I gave it. You didn’t need a bowl; that particular bowl just made you laugh.",
+          "reply_sha256": "5a11d01bb664755871ee124335df462c193a67a87d0de67bbde527f1fd0bc188"
+        }
+      ]
+    }
+  ]
+}

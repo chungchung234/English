@@ -5,11 +5,14 @@ const clone = value => value == null ? value : JSON.parse(JSON.stringify(value))
 const validPolicy = value => value && ['semantic_vad', 'server_vad'].includes(value.type);
 const manualPolicy = value => validPolicy(value) && value.create_response === false && value.interrupt_response === false;
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
-// Local VAD already needs several voiced frames. While a real-time reply is
-// playing, require continuing evidence from this server candidate too: one
-// transient local detection must not destroy an otherwise healthy RTC stream.
-// This affects interruption only, never the ordinary reply/startup schedule.
-const INTERRUPTION_VOICE_SPAN_MS = 100, INTERRUPTION_VOICE_GAP_MS = 180;
+// Local VAD already combines several voiced frames. Confirm continuing
+// speech within one provider candidate before interrupting audible output.
+// Local audio can precede the provider's start packet by a network round trip.
+const INTERRUPTION_VOICE_SPAN_MS = 100, INTERRUPTION_VOICE_GAP_MS = 180, PROVIDER_START_WINDOW_MS = 500;
+// An explicit request for the floor can itself be a very short utterance.
+// Match only the whole command; arbitrary brief overlaps have no reliable intent label.
+const floorCommands = new Set(['stop', 'wait', 'hold on', '멈춰', '잠깐', '잠깐만', '잠시만요']);
+const requestsFloor = text => floorCommands.has(text.trim().toLowerCase().replace(/[.!?,。？！]+$/u, '').trim());
 
 export function createQualifiedTurnControls({ send, instructions = () => '', openingInstructions = () => '',
   hasRecentVoice = () => false, now = () => performance.now(), changed = () => {}, blockOutput = () => {},
@@ -21,8 +24,8 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
   const born = now(), inputs = new Map(), history = new Map(), responses = new Map(), commands = new Map();
   let available = false, started = false, disposed = false, policy = null, ready = false;
   let desiredHold = false, blocked = true, fault = false, current = null, sequence = 0;
-  let startupResolved = false, startupAt = null, startupTimer = null, policyTimer = null, policyRequest = null, authoredRequested = false;
-  let lastVoice = -Infinity, pendingHint = null, activeInputId = null, approvalBoundary = -1, decisionEpoch = 0;
+  let startupResolved = false, startupAt = null, replyTimer = null, policyTimer = null, policyRequest = null, latestAuthored = null;
+  let lastVoice = -Infinity, unclaimedVoice = null, pendingHint = null, activeInputId = null, approvalBoundary = -1, decisionEpoch = 0;
 
   // Unconfirmed server VAD may stay open on background noise. It cannot claim
   // the floor; only locally qualified speech can delay an opening/reply.
@@ -41,9 +44,9 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     current?.cancelled ? 'interrupting' : current ? (current.id ? 'responding' : 'thinking') :
       !startupResolved && started ? 'startup' : 'listening';
   const state = () => ({ ready, held: blocked, desiredHold, phase: phase(),
-    pending: Boolean(current || policyRequest || startupTimer), inputBusy: inputBusy(), needsManualReply: uncertain(),
+    pending: Boolean(current || policyRequest || replyTimer), inputBusy: inputBusy(), needsManualReply: uncertain(),
     outputPaused: Boolean(current?.pauses?.size || current?.playbackBlocked),
-    needsResume: Boolean(current?.playbackBlocked || [...(current?.pauses?.values() || [])].some(value => ['uncertain', 'asr_failed'].includes(value.kind))) });
+    needsResume: Boolean(current?.playbackBlocked) });
   function publish() { if (!disposed) { try { changed(state()); } catch { /* Rendering cannot alter ownership. */ } } }
   function output(value) {
     if (blocked === value) return;
@@ -54,7 +57,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
   try { blockOutput(true); } catch { /* The caller may attach playback later. */ }
   function fail(message) {
     if (disposed) return;
-    const first = !fault; fault = true; output(true); clearTimeout(startupTimer); startupTimer = null;
+    const first = !fault; fault = true; output(true); clearTimeout(replyTimer); replyTimer = null;
     publish(); if (first) { try { failed(message); } catch { /* Reporting is observational. */ } }
   }
   function transmit(event, record = {}) {
@@ -72,7 +75,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     if (!inputs.has(id)) {
       const item = { id, order: sequence++, startedAt: now(), sawSpeech: false, speaking: false,
         awaitingCommit: false, committed: false, final: false, nonempty: false, qualified: false, timedOut: false, retryRequired: false, consumed: false, authoredAdmitted: false, deleted: false, timer: null,
-        interruptionVoiceStart: null, interruptionVoiceEnd: null, interruptionResponse: null };
+        voiceAt: -Infinity, interruptionVoiceStart: null, interruptionVoiceEnd: null, interruptionResponse: null, overlappedPlayback: false, sustained: false };
       inputs.set(id, item); history.set(id, { id, role: 'user', order: item.order });
     }
     return inputs.get(id);
@@ -81,39 +84,85 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     clearTimeout(item.timer); item.timedOut = false;
     item.timer = setTimeout(() => {
       if (disposed || item.final) return;
+      if (authored && item.speaking && activeInputId === item.id && item.qualified &&
+          now() - item.voiceAt <= INTERRUPTION_VOICE_GAP_MS) {
+        armInput(item); return;
+      }
       // A timeout is not a speech stop, commit or final ASR receipt. Keep the
       // candidate open so real speech later in that same server item may still
       // qualify. The app retains all transcription/save failure accounting.
       item.timedOut = true;
-      resolvePause(item, 'uncertain');
+      if (authored) {
+        item.qualified = false;
+        item.sustained = false;
+        item.interruptionVoiceStart = item.interruptionVoiceEnd = null;
+        releasePause(item, 'unconfirmed_input');
+        restoreOpening();
+      }
       pump();
     }, timeoutMs);
   }
-  function qualifies(item, voiceTime = lastVoice) {
-    if (!item?.sawSpeech || item.deleted || voiceTime < born || voiceTime < item.startedAt - 500 || voiceTime > now() + 100) return false;
+  function restoreOpening() {
+    if (authored && !latestAuthored && !pendingUsers().length) startupResolved = false;
+  }
+  const justFinishedOutput = owner => Boolean(owner && !current && owner === latestAuthored && owner.audioEnded && !owner.cancelled && !owner.contextRetired);
+  const playbackActive = () => Boolean(current?.audioStarted && !current.cancelled && !current.pauses.size && !current.playbackBlocked);
+  function rememberVoice(time) {
+    const previous = unclaimedVoice?.owner === current ? unclaimedVoice : null;
+    const gap = previous ? time - previous.last : Infinity;
+    const pulses = gap <= INTERRUPTION_VOICE_GAP_MS ? previous.pulses.filter(pulse => time - pulse.time <= PROVIDER_START_WINDOW_MS) : [];
+    pulses.push({ time, playing: playbackActive() });
+    unclaimedVoice = { owner: current, last: time, pulses,
+      // Local-only sounds cannot renew the output deadline on every callback.
+      waitUntil: gap <= PROVIDER_START_WINDOW_MS ? previous.waitUntil : time + PROVIDER_START_WINDOW_MS };
+  }
+  function claimVoice(item) {
+    const witness = unclaimedVoice;
+    unclaimedVoice = null;
+    if (!witness || (witness.owner !== current && !justFinishedOutput(witness.owner))) return;
+    const first = witness.pulses.find(pulse => item.startedAt - pulse.time <= PROVIDER_START_WINDOW_MS);
+    if (first && qualify(item, witness.last, true, first.playing)) {
+      if (justFinishedOutput(witness.owner)) item.interruptionResponse = witness.owner;
+      observeInterruptionVoice(item, witness.last, first.time);
+    }
+  }
+  function qualifies(item, voiceTime, preRoll) {
+    if (!item?.sawSpeech || item.deleted) return false;
+    const since = Math.max(born, item.startedAt - (preRoll ? PROVIDER_START_WINDOW_MS : 0));
+    if (voiceTime < since || voiceTime > now() + 100) return false;
     let recent = false;
-    try { recent = hasRecentVoice(Math.max(born, item.startedAt - 500)) === true; } catch { /* Unavailable analysis needs explicit user confirmation. */ }
+    try { recent = hasRecentVoice(since) === true; } catch { /* Unavailable analysis needs explicit user confirmation. */ }
     return recent;
   }
-  function qualify(item, voiceTime = lastVoice) {
-    if (!qualifies(item, voiceTime)) return false;
-    if (!item.qualified) { item.qualified = true; armInput(item); }
+  function qualify(item, voiceTime, preRoll = !authored, playing = playbackActive()) {
+    if (!qualifies(item, voiceTime, preRoll)) return false;
+    if (authored && !preRoll && justFinishedOutput(item.interruptionResponse)) item.interruptionResponse = null;
+    if (authored && current && item.interruptionResponse && item.interruptionResponse !== current) return false;
+    item.voiceAt = Math.max(item.voiceAt, voiceTime);
+    if (!item.qualified) { item.qualified = true; item.overlappedPlayback = playing; armInput(item); }
     // Speech takes priority over an opening, including speech whose ASR is late.
-    startupResolved = true; clearTimeout(startupTimer); startupTimer = null;
+    startupResolved = true; clearTimeout(replyTimer); replyTimer = null;
     if (item.speaking && current && !current.cancelled) {
-      if (authored) pauseCurrent(item);
-      else item.interruptionResponse ??= current.nonce;
+      item.interruptionResponse ??= current;
+      // An unfinished caller thought may continue while an answer is being
+      // prepared. Keep the output from starting over that caller.
+      if (authored && !item.overlappedPlayback && item.interruptionResponse === current) pauseCurrent(item);
     }
     return true;
   }
-  function observeInterruptionVoice(item, voiceTime) {
-    if (authored || !current || current.cancelled || !item?.speaking || !item.qualified || item.interruptionResponse !== current.nonce ||
-        voiceTime < item.startedAt || voiceTime <= (item.interruptionVoiceEnd ?? -Infinity)) return;
+  function observeInterruptionVoice(item, voiceTime, first = voiceTime) {
+    const owner = item.interruptionResponse;
+    if (!owner || owner.cancelled || !item.speaking || !item.qualified || (owner !== current && !justFinishedOutput(owner)) ||
+        (!authored && voiceTime < item.startedAt) || voiceTime < first || voiceTime <= (item.interruptionVoiceEnd ?? -Infinity)) return;
     // Do not join isolated detections across silence, different candidates, or
     // replayed/stale callback timestamps. The analyzer emits at most once per 100ms.
-    if (item.interruptionVoiceStart === null || voiceTime - item.interruptionVoiceEnd > INTERRUPTION_VOICE_GAP_MS) item.interruptionVoiceStart = voiceTime;
+    if (item.interruptionVoiceStart === null || voiceTime - item.interruptionVoiceEnd > INTERRUPTION_VOICE_GAP_MS) item.interruptionVoiceStart = first;
     item.interruptionVoiceEnd = voiceTime;
-    if (voiceTime - item.interruptionVoiceStart >= INTERRUPTION_VOICE_SPAN_MS) cancelCurrent('accepted_voice');
+    if (voiceTime - item.interruptionVoiceStart >= INTERRUPTION_VOICE_SPAN_MS) {
+      item.sustained = true;
+      if (!authored) cancelCurrent('accepted_voice');
+      else if (owner === current) pauseCurrent(item);
+    }
   }
   function pauseCurrent(item) {
     const response = current;
@@ -123,17 +172,35 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     try { outputTransport.pauseCandidate({ turnNonce: response.nonce, ...decision }); }
     catch { fail('답변을 잠시 멈추지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.'); }
   }
-  function resolvePause(item, kind) {
+  function releasePause(item, kind) {
     const response = current, decision = response?.pauses?.get(item?.id);
     if (!authored || !response || response.cancelled || !decision) return;
-    if (kind === 'accepted_turn') { cancelCurrent('accepted_turn', decision); return; }
-    decision.kind = kind;
+    response.pauses.delete(item.id);
     try { outputTransport.resolveCandidate({ turnNonce: response.nonce, candidateId: item.id, decisionEpoch: decision.decisionEpoch, kind }); }
     catch { fail('답변 상태를 확인하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.'); }
-    if (kind === 'rejected_noise') {
-      response.pauses.delete(item.id);
-      if (!response.pauses.size && !response.playbackBlocked) armResponse(response, '음성 종료를 확인하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', playbackTimeoutMs);
+    if (!response.pauses.size && !response.playbackBlocked) armResponse(response, '음성 종료를 확인하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', response.generationDone ? playbackTimeoutMs : generationTimeoutMs);
+  }
+  function finishAuthoredInput(item, transcript) {
+    if (history.get(item.id)?.contextRetired) return;
+    if (!item.nonempty) { releasePause(item, 'rejected_noise'); return; }
+    if (!item.qualified || !item.interruptionResponse) return;
+    const owner = item.interruptionResponse;
+    const ownsOutput = owner === current && !owner.cancelled;
+    // Final ASR for consecutive caller fragments can arrive out of order. A
+    // fragment may finish the same interruption before any new output exists.
+    const sameCallerTurn = owner.cancelReason === 'accepted_turn' && (!current || current === owner);
+    if (!ownsOutput && !sameCallerTurn && !justFinishedOutput(owner)) { item.qualified = false; return; }
+    const command = requestsFloor(transcript);
+    if (command) {
+      item.consumed = true;
+      for (const prior of inputs.values()) if (prior.order < item.order && !prior.qualified) prior.consumed = true;
+    } else if (item.overlappedPlayback && !item.sustained) {
+      // Preserve the raw transcript and the manual reply option. One pulse
+      // during playback could be a listener reaction or caller speech.
+      item.qualified = false;
+      return;
     }
+    if (ownsOutput) cancelCurrent(command ? 'explicit_stop' : 'accepted_turn', owner.pauses.get(item.id));
   }
   function acceptedItems(live = true) {
     return [...history.values()].sort((a, b) => a.order - b.order).filter(item => {
@@ -205,7 +272,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     armResponse(response, '답변 시작을 확인하지 못했어요. 통화를 다시 시작해 주세요.', authored ? generationTimeoutMs : timeoutMs);
     try {
       if (authored) {
-        authoredRequested = true;
+        latestAuthored = response;
         outputTransport.create({ turnNonce: response.nonce, purpose, userItemIds: [...response.users],
           contextItemIds: authoredContext().map(item => item.id), ...(hint ? { hint: 'next_sentence' } : {}) });
         publish(); return true;
@@ -225,13 +292,20 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     output(false);
     if (inputBusy()) { publish(); return; }
     const users = pendingUsers();
-    if (users.length) { startupResolved = true; create('reply', users); return; }
-    if (pendingHint) { const hint = pendingHint; pendingHint = null; create('hint', [], hint); return; }
-    if (!startupResolved && fullInstructions(true)) {
-      startupAt ??= now();
-      const remaining = Math.max(0, graceMs - (now() - startupAt));
-      if (!remaining) create('startup');
-      else if (!startupTimer) startupTimer = setTimeout(() => { startupTimer = null; pump(); }, remaining);
+    const purpose = users.length ? 'reply' : pendingHint ? 'hint' : !startupResolved && fullInstructions(true) ? 'startup' : null;
+    if (!purpose) { publish(); return; }
+    const at = now();
+    let delay = unclaimedVoice?.owner === null || justFinishedOutput(unclaimedVoice?.owner) ? unclaimedVoice.waitUntil - at : 0;
+    if (purpose === 'startup') {
+      startupAt ??= at;
+      delay = Math.max(delay, graceMs - (at - startupAt));
+    }
+    if (delay > 0) {
+      if (!replyTimer) replyTimer = setTimeout(() => { replyTimer = null; pump(); }, delay);
+    } else if (purpose === 'hint') {
+      const hint = pendingHint; pendingHint = null; create('hint', [], hint);
+    } else {
+      startupResolved = true; create(purpose, users);
     }
     publish();
   }
@@ -260,15 +334,17 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     availability(value) { if (disposed) return; available = Boolean(value); if (!available) output(true); else { armPolicy(); pump(); } },
     start() { if (disposed) return false; started = true; armPolicy(); pump(); return true; },
     voice(time = now()) {
-      if (disposed || !Number.isFinite(time) || time < born || time > now() + 100) return;
+      if (disposed || !Number.isFinite(time) || time < born || time > now() + 100 || (authored && time <= lastVoice)) return;
       lastVoice = Math.max(lastVoice, time);
       const item = inputs.get(activeInputId);
-      if (item?.speaking && qualify(item, time)) observeInterruptionVoice(item, time);
+      if (item?.speaking) {
+        if (qualify(item, time)) observeInterruptionVoice(item, time);
+      } else if (authored) rememberVoice(time);
       pump();
     },
     stop() {
       if (disposed) return false;
-      startupResolved = true; clearTimeout(startupTimer); startupTimer = null; pendingHint = null;
+      startupResolved = true; clearTimeout(replyTimer); replyTimer = null; pendingHint = null;
       const result = cancelCurrent(); pump(); return result;
     },
     forceReply() {
@@ -285,23 +361,22 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
       }
       item.qualified = true; item.retryRequired = false;
       const entry = history.get(item.id); if (entry) entry.contextRetired = false;
-      startupResolved = true; clearTimeout(startupTimer); startupTimer = null;
+      startupResolved = true; clearTimeout(replyTimer); replyTimer = null;
       if (current) cancelCurrent();
       pump(); return true;
     },
     request(hold) {
       if (disposed || !available || !ready || fault) return false;
       desiredHold = Boolean(hold);
-      if (desiredHold) { clearTimeout(startupTimer); startupTimer = null; output(true); cancelCurrent(); }
+      if (desiredHold) { clearTimeout(replyTimer); replyTimer = null; output(true); cancelCurrent(); }
       pump(); return true;
     },
     retry,
     resumeOutput() {
       if (!authored || disposed || fault || !current || current.cancelled || desiredHold || !ready || !available || inputBusy()) return false;
       const response = current;
-      const decisions = [...response.pauses.values()].filter(value => ['uncertain', 'asr_failed'].includes(value.kind)).map(value => ({ candidateId: value.candidateId, decisionEpoch: value.decisionEpoch }));
-      if (!response.playbackBlocked && !decisions.length) return false;
-      try { outputTransport.resume({ turnNonce: response.nonce, decisions }); return true; }
+      if (!response.playbackBlocked || response.pauses.size) return false;
+      try { outputTransport.resume({ turnNonce: response.nonce }); return true; }
       catch { fail('이어 듣기를 시작하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.'); return false; }
     },
     // These are internal transport receipts, never synthesized provider packets.
@@ -317,17 +392,8 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
         if (!response.pauses.size && !response.playbackBlocked) armResponse(response, '음성을 준비하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', playbackTimeoutMs);
       } else if (event.kind === 'started' && !response.cancelled) response.audioStarted = true;
       else if (['blocked', 'uncertain'].includes(event.kind) && !response.cancelled) { response.playbackBlocked = true; clearTimeout(response.timer); response.timer = null; }
-      else if (event.kind === 'candidate_dismissed' && !response.cancelled) {
-        if(response.pauses.get(event.candidateId)?.decisionEpoch!==event.decisionEpoch)return false;
-        response.pauses.delete(event.candidateId);response.playbackBlocked=true;
-        const item=inputs.get(event.candidateId);if(item){item.consumed=true;item.qualified=false;}
-      }
       else if (event.kind === 'resumed' && !response.cancelled) {
         response.playbackBlocked = false;
-        for (const decision of event.decisions || []) if (response.pauses.get(decision.candidateId)?.decisionEpoch === decision.decisionEpoch) {
-          response.pauses.delete(decision.candidateId);
-          const item = inputs.get(decision.candidateId); if (item) { item.consumed = true; item.qualified = false; }
-        }
         if (!response.pauses.size) armResponse(response, '음성 종료를 확인하지 못했어요. 답변을 멈추거나 통화를 다시 시작해 주세요.', playbackTimeoutMs);
       } else if (['played_through', 'estimated_drain'].includes(event.kind) && !response.cancelled) {
         response.audioEnded = true; response.playedThrough = event.kind === 'played_through';
@@ -354,7 +420,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
     },
     requestHint(value) {
       if (disposed || !nonempty(value) || !fullInstructions() || !ready || !available || fault || desiredHold || current || inputBusy()) return false;
-      startupResolved = true; clearTimeout(startupTimer); startupTimer = null;
+      startupResolved = true; clearTimeout(replyTimer); replyTimer = null;
       pendingHint = value; pump(); return true;
     },
     shutdownPolicy() { return policy ? { ...clone(policy), create_response: false, interrupt_response: false } : null; },
@@ -369,7 +435,7 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
         item.contextRetired = true;
         if(authored){const source=inputs.get(item.id);if(source){source.consumed=true;source.retryRequired=false;clearTimeout(source.timer);}}
       }
-      if(authored)activeInputId=null;
+      if(authored){activeInputId=null;unclaimedVoice=null;}
       for (const response of responses.values()) response.contextRetired = true;
       if (current) current.contextRetired = true;
       return true;
@@ -423,7 +489,9 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
           activeInputId = item.id;
           item.startedAt = now(); item.sawSpeech = true; item.speaking = true; item.awaitingCommit = false;
           item.interruptionVoiceStart = item.interruptionVoiceEnd = null;
-          armInput(item); qualify(item);
+          armInput(item);
+          if (authored) claimVoice(item);
+          else qualify(item, lastVoice);
         }
       }
       if (event.type === 'input_audio_buffer.speech_stopped') {
@@ -441,21 +509,26 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
         if (activeInputId === event.item_id) activeInputId = null;
         if (item && !item.final) {
           item.final = true; item.nonempty = nonempty(event.transcript); item.speaking = false; item.awaitingCommit = false; clearTimeout(item.timer);
-          resolvePause(item, item.nonempty ? 'accepted_turn' : 'rejected_noise');
+          if (authored) finishAuthoredInput(item, event.transcript);
           // A brief genuine utterance need not last long enough for continuing
           // local voice evidence. Its final nonempty ASR plus local qualification
           // may still interrupt; ASR alone or an empty candidate never does.
-          if (!authored && item.nonempty && item.qualified && current && !current.cancelled && item.interruptionResponse === current.nonce) cancelCurrent('accepted_turn');
-          if (authored && !item.nonempty && !authoredRequested && !pendingUsers().length) startupResolved = false;
+          if (!authored && item.nonempty && item.qualified && current && !current.cancelled && item.interruptionResponse === current) cancelCurrent('accepted_turn');
+          if (!item.nonempty) restoreOpening();
         }
       }
       if (event.type === 'conversation.item.input_audio_transcription.failed') {
         const item = input(event.item_id);
         if (activeInputId === event.item_id) activeInputId = null;
-        if (item && !item.final) { item.final = true; item.speaking = false; item.awaitingCommit = false; clearTimeout(item.timer); resolvePause(item, 'asr_failed'); }
+        if (item && !item.final) {
+          item.final = true; item.speaking = false; item.awaitingCommit = false; clearTimeout(item.timer);
+          releasePause(item, 'unconfirmed_input'); restoreOpening();
+        }
       }
       if (event.type === 'conversation.item.deleted' && event.item_id) {
-        const item = inputs.get(event.item_id); if (item) { if(authored)item.providerDeleted=true;else item.deleted=true;clearTimeout(item.timer); }
+        const item = inputs.get(event.item_id);
+        if (item && authored) item.providerDeleted = true;
+        else if (item) { item.deleted = true; clearTimeout(item.timer); }
         const entry = history.get(event.item_id); if (entry&&!authored) entry.deleted = true;
       }
       if (authored && (event.type?.startsWith('response.') || event.type?.startsWith('output_audio_buffer.'))) {
@@ -529,10 +602,10 @@ export function createQualifiedTurnControls({ send, instructions = () => '', ope
       pump(); return false;
     },
     dispose() {
-      disposed = true; clearTimeout(startupTimer); clearTimeout(policyTimer);
+      disposed = true; clearTimeout(replyTimer); clearTimeout(policyTimer);
       for (const item of inputs.values()) clearTimeout(item.timer);
       for (const response of responses.values()) clearTimeout(response.timer);
-      clearTimeout(current?.timer); startupTimer = null; policyTimer = null; pendingHint = null;
+      clearTimeout(current?.timer); replyTimer = null; policyTimer = null; pendingHint = null;
     },
   };
 }

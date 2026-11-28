@@ -1,0 +1,53 @@
+{
+  "scope": "One run of the frozen Juno candidate in an isolated project function. Source events are correlated by each synthetic turn nonce. Browser and client clocks are uncalibrated relative to provider wall timestamps.",
+  "cause": "Opening spent roughly 16 seconds before the measured authored stream began. The available status log is near text release. Its timestamp is not a request ingress marker. The proxy, gateway or worker initialization, and Edge authentication/request handling have no independently correlated phase timestamps in this sample.",
+  "pre_stream_source": "Source authenticates and reads the body ahead of authoredDialogueStream timing initialization. The isolated function retains its auth lookup and account-ID restriction.",
+  "unavailable": [
+    "request ingress timestamp",
+    "worker cold-start timing",
+    "authentication duration",
+    "client response-header arrival",
+    "Edge invocation timing metadata"
+  ],
+  "cases": [
+    {
+      "scenario": "opening",
+      "latest_preceding_context_status_log_utc": "2026-11-28T23:30:21.760Z",
+      "estimated_http_dispatch_utc": "2026-11-28T23:30:21.770Z",
+      "estimated_authored_stream_begin_utc": "2026-11-28T23:30:38.057Z",
+      "edge_response_status_log_utc": "2026-11-28T23:30:40.390Z",
+      "edge_pcm_ready_log_utc": "2026-11-28T23:30:41.696Z",
+      "local_pcm_file_mtime_utc": "2026-11-28T23:30:42.223Z",
+      "estimated_dispatch_to_stream_begin_ms": 16287,
+      "reported_measured_stream_duration_ms": 3639,
+      "estimated_edge_ready_to_local_pcm_file_ms": 527,
+      "measured_http_dispatch_to_pcm_ready_ms": 20453
+    },
+    {
+      "scenario": "concrete_question",
+      "latest_preceding_context_status_log_utc": "2026-11-28T23:30:44.482Z",
+      "estimated_http_dispatch_utc": "2026-11-28T23:30:44.753Z",
+      "estimated_authored_stream_begin_utc": "2026-11-28T23:30:45.348Z",
+      "edge_response_status_log_utc": "2026-11-28T23:30:48.601Z",
+      "edge_pcm_ready_log_utc": "2026-11-28T23:30:51.535Z",
+      "local_pcm_file_mtime_utc": "2026-11-28T23:30:52.579Z",
+      "estimated_dispatch_to_stream_begin_ms": 595,
+      "reported_measured_stream_duration_ms": 6187,
+      "estimated_edge_ready_to_local_pcm_file_ms": 1044,
+      "measured_http_dispatch_to_pcm_ready_ms": 7826
+    },
+    {
+      "scenario": "fragmented_question",
+      "latest_preceding_context_status_log_utc": "2026-11-28T23:30:54.682Z",
+      "estimated_http_dispatch_utc": "2026-11-28T23:30:54.960Z",
+      "estimated_authored_stream_begin_utc": "2026-11-28T23:30:55.191Z",
+      "edge_response_status_log_utc": "2026-11-28T23:30:57.579Z",
+      "edge_pcm_ready_log_utc": "2026-11-28T23:31:00.971Z",
+      "local_pcm_file_mtime_utc": "2026-11-28T23:31:01.555Z",
+      "estimated_dispatch_to_stream_begin_ms": 231,
+      "reported_measured_stream_duration_ms": 5780,
+      "estimated_edge_ready_to_local_pcm_file_ms": 584,
+      "measured_http_dispatch_to_pcm_ready_ms": 6595
+    }
+  ]
+}

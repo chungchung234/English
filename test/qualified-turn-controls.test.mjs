@@ -545,21 +545,212 @@ test('authored transport owns output without forging provider response requests 
   f.ready();assert.deepEqual(f.control.acceptedItemIds(),[]);
   f.lifecycle('played_through');assert.deepEqual(f.control.acceptedItemIds(),['authored1-item']);assert.equal(f.control.blocksResponse,false);
 });
-test('authored qualified candidate pauses and empty ASR resumes the same reply without cancellation', t=>{
-  const f=authoredFixture(t);f.control.start();f.ready();
-  f.utter('noise',{transcript:''});assert.equal(f.pauses.length,1);assert.equal(f.decisions[0].kind,'rejected_noise');
-  assert.equal(f.cancels.length,0);assert.equal(f.requests.length,1);assert.equal(f.control.state.outputPaused,false);
-  f.lifecycle('played_through');assert.equal(f.requests.length,1);
-});
-test('authored failed ASR needs explicit resume while genuine caller speech cancels before the next turn', t=>{
-  const f=authoredFixture(t);f.control.start();f.ready();
-  f.utter('uncertain',{final:false});f.emit({type:'conversation.item.input_audio_transcription.failed',item_id:'uncertain'});
-  assert.equal(f.control.state.needsResume,true);assert.equal(f.control.resumeOutput(),true);assert.equal(f.resumes.length,1);
-  f.lifecycle('resumed',{decisions:f.resumes[0].decisions});assert.equal(f.control.state.needsResume,false);
-  f.utter('actual');assert.equal(f.cancels.length,1);assert.equal(f.cancels[0].reason,'accepted_turn');assert.equal(f.requests.length,1);
-  f.lifecycle('terminal');assert.equal(f.requests.length,2);assert.deepEqual(f.requests[1].userItemIds,['actual']);
+function authoredSpeech(t, options = {}) {
+  let time = 1000;
+  const f = authoredFixture(t, { now: () => time, ...options });
+  f.control.start(); f.ready();
+  const advance = ms => { time += ms; };
+  const start = id => { advance(1); f.emit({ type: 'input_audio_buffer.speech_started', item_id: id }); };
+  const pulse = () => { advance(100); f.voice(); };
+  const commit = id => {
+    f.emit({ type: 'input_audio_buffer.speech_stopped', item_id: id });
+    f.emit({ type: 'input_audio_buffer.committed', item_id: id });
+  };
+  const final = (id, transcript) => f.emit({ type: 'conversation.item.input_audio_transcription.completed', item_id: id, transcript });
+  return { ...f, advance, start, pulse, commit, final };
+}
+
+test('authored playback requires continuing local voice from this candidate before pausing, and nonempty final speech before replacing it', t => {
+  const f = authoredSpeech(t);
+  f.start('noise'); f.pulse(); assert.equal(f.pauses.length, 0);
+  f.pulse(); assert.equal(f.pauses.length, 1); f.commit('noise'); f.final('noise', '');
+  assert.equal(f.decisions[0].kind, 'rejected_noise'); assert.equal(f.control.state.outputPaused, false);
+  f.start('caller'); f.pulse(); f.pulse(); f.commit('caller');
+  assert.equal(f.cancels.length, 0); f.final('caller', 'No, I meant tomorrow.');
+  assert.equal(f.cancels[0].reason, 'accepted_turn'); assert.equal(f.requests.length, 1);
+  f.lifecycle('terminal'); assert.deepEqual(f.requests[1].userItemIds, ['caller']);
   assert(!f.control.acceptedItemIds().includes('authored1-item'));
 });
+
+test('a brief overlap, stale voice, or ASR alone cannot interrupt or generate another answer when playback finishes', t => {
+  const f = authoredSpeech(t);
+  f.start('previous'); f.pulse(); f.commit('previous'); f.final('previous', '');
+  f.advance(250); f.start('stale'); f.commit('stale'); f.final('stale', 'Stop.');
+  f.start('asr-only'); f.commit('asr-only'); f.final('asr-only', 'Hold on!');
+  f.start('brief'); f.pulse(); f.commit('brief'); f.final('brief', 'Yep.');
+  assert.equal(f.pauses.length, 0); assert.equal(f.cancels.length, 0); assert.equal(f.control.state.needsManualReply, true);
+  f.lifecycle('played_through'); assert.equal(f.requests.length, 1);
+  assert.deepEqual(f.control.acceptedItemIds(), ['authored1-item']);
+  assert(f.control.forceReply()); assert.deepEqual(f.requests[1].userItemIds, ['brief']);
+  assert.deepEqual(f.requests[1].contextItemIds, ['authored1-item']);
+});
+
+test('consecutive caller fragments can finish ASR out of order while the old output is paused', t => {
+  for (const firstFinal of ['first', 'rest']) {
+    const f = authoredSpeech(t);
+    f.start('first'); f.pulse(); f.pulse(); f.commit('first');
+    f.start('rest'); f.pulse(); f.commit('rest');
+    const fragments = { first: 'I like that song, but', rest: 'the live version.' };
+    const secondFinal = firstFinal === 'first' ? 'rest' : 'first';
+    f.final(firstFinal, fragments[firstFinal]); f.lifecycle('terminal');
+    f.final(secondFinal, fragments[secondFinal]);
+    assert.equal(f.cancels.length, 1); assert.equal(f.requests.length, 2);
+    assert.deepEqual(f.requests[1].userItemIds, ['first', 'rest']);
+    assert.deepEqual(f.requests[1].contextItemIds, []);
+  }
+});
+
+test('an unclaimed local pulse can precede a delayed start packet, only once and within the same output', t => {
+  const f = authoredSpeech(t);
+  f.pulse(); f.advance(250); f.start('wait'); f.commit('wait'); f.final('wait', 'Wait!');
+  assert.equal(f.pauses.length, 0); assert.equal(f.cancels[0].reason, 'explicit_stop');
+  f.lifecycle('terminal');
+  const g = authoredSpeech(t);
+  g.pulse(); g.advance(150); g.start('overlap'); g.commit('overlap'); g.final('overlap', 'Yep');
+  g.start('next-candidate'); g.commit('next-candidate'); g.final('next-candidate', 'Wait!');
+  assert.equal(g.cancels.length, 0, 'the same delayed pulse cannot approve another candidate');
+  g.pulse(); g.lifecycle('played_through');
+  g.start('stale-owner'); g.commit('stale-owner'); g.final('stale-owner', 'No.');
+  assert.equal(g.requests.length, 1, 'the open floor cannot claim a pulse from finished output');
+  const h = authoredSpeech(t);
+  h.pulse(); h.advance(600); h.start('expired'); h.commit('expired'); h.final('expired', 'Stop.');
+  assert.equal(h.cancels.length, 0);
+});
+
+test('local speech can precede the opening deadline and the provider start without losing its turn', t => {
+  let time = 0;
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const advance = ms => { time += ms; t.mock.timers.tick(ms); };
+  const f = authoredFixture(t, { now: () => time, graceMs: 350 });
+  f.control.start(); advance(300); f.voice(); advance(51); f.voice(); assert.equal(f.requests.length, 0);
+  advance(89); f.emit({ type: 'input_audio_buffer.speech_started', item_id: 'first' });
+  f.emit({ type: 'input_audio_buffer.committed', item_id: 'first' });
+  f.emit({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'first', transcript: 'Hi there.' });
+  assert.deepEqual(f.requests.map(request => [request.purpose, request.userItemIds]), [['reply', ['first']]]);
+});
+
+test('persistent local-only detections cannot indefinitely postpone opening', t => {
+  let time = 0;
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const advance = ms => { time += ms; t.mock.timers.tick(ms); };
+  const f = authoredFixture(t, { now: () => time, graceMs: 350 });
+  f.control.start(); advance(300); f.voice();
+  for (let i = 0; i < 4; i++) { advance(100); f.voice(); assert.equal(f.requests.length, 0); }
+  advance(100); assert.equal(f.requests[0].purpose, 'startup'); assert.equal(f.requests.length, 1);
+  assert.equal(f.pauses.length, 0);
+});
+
+test('a delayed provider start consumes a contiguous voice span exactly once, excluding isolated pulses', t => {
+  for (const continuous of [true, false]) {
+    const f = authoredSpeech(t);
+    f.advance(100); f.voice();
+    if (continuous) { f.advance(105); f.voice(); f.advance(110); }
+    else f.advance(215);
+    f.voice(); f.advance(44); f.start('earlier');
+    assert.equal(f.pauses.length, continuous ? 1 : 0);
+    f.advance(20); f.commit('earlier'); f.final('earlier', 'I meant the other one.');
+    assert.equal(f.cancels.length, continuous ? 1 : 0);
+    if (!continuous) {
+      f.start('unheard'); f.commit('unheard'); f.final('unheard', 'Wait.');
+      assert.equal(f.cancels.length, 0);
+    }
+  }
+});
+
+test('the first local witness determines which speaker held the floor when the caller spoke', t => {
+  let time = 1000;
+  const f = authoredFixture(t, { now: () => time }); f.control.start();
+  f.emit({ type: 'input_audio_buffer.speech_started', item_id: 'noise-before-play' });
+  time += 1000; f.ready(); time += 300; f.voice();
+  f.emit({ type: 'input_audio_buffer.committed', item_id: 'noise-before-play' });
+  f.emit({ type: 'conversation.item.input_audio_transcription.completed', item_id: 'noise-before-play', transcript: 'Yep.' });
+  assert.equal(f.pauses.length, 0); assert.equal(f.cancels.length, 0);
+  const g = authoredSpeech(t); g.start('caller'); g.lifecycle('played_through'); g.pulse(); g.pulse();
+  g.commit('caller'); g.final('caller', 'How was the train ride?');
+  assert.deepEqual(g.requests[1].userItemIds, ['caller']); assert.equal(g.cancels.length, 0);
+});
+
+test('a candidate recorded during the audible tail can finish after its owner naturally ends', t => {
+  for (const providerStartBeforeEnd of [true, false]) {
+    for (const [transcript, pulses, automatic, manual] of [['The train was packed.', 3, true, false], ['Yep.', 1, false, true], ['Stop.', 1, false, false]]) {
+      const f = authoredSpeech(t);
+      if (providerStartBeforeEnd) f.start('tail');
+      for (let i = 0; i < pulses; i++) f.pulse();
+      f.lifecycle('played_through');
+      if (!providerStartBeforeEnd) f.start('tail');
+      f.commit('tail'); f.final('tail', transcript);
+      assert.equal(f.cancels.length, 0); assert.equal(f.requests.length, automatic ? 2 : 1);
+      assert.equal(f.control.state.needsManualReply, manual);
+      if (automatic) assert.deepEqual(f.requests[1].userItemIds, ['tail']);
+    }
+  }
+});
+
+test('a spoken stop retires older uncertain transcripts without discarding a stopped question retry', t => {
+  const f = authoredSpeech(t);
+  f.start('noise'); f.commit('noise'); f.final('noise', 'My.');
+  f.start('stop'); f.pulse(); f.commit('stop'); f.final('stop', 'Stop.');
+  f.lifecycle('terminal'); assert.equal(f.control.forceReply(), false);
+  const g = authoredFixture(t);
+  g.utter('noise', { qualified: false }); g.utter('question'); g.control.start();
+  g.utter('stop', { transcript: 'Stop.' }); g.lifecycle('terminal');
+  assert(g.control.forceReply()); assert.deepEqual(g.requests[1].userItemIds, ['question']);
+});
+
+test('an ordinary short answer on the open floor supersedes an ambiguous overlap without approving it', t => {
+  const f = authoredSpeech(t);
+  f.start('ambiguous'); f.pulse(); f.commit('ambiguous'); f.final('ambiguous', 'My');
+  f.lifecycle('played_through'); f.start('answer'); f.pulse(); f.commit('answer'); f.final('answer', 'No.');
+  assert.deepEqual(f.requests[1].userItemIds, ['answer']); assert.equal(f.control.forceReply(), false);
+  assert(!f.control.acceptedItemIds().includes('ambiguous'));
+});
+
+test('a short explicit request for the floor stops playback without speaking again', t => {
+  for (const command of ['Wait.', 'STOP!', 'Hold on', '잠깐만.']) {
+    const f = authoredSpeech(t);
+    f.start('caller'); f.pulse(); f.commit('caller'); f.final('caller', command);
+    assert.equal(f.cancels[0].reason, 'explicit_stop'); f.lifecycle('terminal');
+    assert.equal(f.requests.length, 1); assert.equal(f.control.state.needsManualReply, false);
+    assert(f.control.acceptedItemIds().includes('caller'));
+  }
+  const f = authoredSpeech(t);
+  f.start('request'); f.pulse(); f.commit('request'); f.final('request', 'Where is the bus stop?');
+  assert.equal(f.cancels.length, 0); assert.equal(f.control.state.needsManualReply, true);
+});
+
+test('failed ASR releases the same output; device suspension still requires an explicit resume', t => {
+  const f = authoredSpeech(t);
+  f.start('failed'); f.pulse(); f.pulse(); f.commit('failed');
+  f.lifecycle('blocked'); f.emit({ type: 'conversation.item.input_audio_transcription.failed', item_id: 'failed' });
+  assert.equal(f.decisions[0].kind, 'unconfirmed_input'); assert.equal(f.control.state.needsResume, true);
+  assert(f.control.resumeOutput()); assert.deepEqual(f.resumes[0], { turnNonce: f.requests[0].turnNonce });
+  f.lifecycle('resumed'); assert.equal(f.control.state.outputPaused, false); assert.equal(f.cancels.length, 0);
+  f.lifecycle('played_through'); assert.equal(f.requests.length, 1);
+});
+
+test('a failed first transcript releases the opening when the caller has finished speaking', t => {
+  const f = authoredFixture(t);
+  f.utter('failed-first', { final: false }); f.control.start();
+  assert.equal(f.requests.length, 0);
+  f.emit({ type: 'conversation.item.input_audio_transcription.failed', item_id: 'failed-first' });
+  assert.equal(f.requests.length, 1); assert.equal(f.requests[0].purpose, 'startup');
+});
+
+test('a missing stop or final ASR cannot hold output forever or claim a subsequent response', async t => {
+  const f = authoredSpeech(t, { timeoutMs: 15 });
+  f.start('lost'); f.pulse(); f.pulse();
+  f.emit({ type: 'conversation.item.deleted', item_id: 'lost' });
+  await wait(22); assert.equal(f.decisions.length, 0, 'the watchdog respects fresh ongoing speech');
+  f.advance(500);
+  await wait(23); assert.equal(f.decisions[0].kind, 'unconfirmed_input');
+  assert.equal(f.control.state.inputBusy, false); assert.equal(f.control.state.outputPaused, false);
+  f.lifecycle('played_through'); f.start('next'); f.pulse(); f.commit('next'); f.final('next', 'Tomorrow.');
+  assert.equal(f.requests.length, 2); f.ready('second');
+  f.commit('lost'); f.final('lost', 'A delayed transcript');
+  assert.equal(f.cancels.length, 0); assert.equal(f.control.state.needsManualReply, false);
+  assert.deepEqual(f.control.contextItemIds(), ['authored1-item', 'next']);
+});
+
 test('authored estimated drain releases lifecycle without accepted speech and a late genuine marker can qualify the prior turn', t=>{
   const f=authoredFixture(t);f.control.start();f.ready();const first=f.requests[0];
   f.lifecycle('estimated_drain');assert.deepEqual(f.control.acceptedItemIds(),[]);assert.equal(f.control.blocksResponse,false);

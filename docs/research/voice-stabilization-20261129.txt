@@ -1,0 +1,152 @@
+Voice stability: purpose, causes and verification — 2026-11-29 KST
+
+The product remains a reciprocal character conversation. The companion should
+contribute a viewpoint, answer actual questions and give callers room to speak.
+Learning remains optional after the call. This change does not turn the friend
+into a technical-help script or impose a fixed sentence/word quota.
+
+Baseline: c8ff8ac7388d1a707d3fd9e784e9c9075a203406. The incident's published
+client was 22eb40a89b0d6ba702c1ca5f1e4e8225555a7306, backend version 18.
+Implementation/source evidence: artifacts/voice-stabilization-20261129/index.json.
+The deployment readback is recorded separately after publication.
+
+What the operating records established
+
+The latest real call examined ran 2026-11-28 17:43:21–17:48:15 KST. Of 22
+authored attempts, 11 were cancelled, ten had client-reported playback completion
+and one ended with the session. Every cancellation followed a newly saved user
+ASR event by 56–252 ms. Nine cancelled attempts already had complete PCM. The
+first seven attempts were cancelled in succession. Hey/Yep/My appeared in user
+ASR after matching first words in generated answers; this suggests feedback,
+but a transcript alone cannot prove microphone echo or actual heard duration.
+
+Nineteen server-ready events had median preparation time 4.168 s (3.136–5.781 s).
+Observed server failures followed cancellation/session end; they were not proof
+of a provider outage causing the earlier interruption loop. The original
+diagnostics lacked authored render timing, pause cursor and cancellation reason.
+Private operating transcripts are not included in this evidence package.
+
+Acoustic evidence and its boundary
+
+The old waveform check searched delays in 2 ms steps. Actual WASM VAD accepted
+the same eSpeak playback delayed by 79 ms as caller speech while rejecting an
+80 ms copy. Fixing this grid exposed another failure: a .25-gain copy at 79 ms
+plus a .10/.15-gain copy at 90 ms produced sustained false caller evidence.
+Both defects were reproduced independently before their corrections.
+
+The existing local analyzer now searches a smoothed .25 ms grid and verifies
+the original 16 kHz waveform at finer offsets. It can fit two delayed copies
+of the same reference with signed gains. Centered covariance, minimum energy
+and independent-component checks reject numerically unstable fits. Cached
+delays must independently pass each new window. This is a bounded matching
+test, not a replacement for the browser's acoustic echo cancellation.
+
+The existing .92 explained-correlation threshold, 60 ms window, 0–300 ms search
+range, capture processing and real WASM VAD remain. No microphone waveform is
+stored or uploaded for this diagnostic. Quiet independent speech and speech
+over playback are positive controls; noise and reflected playback are negative
+controls. All 52 in-range single-path fixtures and the two reported reflection
+cases produced zero false voice observations after the change. Fresh 32/44.1/
+48 kHz reflected examples also passed independent review. At −12 dB relative
+to playback, a very quiet caller could still fail the sustained-evidence gate.
+More complex room responses and physical handset/headset performance remain
+unverified. Out-of-range and scheduling-outlier evidence is retained.
+
+One controller owns the floor
+
+Provider VAD commits/transcribes input; it does not authorize a reply. Local
+evidence is kept as a short, contiguous, consumable witness scoped to the output
+that was active when it occurred. This handles delayed provider packets without
+reusing one old pulse for multiple input candidates. Fresh unclaimed speech
+briefly defers an opening; evidence expires rather than withholding it forever.
+
+Sustained speech during playback pauses the existing cursor. Final confirmed
+caller speech supersedes that answer. A weak brief overlap is not assigned an
+invented backchannel/echo intent: its raw transcript remains available for an
+explicit reply. Brief explicit Stop/Wait commands with local evidence yield
+the floor without generating a new answer to the command. Subsequent real
+speech supersedes old uncertain candidates. Speech during preparation and
+out-of-order ASR fragments preserve the current question's source order.
+
+Unconfirmed/failed ASR releases only its own candidate pause when speech is no
+longer continuing. It cannot release a separate physical AudioContext hold.
+Device interruption stays sticky until a valid gesture resumes the same owner;
+late worklet resume receipts cannot clear a newer hold. Completed-output tails
+accept a genuine next question without cancelling an already completed reply.
+The obsolete per-candidate manual-dismissal bridge was removed.
+
+The author still receives only saved/admitted current input and qualified
+history. Cancelled generated assistant text is not promoted to heard history.
+Raw transcripts, account/revision fences and exact completed-playback receipts
+retain their existing meaning. No new parallel floor controller, automatic
+model-based intent classifier or word blacklist was introduced.
+
+Observability uses the existing path
+
+One bounded terminal authored lifecycle summary travels through call_diagnostics.
+It contains local turn identity, monotonic request/text/full-audio/first-render
+milestones, server durations, observed source cursor, outcome and cancellation
+acknowledgement status. The last six notable transitions and the total count
+bound its size. It reports worklet activity, not physical sound or human hearing.
+Locally rejected acoustic events are not individually identified as confirmed
+echo. The server numeric logs now include matching local turn identity.
+
+The additive migration extends the existing strict validator, table and RPC.
+Old receipts remain accepted. The queue respects both the existing row and
+32 KiB byte limit, and drains its entry snapshot without chasing new arrivals.
+It retains tenant ownership, immutable ACK semantics and failure backoff.
+
+Prompt decisions and independent checks
+
+The compressed v9/v10 candidate was rejected: it lost the original public
+prefix cache and repeatedly turned a caller's selection into a purchase.
+All original results, failures and reviews remain in the artifact package.
+Final v11 restores v8's researched tastes, substantive sharing and caller-choice
+guidance. Its character paragraph distinguishes the caller's stated action or
+plan from an assumed follow-on event. The identity paragraph distinguishes
+received words from unobserved microphone/playback health. Existing fixed
+response-purpose text precedes the clock so all three trusted mode prefixes
+can be cached; private clock, scenario, history and caller data remain outside.
+
+Live probes confirmed cache reuse for opening, reply and checkpoint prefixes
+(1,301 / 1,279 / 1,275 tokens). Eight fresh independently authored turns and
+four known-case retests were reviewed by two independent agents. One reviewer
+flagged “made you laugh” after “thought it was funny”; a third classified it as
+contextual paraphrase with minor ambiguity. Both original verdicts and the
+supplemental judgment are preserved. This is automated textual evaluation,
+not evidence of human satisfaction or a guarantee of perfect grounding.
+
+GPT-6.2 Astra handled architecture and independent quality/release review;
+GPT-6.2 Sol handled implementation and runtime validation. The application's
+writer (gpt-6.1-sol) and synthesis model (gpt-realtime-2.1-mini) did not change.
+
+Latency and endpointing: measured limits
+
+An isolated real-provider comparison accepted fixed 600 ms VAD and semantic
+medium VAD with automatic response/interruption disabled. Semantic VAD joined
+some unfinished fragments, but delayed a brief Yes and a completed clause.
+The comparison used WebSocket because cloud WebRTC ICE did not connect after
+successful SDP exchanges. It does not establish a WebRTC model incompatibility.
+The existing 600 ms default remains; no unvalidated semantic default was rolled
+out to hide fragment behaviour or add several seconds of waiting.
+
+Paired single-sample real author/synthesis checks completed three cases per
+version and native Chromium rendered every verified PCM frame. Candidate full
+PCM readiness was 20.453 / 7.826 / 6.595 s versus baseline 5.283 / 7.229 / 7.253 s.
+The candidate first request had 16.814 s outside the reported stream-preparation
+duration; that outlier is retained and its cause is not inferred. These isolated
+HTTP measurements are not microphone-to-ear latency and do not support a
+general speed-improvement claim. The change prevents reproduced false-input
+replacement loops, while whole-clip authoring/verification still has a latency
+floor. It does not claim an improvement from shortening the persona.
+
+Verification and publication
+
+Type checks and 901 unit/database tests passed on the frozen production source.
+Memory, optional-learning and character-presence checks passed. Native synthetic
+integration compares the old and new pipeline: the old client paused/cancelled
+three times per rate for echoed Hey/Yep/My; the corrected pipeline completed
+the original reply at both rates with no echo-driven replacement, while real
+synthetic interruption, delayed Stop, ordered fragments and save remained valid.
+Final complete browser suite and deployment/readback results are recorded with
+the release. No real user's login or mailbox was used for the synthetic checks.

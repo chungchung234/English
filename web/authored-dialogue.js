@@ -27,6 +27,59 @@ function report(value) {
     receiptId: value.receiptId, qualifiedUserEventIds: Object.freeze([...value.qualifiedUserEventIds]) });
 }
 
+const lifecycleReasons = new Set(['accepted_turn', 'explicit_stop', 'authority_revoked', 'budget_exhausted', 'connection_changed',
+  'page_hidden', 'scope_changed', 'call_end', 'context_failed', 'invalid_audio', 'response_failed']);
+const candidateDecisions = new Set(['accepted_turn', 'rejected_noise', 'rejected_echo', 'unconfirmed_input', 'uncertain', 'asr_failed', 'dismissed_by_user']);
+const contextStates = new Set(['running', 'suspended', 'interrupted', 'closed']);
+
+function authoredTrace({ turnNonce, purpose }, now, onDiagnostic) {
+  // All offsets share this local monotonic origin. The first audio milestone
+  // is receipt of the worklet's first-render signal. The cursor is the most
+  // recent worklet snapshot and cannot establish what reached the listener.
+  const clock = () => { try { const value = now(); return Number.isFinite(value) ? value : null; } catch { return null; } };
+  const start = clock();
+  let last = 0, reported = false;
+  const at = () => {
+    const time = clock();
+    if (start === null || time === null) return last;
+    return last = Math.min(7_200_000, Math.max(last, Math.round(time - start)));
+  };
+  const value = { turn_key: turnNonce, purpose, start_basis: 'output_requested', measurement: 'authored_lifecycle', transition_count: 0, transitions: [] };
+  return {
+    mark(field) { value[field] ??= at(); },
+    audio(timings) {
+      this.mark('audio_received_ms');
+      for (const [key, field] of [['totalMs', 'server_total_ms'], ['authorMs', 'server_author_ms'], ['synthesisMs', 'server_synthesis_ms']]) {
+        const duration = timings?.[key];
+        if (Number.isFinite(duration) && duration >= 0 && duration <= 180_000) value[field] = Math.round(duration);
+      }
+    },
+    transition(kind, { decisionEpoch, decision, sourceFrame, contextState } = {}) {
+      if (value.outcome || kind === 'candidate_decision' && (!integer(decisionEpoch) || !candidateDecisions.has(decision))) return;
+      value.transition_count = Math.min(1_000_000, value.transition_count + 1);
+      value.transitions.push({ kind, at_ms: at(), ...(integer(decisionEpoch) ? { decision_epoch: decisionEpoch } : {}),
+        ...(kind === 'candidate_decision' ? { decision } : {}),
+        ...(integer(sourceFrame) && sourceFrame <= 8_388_608 ? { source_frame: sourceFrame } : {}),
+        ...(contextStates.has(contextState) ? { context_state: contextState } : {}) });
+      if (value.transitions.length > 6) value.transitions.shift();
+    },
+    end(outcome, reason, metrics) {
+      if (value.outcome) return;
+      Object.assign(value, metrics, { outcome, terminal_ms: at() });
+      if (reason) value.reason = lifecycleReasons.has(reason) ? reason : 'other';
+    },
+    report(cancelStatus = 'unconfirmed') {
+      if (!value.outcome || reported || start === null) return;
+      reported = true;
+      if (value.outcome === 'cancelled_locally') {
+        value.cancel_status = cancelStatus;
+        if (cancelStatus !== 'unconfirmed') value.cancel_ack_ms = at();
+      }
+      try { onDiagnostic(value); } catch { /* Observability cannot change playback or authority. */ }
+    },
+  };
+}
+
 // The pending immutable report joins the next turn transaction too. A slow
 // optional receipt ACK cannot make the next turn forget already played speech.
 export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxRequests = 50, now = Date.now,
@@ -162,7 +215,7 @@ export function createAuthoredPlaybackDelivery({ getScope, send, storage, maxReq
 
 export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoch, edge, streamed = false, player, playbackDelivery,
   isCurrent = () => true, savedInputs, onTranscript = () => {}, onLifecycle = () => {}, onState = () => {}, onFailure = () => {},
-  initialSpeed = .85, onSpeed = () => {}, subtle = globalThis.crypto?.subtle } = {}) {
+  initialSpeed = .85, onSpeed = () => {}, subtle = globalThis.crypto?.subtle, now = () => performance.now(), onDiagnostic = () => {} } = {}) {
   if (typeof scope !== 'string' || !UUID.test(sessionId) || !['alex', 'mia', 'juno'].includes(companionId) || !integer(callEpoch) ||
     typeof edge !== 'function' || typeof savedInputs !== 'function' || !player?.prepare || !validSpeed(initialSpeed)) throw new TypeError('Invalid authored dialogue options.');
   let authority = null, current = null, disposed = false, epoch = 0, playbackEpoch = 0, desiredSpeed = initialSpeed, appliedSpeed = initialSpeed;
@@ -172,15 +225,39 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
   const emit = (record, kind, extra = {}) => { if (live()) onLifecycle({ kind, turnNonce: record.turnNonce, ...extra }); };
   const speedState = () => ({ applied: appliedSpeed, desired: desiredSpeed, pending: desiredSpeed !== appliedSpeed });
   const publish = () => { if (live()) onState({ pending: Boolean(current && !current.lifecycleDone && !current.terminal), player: player.state, speed: speedState() }); };
+  function playbackSnapshot(record, cursor) {
+    try {
+      const state = player.state;
+      const owned = same(state?.owner, record.owner);
+      return { cursor: cursor || (owned ? state.cursor : null), contextState: owned ? state.contextState : null,
+        rate: cursor?.phaseDenominator ?? (owned ? state.sampleRate : null) };
+    } catch { return {}; }
+  }
+  function endTrace(record, outcome, reason, cursor) {
+    const sample = playbackSnapshot(record, cursor);
+    const metrics = {};
+    if (integer(record.generation)) metrics.generation = record.generation;
+    if (record.sourceRate) metrics.source_sample_rate = record.sourceRate;
+    if (integer(sample.rate) && sample.rate >= 8_000 && sample.rate <= 192_000) {
+      metrics.context_sample_rate = sample.rate;
+      if (integer(sample.cursor?.sourceFrame) && sample.cursor.sourceFrame <= 8_388_608 &&
+          integer(sample.cursor.renderedContextFrames) && sample.cursor.renderedContextFrames <= 100_000_000) {
+        metrics.source_frame = sample.cursor.sourceFrame;
+        metrics.rendered_frames = sample.cursor.renderedContextFrames;
+      }
+    }
+    record.trace.end(outcome, reason, metrics);
+  }
   function owns(owner) { return ownerValid(owner) && active(current) && same(current.owner, owner) && authority?.authorityGeneration === owner.authorityGeneration && authority?.memoryRevision === owner.expectedMemoryRevision; }
   function stopLocal(record, reason) {
     if (!record || record.terminal) return;
     record.cancelling = true; record.controller.abort();
     if (record.owner) player.cancel(record.owner, reason); else player.invalidate(reason);
   }
-  function failure(record, error) {
+  function failure(record, error, reason = 'response_failed', cursor) {
     if (!active(record) || record.cancelling) return;
     stopLocal(record, 'authority_revoked'); record.terminal = true;
+    endTrace(record, 'failed', reason, cursor); record.trace.report();
     const code=safeFailureCode(error?.code,'AUTHORED_DIALOGUE_FAILED');
     emit(record, 'failed', {code}); publish(); onFailure({ code, recoveryNeeded: true });
   }
@@ -194,8 +271,8 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
   }
   function create(request) {
     if (!live() || !authority || !UUID.test(request?.turnNonce) || !['startup', 'reply', 'hint'].includes(request.purpose) || records.has(request.turnNonce) || current && !current.lifecycleDone && !current.terminal) throw Error('Dialogue output is unavailable.');
-    const record = { turnNonce: request.turnNonce, request, epoch: ++epoch, authority: { ...authority }, controller: new AbortController(),
-      playbackEpoch: ++playbackEpoch, owner: null, generation: null, candidates: new Map(), candidateEpochs: new Map(), cancelling: false, terminal: false, lifecycleDone: false, playedThrough: false, resumptions: [], speed: desiredSpeed };
+    const record = { turnNonce: request.turnNonce, trace: authoredTrace(request, now, onDiagnostic), epoch: ++epoch, authority: { ...authority }, controller: new AbortController(),
+      playbackEpoch: ++playbackEpoch, owner: null, generation: null, candidates: new Map(), candidateEpochs: new Map(), cancelling: false, terminal: false, lifecycleDone: false, playedThrough: false, speed: desiredSpeed };
     current = record; records.set(record.turnNonce, record); publish();
     record.flight = (async () => {
       try {
@@ -220,14 +297,16 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
           if (await authoredTextSha256(result.text, subtle) !== result.textSha256) throw Error('Dialogue text digest mismatch.');
           if (!active(record)) throw new DOMException('Dialogue output was stopped.', 'AbortError');
           record.owner = Object.freeze({ ...owner }); record.generation = result.generation; record.textSha256 = result.textSha256;
+          record.trace.mark('text_ready_ms');
           authority.generation = result.generation;
           onTranscript({ ...raw }, record.owner); emit(record, 'text_ready', { turnId: owner.turnId, itemId: raw.id });
         };
-        let audio;
+        let audio, timings;
+        record.trace.mark('request_ms');
         if (streamed) {
           const result = await edge('dialogue-response', body, { signal: record.controller.signal, timeoutMs: 110000,
             readResponse: (response, signal) => readAuthoredResponse(response, { onText: acceptText, signal: signal || record.controller.signal }) });
-          audio = result.audio;
+          ({ audio, timings } = result);
         } else {
           await acceptText(await edge('dialogue-turn', body, { signal: record.controller.signal }));
           if (!active(record)) return;
@@ -235,8 +314,10 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
         }
         if (!active(record)) return;
         if (typeof audio?.pcmBase64 !== 'string' || audio.pcmBase64.length > 22369628 || !same(audio.manifest?.owner, record.owner) || audio.manifest.synthesisSpeed !== record.speed) throw Error('Dialogue audio owner was not confirmed.');
+        record.trace.audio(timings);
         const binary = atob(audio.pcmBase64), bytes = new Uint8Array(binary.length); for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        if (!await player.prepare(record.owner, record.textSha256, audio.manifest, bytes.buffer, record.controller.signal) || !active(record)) { if (active(record)) failure(record, Error('Verified dialogue audio was rejected.')); return; }
+        if (!await player.prepare(record.owner, record.textSha256, audio.manifest, bytes.buffer, record.controller.signal) || !active(record)) { if (active(record)) failure(record, Error('Verified dialogue audio was rejected.'), 'invalid_audio'); return; }
+        record.sourceRate = audio.manifest.sampleRate === 24000 ? 24000 : undefined;
         for (const decision of record.candidates.values()) player.pauseCandidate(record.owner, decision.candidateId, decision.decisionEpoch);
         if (!active(record)) return;
         appliedSpeed = record.speed; onSpeed(speedState()); player.play(record.owner); publish();
@@ -246,15 +327,20 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
   async function cancel(request) {
     const record = current;
     if (!record || record.turnNonce !== request?.turnNonce || record.terminal || record.lifecycleDone) return false;
+    const reason = request.reason || 'explicit_stop';
+    if (reason === 'accepted_turn') record.trace.transition('candidate_decision', { decision: reason, decisionEpoch: request.decisionEpoch,
+      sourceFrame: playbackSnapshot(record).cursor?.sourceFrame });
     stopLocal(record, request.reason === 'accepted_turn' ? 'accepted_new_turn' : 'explicit_stop');
+    endTrace(record, 'cancelled_locally', reason);
     try {
       const result = await edge('dialogue-cancel', { protocol, sessionId, callEpoch, authorityGeneration: record.authority.authorityGeneration,
         turnNonce: record.turnNonce, ...(record.generation === null ? {} : { generation: record.generation }), reason: request.reason || 'explicit_stop' });
       if (!live() || current !== record || record.epoch !== epoch) return false;
       if (result?.protocol !== protocol || result.cancelled !== true || result.sessionId !== sessionId || result.callEpoch !== callEpoch || result.authorityGeneration !== record.authority.authorityGeneration || result.turnNonce !== record.turnNonce || !['cancelled', 'already_cancelled', 'stale'].includes(result.status)) throw Error('Dialogue cancellation was not confirmed.');
+      record.trace.report(result.status);
       if (integer(result.generation) && authority?.authorityGeneration === record.authority.authorityGeneration) authority.generation = Math.max(authority.generation, result.generation);
       record.terminal = true; emit(record, 'terminal'); publish(); return true;
-    } catch (error) { if (live() && current === record) { const code=safeFailureCode(error?.code,'DIALOGUE_CANCEL_UNCONFIRMED');emit(record, 'failed', {code});onFailure({code,recoveryNeeded:true}); } return false; }
+    } catch (error) { if (live() && current === record) { record.trace.report();const code=safeFailureCode(error?.code,'DIALOGUE_CANCEL_UNCONFIRMED');emit(record, 'failed', {code});onFailure({code,recoveryNeeded:true}); } return false; }
   }
   return {
     kind: protocol, create, cancel, owns,
@@ -270,28 +356,22 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
       const record = current; if (!active(record) || record.turnNonce !== decision.turnNonce || record.lifecycleDone || typeof decision.candidateId !== 'string' || !decision.candidateId || !integer(decision.decisionEpoch) || (record.candidateEpochs.get(decision.candidateId) ?? -1) >= decision.decisionEpoch) return false;
       record.candidateEpochs.set(decision.candidateId, decision.decisionEpoch);
       record.candidates.set(decision.candidateId, { candidateId: decision.candidateId, decisionEpoch: decision.decisionEpoch, kind: 'pending' });
+      record.trace.transition('pause_requested', { decisionEpoch: decision.decisionEpoch, sourceFrame: playbackSnapshot(record).cursor?.sourceFrame });
       if (record.owner) player.pauseCandidate(record.owner, decision.candidateId, decision.decisionEpoch); publish(); return true;
     },
     resolveCandidate(decision) {
       const record = current, candidate = record?.candidates.get(decision.candidateId);
       if (!active(record) || record.turnNonce !== decision.turnNonce || candidate?.decisionEpoch !== decision.decisionEpoch) return false;
       candidate.kind = decision.kind;
+      record.trace.transition('candidate_decision', { decisionEpoch: decision.decisionEpoch, decision: decision.kind, sourceFrame: playbackSnapshot(record).cursor?.sourceFrame });
       if (record.owner) player.resolveCandidate(record.owner, decision);
-      if (['rejected_noise', 'rejected_echo'].includes(decision.kind)) record.candidates.delete(decision.candidateId);
+      if (['rejected_noise', 'rejected_echo', 'unconfirmed_input'].includes(decision.kind)) record.candidates.delete(decision.candidateId);
       publish(); return true;
     },
-    async resume(request) {
-      const record = current; if (!active(record) || record.turnNonce !== request.turnNonce || !record.owner) return false;
-      record.resumptions = request.decisions || [];
-      // The first call enters resumeFromGesture synchronously inside the click.
-      const decisions = record.resumptions;
-      if (!decisions.length) return player.resumeFromGesture(record.owner);
-      for (const decision of decisions) {
-        if (!active(record) || record.candidates.get(decision.candidateId)?.decisionEpoch !== decision.decisionEpoch) return false;
-        await player.resumeFromGesture(record.owner, decision);
-        if (!active(record)) return false;
-      }
-      publish(); return decisions.every(decision=>!record.candidates.has(decision.candidateId));
+    resume(request) {
+      const record = current;
+      if (!active(record) || record.turnNonce !== request.turnNonce || !record.owner || record.candidates.size) return false;
+      return player.resumeFromGesture(record.owner);
     },
     requestSpeed(value) { if (!live() || !validSpeed(value)) return false; desiredSpeed = value; onSpeed(speedState()); publish(); return true; },
     playerEvent(event) {
@@ -299,23 +379,28 @@ export function createAuthoredDialogue({ scope, sessionId, companionId, callEpoc
       if (!record || !same(event?.owner, record.owner) || !live() || record.terminal || record.cancelling ||
         authority?.authorityGeneration !== record.owner.authorityGeneration || authority?.memoryRevision !== record.owner.expectedMemoryRevision ||
         current !== record && event.kind !== 'played_through') return;
-      if (event.kind === 'candidate_dismissed_by_user' && record.candidates.get(event.candidateId)?.decisionEpoch === event.decisionEpoch) {
-        record.candidates.delete(event.candidateId);
-        emit(record, 'candidate_dismissed', {candidateId:event.candidateId,decisionEpoch:event.decisionEpoch});
+      if (['pause_applied', 'resume_applied', 'context_interrupted', 'blocked'].includes(event.kind)) {
+        const sample = playbackSnapshot(record, event.cursor);
+        record.trace.transition(event.kind === 'blocked' ? 'context_blocked' : event.kind, { decisionEpoch: event.decisionEpoch,
+          sourceFrame: sample.cursor?.sourceFrame, contextState: sample.contextState });
       }
-      else if (event.kind === 'started') emit(record, 'started');
-      else if (event.kind === 'resume_applied') { emit(record, 'resumed', { decisions: record.resumptions }); record.resumptions = []; }
+      if (event.kind === 'started') { record.trace.mark('first_audio_ms'); emit(record, 'started'); }
+      else if (event.kind === 'resume_applied') emit(record, 'resumed');
       else if (['blocked', 'context_interrupted', 'continuity_uncertain'].includes(event.kind)) emit(record, event.kind === 'blocked' ? 'blocked' : 'uncertain');
       else if (event.kind === 'played_through' && event.evidence === 'client_reported_playback_completed' && !record.playedThrough) {
         const value = { protocol, owner: record.owner, generation: record.generation, receiptId: record.owner.assistantEventId, qualifiedUserEventIds: record.qualifiedUserEventIds };
         void playbackDelivery?.queue(value)?.catch?.(() => {}); record.lifecycleDone = true; record.playedThrough = true;
+        endTrace(record, 'played_through', undefined, event.cursor); record.trace.report();
         emit(record, 'played_through'); void playbackDelivery?.flush();
-      } else if (event.kind === 'estimated_drain' && !record.lifecycleDone) { record.lifecycleDone = true; emit(record, 'estimated_drain'); }
-      else if (event.kind === 'terminal') { failure(record, Object.assign(Error('Dialogue playback stopped.'), { code: 'DIALOGUE_PLAYBACK_STOPPED' })); }
+      } else if (event.kind === 'estimated_drain' && !record.lifecycleDone) {
+        record.lifecycleDone = true; endTrace(record, 'estimated_drain', undefined, event.cursor); record.trace.report(); emit(record, 'estimated_drain');
+      }
+      else if (event.kind === 'terminal') { failure(record, Object.assign(Error('Dialogue playback stopped.'), { code: 'DIALOGUE_PLAYBACK_STOPPED' }), event.reason || 'response_failed', event.cursor); }
       publish();
     },
     invalidate(reason = 'scope_changed') {
       const record = current; stopLocal(record, reason); player.invalidate(reason);
+      if (record) { endTrace(record, 'invalidated', reason); record.trace.report(); }
       for (const value of records.values()) value.terminal = true;
       records.clear(); authority = null; ++epoch; publish();
     },

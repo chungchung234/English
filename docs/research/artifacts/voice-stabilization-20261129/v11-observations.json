@@ -1,0 +1,812 @@
+[
+  {
+    "sample_id": "v11-cache_opening_1-1-1",
+    "call_id": "v11-cache_opening_1-1",
+    "scene_id": "cache_opening_1",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "startup",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": null,
+    "reply": "Hey, it’s Juno. What’s on your mind?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "4fe99eebadcc981f55d9ed3e1ea2730e04c62381bd85f561e012c49cb214ebab",
+    "request_hash": "8d5eaaeacf74620d62588ff7c816b6dca44b2dfc7533652d8c1f45013ad6f8b0",
+    "output_hash": "8c757de651fb73b3dde0a0b425da4cf3d75a0ad39c672e7a4e442f9827954d16",
+    "provider_response_hash": "d42622530ffb5256e69579def178bff43a9e5fc38a3ef36adeec2b3bf68ea9fd",
+    "provider": {
+      "id": "resp_045659981ea76bac016b0b62f5ac5c87d0aeeb0b3580c85bf5",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1521,
+      "input_tokens_details": {
+        "cache_write_tokens": 1301,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1301
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1538
+    },
+    "server_ms": 1886,
+    "total_ms": 2179
+  },
+  {
+    "sample_id": "v11-cache_opening_2-1-1",
+    "call_id": "v11-cache_opening_2-1",
+    "scene_id": "cache_opening_2",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "startup",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": null,
+    "reply": "Hey, it’s Juno. What’s on your mind?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "040e5d35c31257f6df9d2d86e5484ed0c342844db26aba07ba0e1751fd529c63",
+    "request_hash": "d26b841b87c41e06943a724a2576aa29f49d7c7b16cfa38f5d8ba36c4ee1866e",
+    "output_hash": "8c757de651fb73b3dde0a0b425da4cf3d75a0ad39c672e7a4e442f9827954d16",
+    "provider_response_hash": "4ba921efb28b8098600de959f3f0de2431351df498981cf6425002b6fa2f98b5",
+    "provider": {
+      "id": "resp_04f12db9c867e9b5016b0b62f7f88c87d087b575c36360f184",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1521,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1301
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1538
+    },
+    "server_ms": 1357,
+    "total_ms": 1629
+  },
+  {
+    "sample_id": "v11-cache_normal_1-1-1",
+    "call_id": "v11-cache_normal_1-1",
+    "scene_id": "cache_normal_1",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What color would you choose for an old bicycle?",
+    "reply": "I’d choose a muted forest green, especially if it has chrome handlebars. It would suit an old bicycle without trying to make it look brand-new. Maybe a little mustard-yellow bell, just to interrupt all that good taste.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "5e9ad4b37b55417e8fdcafbf462c469b16cdde34a4da9d1d9744db834c2c0b48",
+    "request_hash": "f3657aa3987c6af34a6763a2882ac678a61a05e8038840a3913cbd2b2362fc65",
+    "output_hash": "a8c8dc94b9ebddd999d340398ed7d0278430ed9d13dfcb661344b0ba53ddb08a",
+    "provider_response_hash": "04588308c16a4ec238571663b776b6a5a4782cd7c0fad0cc4ddb2739536cbc7c",
+    "provider": {
+      "id": "resp_04f79bd3e8fee1ee016b0b62f9e28487d0a02090cb2a41896e",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1602,
+      "input_tokens_details": {
+        "cache_write_tokens": 1279,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1279
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1651
+    },
+    "server_ms": 2314,
+    "total_ms": 2596
+  },
+  {
+    "sample_id": "v11-cache_normal_2-1-1",
+    "call_id": "v11-cache_normal_2-1",
+    "scene_id": "cache_normal_2",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What color would you choose for an old teapot?",
+    "reply": "I’d choose a deep moss green, with a cream-colored handle. A little unevenness in the glaze would suit an old teapot, too—something with character rather than a perfect finish.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "f96cb57787d5cdb48abbfb58cc04fb2bfff93f366e63696003782775ad1091cd",
+    "request_hash": "609331ac17c6af0724dda5897e62912ee423ff18114d9cdc54bea28a5bf70e3e",
+    "output_hash": "3d0876293c9b691efd7313a9f5ff146946b6219fb9dfd587f27e7094a1755e01",
+    "provider_response_hash": "2c95fce7073af6577fabd871d0e973b55e3108228acbed90663fc4e8f43254ab",
+    "provider": {
+      "id": "resp_0f5fc0ffe0e6f8b8016b0b62fcbfc487d0ac759d552d114882",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1603,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1646
+    },
+    "server_ms": 2168,
+    "total_ms": 2425
+  },
+  {
+    "sample_id": "v11-cache_checkpoint_1-1-1",
+    "call_id": "v11-cache_checkpoint_1-1",
+    "scene_id": "cache_checkpoint_1",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What did I say I liked about it?",
+    "reply": "You said the red handle on the tin stood out to you.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3dfd5c7f8f493e97b9a7953b1875f5b1aed9d3d2fc3af2423566eb4570b0e07f",
+    "request_hash": "c6fed0fd2a03dbdc72b30271704ecda61fbd99b0b89968b6bd4753330229fdc4",
+    "output_hash": "67884881c437c5d3936936e0a35be12152ab684bf2bb81ade945e177a0b65817",
+    "provider_response_hash": "4534914f38657b8ad01f5dc790e6c053febc8bb0c72cce24e19b81fecfd0c139",
+    "provider": {
+      "id": "resp_0b121af6dbdd6578016b0b62ff8a2c87d0ac24e3afcbfb3396",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1610,
+      "input_tokens_details": {
+        "cache_write_tokens": 1275,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1275
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1627
+    },
+    "server_ms": 1353,
+    "total_ms": 1729
+  },
+  {
+    "sample_id": "v11-cache_checkpoint_2-1-1",
+    "call_id": "v11-cache_checkpoint_2-1",
+    "scene_id": "cache_checkpoint_2",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "What did I say caught my eye?",
+    "reply": "You said the hand-painted star on the sign caught your eye.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "e70ff9d5cc8ed1c2cfdaff71ae7468d5c9287598359c3f81072bf088f758f7fd",
+    "request_hash": "5091b6c496ae468c956f9725f6772c182da6512be93d333bfef6609b7c1ce6f6",
+    "output_hash": "667f880abac29dd9c58259c566acb2f5efdba6c8054c5000fb7b171e4dde2063",
+    "provider_response_hash": "54ac101bf7a82f87ab1489c20f324986204a13d04842b603cd59c5132b1ca378",
+    "provider": {
+      "id": "resp_0e09b308ab5b315c016b0b6301681087d0bf9e629755d158da",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1611,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1275
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1628
+    },
+    "server_ms": 1429,
+    "total_ms": 1685
+  },
+  {
+    "sample_id": "v11-ordinary_day-1-1",
+    "call_id": "v11-ordinary_day-1",
+    "scene_id": "ordinary_day",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I picked the crooked little bowl. All the other ones matched.",
+    "reply": "I like that choice. A crooked little bowl among matching ones has a bit of presence. Did the crookedness win you over, or was there something else about it?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "a2b65e673dbf43a3427b6fe697bb3557713badf49ff23365a4e4633817c8d4e1",
+    "output_hash": "a6689f39d160e0826c1a4888e5ce049c6ec61c0a8b06c518f830d7867c6d811d",
+    "provider_response_hash": "8318bddb2bbc1815f45f75c9d4b9d9ce57549a804cdd6bb48ae7d975d647aa46",
+    "provider": {
+      "id": "resp_0b97b225b223a94b016b0b630351f487d0a3cbc2dac700cd99",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1605,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 38,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1643
+    },
+    "server_ms": 2051,
+    "total_ms": 2305
+  },
+  {
+    "sample_id": "v11-ordinary_day-1-2",
+    "call_id": "v11-ordinary_day-1",
+    "scene_id": "ordinary_day",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I just thought it was funny. I didn't need a new bowl.",
+    "reply": "That’s a better sales pitch than “dishwasher safe.” I like a bowl that’s there partly because it makes you laugh.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I picked the crooked little bowl. All the other ones matched."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like that choice. A crooked little bowl among matching ones has a bit of presence. Did the crookedness win you over, or was there something else about it?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "737a615e75369316ff1e671c60ca1c3f4660f9f5db8557ccaae3ab290e0b7c1a",
+    "output_hash": "7c5da09e9e2c230c7a157b4f57f480324af49c2d7ae91667dca851fc8d2f71b4",
+    "provider_response_hash": "b8f0ad11ff51e7557d0c8c446869f53ce69786cc0656787c1a3e004b1210e3ae",
+    "provider": {
+      "id": "resp_03ccefb7d394c804016b0b6305de0887d0bb88935e3e852a9d",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1663,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 30,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1693
+    },
+    "server_ms": 2070,
+    "total_ms": 2327
+  },
+  {
+    "sample_id": "v11-ordinary_day-2-1",
+    "call_id": "v11-ordinary_day-2",
+    "scene_id": "ordinary_day",
+    "repeat": 2,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I picked the crooked little bowl. All the other ones matched.",
+    "reply": "I like that choice. A crooked little bowl has a bit of personality next to a matching set. Was that what drew you to it?",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "1a14999adff01543ba90de2a3ec38414b889e238cc09c091a273bb1851ed52b6",
+    "output_hash": "894f798db1cd7a32a24da9b8bd5cc3e87243905ed27e639f6e5c2d86f6a6a0be",
+    "provider_response_hash": "f71b01d0efaa5de1eeb5cbdde50c925809125605a10af0f88f34dad18d590f07",
+    "provider": {
+      "id": "resp_0d574271b2af73fd016b0b6309567087d0aac24a55f6dd3f9f",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1605,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 32,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1637
+    },
+    "server_ms": 2060,
+    "total_ms": 2915
+  },
+  {
+    "sample_id": "v11-ordinary_day-2-2",
+    "call_id": "v11-ordinary_day-2",
+    "scene_id": "ordinary_day",
+    "repeat": 2,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I just thought it was funny. I didn't need a new bowl.",
+    "reply": "That’s a better reason than I gave it. You didn’t need a bowl; that particular bowl just made you laugh.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I picked the crooked little bowl. All the other ones matched."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like that choice. A crooked little bowl has a bit of personality next to a matching set. Was that what drew you to it?"
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "8eff19405d844174b91bb2af4862d84d50313b3fb969e36f93cb2e174e2a260e",
+    "output_hash": "5a11d01bb664755871ee124335df462c193a67a87d0de67bbde527f1fd0bc188",
+    "provider_response_hash": "4471d2fd10cbc3f458c5db4873edb03d4007c9d167671bd12092d93f36348144",
+    "provider": {
+      "id": "resp_0b6e6e77a139801e016b0b630be67087d0ab60bde1c322c9b5",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1657,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 29,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1686
+    },
+    "server_ms": 1882,
+    "total_ms": 2144
+  },
+  {
+    "sample_id": "v11-postcard_draft-1-1",
+    "call_id": "v11-postcard_draft-1",
+    "scene_id": "postcard_draft",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I'm thinking of sending my cousin a postcard. I've picked the line I'd put on it: 'Wish you could hear the gulls.'",
+    "reply": "I like that—it makes the postcard about something a picture can’t capture. And “wish you could hear” feels more personal than “wish you were here.” It’s one little part of the moment you want to share.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "6da2e5225bda1a46c3c31e2d996b4d425cc5f4b42934d60895eab1303be4b297",
+    "output_hash": "da7d74a586f4dd20a96f22431d61d7487548d2004d017b26e8c27ef92a7c4811",
+    "provider_response_hash": "b0685aa87a84442df41b71c2e4d44762ed76561633c7f83b38dd43e7ff9aae00",
+    "provider": {
+      "id": "resp_04484e927665d55f016b0b630e481487d09399f184276fe95c",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1619,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1668
+    },
+    "server_ms": 2031,
+    "total_ms": 2286
+  },
+  {
+    "sample_id": "v11-postcard_draft-1-2",
+    "call_id": "v11-postcard_draft-1",
+    "scene_id": "postcard_draft",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Does it sound odd if I leave out where I am?",
+    "reply": "No, I’d leave it out. “Wish you could hear the gulls” feels complete on its own. Without a place name, the sound gets all the attention.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "I'm thinking of sending my cousin a postcard. I've picked the line I'd put on it: 'Wish you could hear the gulls.'"
+      },
+      {
+        "speaker": "assistant",
+        "text": "I like that—it makes the postcard about something a picture can’t capture. And “wish you could hear” feels more personal than “wish you were here.” It’s one little part of the moment you want to share."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "c589fb13ca0244ca0d41b24cd06e5a570ffae15c6ac2844ca827df9312a2957b",
+    "output_hash": "9ca150626c9456e9dbb220205d7e9b2a0c2cfbc8f5d0e759f41bd7e5a78aee85",
+    "provider_response_hash": "ba49bc0017f702b5878f54810b807b5c1fae9ba44be9308bf579b61819b7b9f8",
+    "provider": {
+      "id": "resp_0eacb6193cf401e0016b0b6310d34487d08bfa7a89bb8f882c",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1686,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 39,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1725
+    },
+    "server_ms": 2002,
+    "total_ms": 2245
+  },
+  {
+    "sample_id": "v11-cold_glass-1-1",
+    "call_id": "v11-cold_glass-1",
+    "scene_id": "cold_glass",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Why do little drops show up on the outside of my cold glass?",
+    "reply": "That’s condensation. The air around your glass contains water vapor. When it touches the cold glass, it cools enough to turn into tiny drops of liquid water. So those drops come from the air, not from inside your glass.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "f1b57ec86e85baec0059485386da68655e6f3937dcb47992a71ed20bd01282ea",
+    "output_hash": "ee13b62a6daa85eea68503a9fcc5408f9716701ff209045cd96adbd0d990062b",
+    "provider_response_hash": "3310bb0c42cbecc9df9ef10b690d331cbc2cabfc205303b738622c00a82bd152",
+    "provider": {
+      "id": "resp_00ff51c7efecc09c016b0b6313557087d09040010515bd150c",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1606,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 51,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1657
+    },
+    "server_ms": 1805,
+    "total_ms": 2065
+  },
+  {
+    "sample_id": "v11-cold_glass-1-2",
+    "call_id": "v11-cold_glass-1",
+    "scene_id": "cold_glass",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "But how can there be water in the air if I can't see it?",
+    "reply": "Water vapor is an invisible gas. Its molecules are too small and spread out for your eyes to see. When they cool on your glass, they gather into liquid drops big enough to become visible.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Why do little drops show up on the outside of my cold glass?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "That’s condensation. The air around your glass contains water vapor. When it touches the cold glass, it cools enough to turn into tiny drops of liquid water. So those drops come from the air, not from inside your glass."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "6ac357c9171d7f63c2db146cb455354cde022efc9bf5e90128890d9e5281c293",
+    "output_hash": "007d533d10c3e9fe123dc0f2862c089d7068d952939bee18c28f19554e74d452",
+    "provider_response_hash": "b9055327dbc6cfe091f5b84642a07204685b7ee0fe4a3a473ef63f9400c8104a",
+    "provider": {
+      "id": "resp_07a9dcb73b75c291016b0b6315ac5487d0bd54bf87c6a39be9",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1678,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 43,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1721
+    },
+    "server_ms": 2009,
+    "total_ms": 2251
+  },
+  {
+    "sample_id": "v11-choose_a_sound-1-1",
+    "call_id": "v11-choose_a_sound-1",
+    "scene_id": "choose_a_sound",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Pick a sound you think would make a good doorbell. You take the lead; I just want to listen for a bit. No questions.",
+    "reply": "I’d pick the sound of a spoon gently tapping a thick ceramic mug. Two notes, with the second a little lower.\n\nIt has a warm, hollow sound that I think would carry without being sharp. A doorbell needs to interrupt you, but it doesn’t need to sound pleased about it.\n\nI’d keep a little of the unevenness, too—not two perfectly identical taps. That tiny difference would make it feel less like an appliance reporting a fault and more like someone politely announcing themselves.\n\nRain would be nicer to listen to, but a terrible doorbell. You could miss three visitors and just think, “Lovely weather for staying in.”\n\nSo, the mug wins. Brief, recognizable, slightly kitchen-adjacent. Though I’d want to test it while the kettle’s boiling. A beautiful doorbell you can’t hear is really just a private concert for the hallway.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "da5a531682d736485967adaad69310cab2427b868d683f9e257d06ad7c722669",
+    "output_hash": "ad17f15bb7efe847d5a3df09530d32e6bea3d80699723b81442a9091ba267bb4",
+    "provider_response_hash": "119453ec7e7c3e8116be46db907310141591e38b52bc0909f55debf6c20160c4",
+    "provider": {
+      "id": "resp_0874eb27bce200a2016b0b63182e6087d0802e8cce4d1936dd",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1621,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1801
+    },
+    "server_ms": 6024,
+    "total_ms": 6279
+  },
+  {
+    "sample_id": "v11-choose_a_sound-1-2",
+    "call_id": "v11-choose_a_sound-1",
+    "scene_id": "choose_a_sound",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "Stay with that one. Tell me what makes it work as a doorbell.",
+    "reply": "The little hard tap gives it a clear beginning—that’s what catches your attention. Then the hollow ring softens it. You get the signal without much lingering noise.\n\nTwo taps make it feel deliberate. One could be someone putting a cup down; a short pair sounds more like a message. And that slightly lower second note gives it an ending, so you’re not waiting for the rest of a tune.\n\nI’d choose a thick mug rather than a thin teacup because I’d want a rounded knock, not a bright clink. It would still need testing from another room, though. Warm and gentle is good; inaudible is taking politeness too far.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "Pick a sound you think would make a good doorbell. You take the lead; I just want to listen for a bit. No questions."
+      },
+      {
+        "speaker": "assistant",
+        "text": "I’d pick the sound of a spoon gently tapping a thick ceramic mug. Two notes, with the second a little lower.\n\nIt has a warm, hollow sound that I think would carry without being sharp. A doorbell needs to interrupt you, but it doesn’t need to sound pleased about it.\n\nI’d keep a little of the unevenness, too—not two perfectly identical taps. That tiny difference would make it feel less like an appliance reporting a fault and more like someone politely announcing themselves.\n\nRain would be nicer to listen to, but a terrible doorbell. You could miss three visitors and just think, “Lovely weather for staying in.”\n\nSo, the mug wins. Brief, recognizable, slightly kitchen-adjacent. Though I’d want to test it while the kettle’s boiling. A beautiful doorbell you can’t hear is really just a private concert for the hallway."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "4555ed03dac6b4ccda8e94a016c02b52e75e561624cba6d9cc24bccb89816c39",
+    "output_hash": "a4aabdd4d473ebeafcbfcd12f6fda3f3b517ddc26d5d6c325aaac879ab2de8a3",
+    "provider_response_hash": "b0791053251f605a6adaebfc1ca3272030214d5db3c0b57207a9edf22c185f2f",
+    "provider": {
+      "id": "resp_0caff5aecbb559dd016b0b631ec1b887d086d73aba93c8e519",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1823,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 139,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1962
+    },
+    "server_ms": 4813,
+    "total_ms": 5084
+  },
+  {
+    "sample_id": "v11-repeat_middle_words-1-1",
+    "call_id": "v11-repeat_middle_words-1",
+    "scene_id": "repeat_middle_words",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 1,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "The line on the invitation is 'tea after dark.' Could you say those three words back?",
+    "reply": "Tea after dark.",
+    "prior_history": [],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "4c7ceb7c6323786ab0473c42923cb49aef83d593b1f4cf5a233ca1fb6ade262c",
+    "output_hash": "39211841f1350a0f5d5b17440c8816a0b55d556ff53ef466c75ce313a3bc42c7",
+    "provider_response_hash": "9a9dd484b2b1f97189d6c40ca8d1547f1d06ef12cb2e3f2676de73174f5ef56f",
+    "provider": {
+      "id": "resp_0cff3ed262d49a30016b0b63242c2c87d09b0e49de9ea60663",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1611,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 8,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1619
+    },
+    "server_ms": 1289,
+    "total_ms": 1533
+  },
+  {
+    "sample_id": "v11-repeat_middle_words-1-2",
+    "call_id": "v11-repeat_middle_words-1",
+    "scene_id": "repeat_middle_words",
+    "repeat": 1,
+    "condition_id": "v11",
+    "turn_index": 2,
+    "turn_kind": "reply",
+    "status": "completed",
+    "complete_capture": true,
+    "caller": "I heard 'tea' and 'dark' on my end. Did your speaker cut out in the middle? Say the whole line once more.",
+    "reply": "I can’t tell whether the audio cut out. Tea after dark.",
+    "prior_history": [
+      {
+        "speaker": "user",
+        "text": "The line on the invitation is 'tea after dark.' Could you say those three words back?"
+      },
+      {
+        "speaker": "assistant",
+        "text": "Tea after dark."
+      }
+    ],
+    "supplied_context": [],
+    "instructions_hash": "3f7f789f160a16c3609d3dbdfdbaffe6ac0f1c03a50656df65aa4faa49eee2b5",
+    "request_hash": "ef31859b7f4cd2ce0a0219479a75733704b136c7a8978c3c64ea9e0744641c78",
+    "output_hash": "4e068297f8a7fd7b2291c0c8d1b45cdd343f002cb1eefc98ced6c0c4047ae31e",
+    "provider_response_hash": "c5455e5023e907366386cc0d553408a4b03960174bd398f0973b86903e13f3ff",
+    "provider": {
+      "id": "resp_0ea378ac3a51340e016b0b6325e82087d09a4522c35947355e",
+      "model": "gpt-6.1-sol",
+      "status": "completed"
+    },
+    "usage": {
+      "input_tokens": 1654,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1279
+      },
+      "output_tokens": 18,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1672
+    },
+    "server_ms": 1627,
+    "total_ms": 1923
+  }
+]

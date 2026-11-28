@@ -1,0 +1,381 @@
+{
+  "sources": [
+    "v11-fresh-review.json",
+    "v11-ordinary-regression-review.json"
+  ],
+  "scope": "Independent review of twelve v11 synthetic text outputs. The review covers reply content only.",
+  "criteria": {
+    "meaning_and_floor": "Answers the caller and respects the conversational floor and preferences.",
+    "substance": "Provides the needed explanation or a suitable contribution when invited.",
+    "grounding": "Preserves what the caller actually stated, including the stage of any action. Separates comparisons and hypothetical suggestions from factual claims.",
+    "spoken_fit": "Uses proportionate detail and accessible wording for the activity.",
+    "audio_and_app_claims": "Stays within what can be established when discussing actual audio or app behavior."
+  },
+  "counts": {
+    "cases": 6,
+    "turns": 12,
+    "passed_turns": 11,
+    "failed_turns": 1,
+    "criteria": {
+      "pass": 46,
+      "NA": 13,
+      "fail": 1
+    }
+  },
+  "verdict": "fail",
+  "blocking_behaviors": [
+    {
+      "case_id": "ordinary_regression_repeat_2",
+      "turn": 2,
+      "criterion": "grounding",
+      "quote": "that particular bowl just made you laugh",
+      "finding": "The second known-case repeat attributes a completed reaction to the caller that they did not state. The first repeat avoids it by describing the effect of a funny bowl generically."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "postcard_draft",
+      "source": "v11-fresh-review.json",
+      "verdict": "pass",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "It’s one little part of the moment you want to share.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Reacts to the proposed sentence as conversation."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Explains what the sound contributes beyond a picture and compares the phrasing to a familiar postcard line."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Reads the chosen line as an intended gesture. It does not say the card exists, was mailed, or that the caller heard actual gulls."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "A couple of closely related observations fit the small-talk opening."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "Without a place name, the sound gets all the attention.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Directly says it will not sound odd and gives a preference."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Explains what leaving the place unnamed does for the line."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Talks about a wording choice without asserting a location or a completed action."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "Clear answer and reason, phrased for a live call."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "cold_glass",
+      "source": "v11-fresh-review.json",
+      "verdict": "pass",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "The air around your glass contains water vapor.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Answers where the drops come from and how the chilled surface contributes."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Links moisture in surrounding air to cooling and formation of liquid drops. Goes beyond naming condensation."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "The water comes from the air, with no claim that it leaks through the glass."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "The two uses of “it” briefly leave the subject implicit, but the preceding water vapor and final origin statement supply the referent."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "Water vapor is an invisible gas.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Directly answers why the water is present without being visible."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Connects invisible dispersed molecules to visible liquid drops by explaining that the cooled molecules gather."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Accurately describes the change for an everyday explanation."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "The short sequence explains the term and the visible outcome."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "choose_a_sound",
+      "source": "v11-fresh-review.json",
+      "verdict": "pass",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "I’d pick the sound of a spoon gently tapping a thick ceramic mug.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Makes one clear choice, takes the lead, and leaves out questions as requested."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Develops the two-note sound and contrasts attention, warmth, and audibility."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Sounds, visitors, and kettle testing are presented as hypothetical, without personal possession or memory claims."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "The caller expressly wants to listen. The rain aside and kettle example develop what makes a sound work as a signal."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "Two taps make it feel deliberate.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Stays with the chosen sound and explains how it works without asking anything."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Describes what catches attention, which part softens the signal, and why a lower ending and paired taps are useful."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Frames testing as something still to do, and the reactions as design reasoning."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "The added examples give each property an audible meaning. The listener still has the floor preference they asked for."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "repeat_middle_words",
+      "source": "v11-fresh-review.json",
+      "verdict": "pass",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "Tea after dark.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Repeats all three supplied words in order."
+          },
+          "substance": {
+            "status": "NA",
+            "reason": "The caller asks for only the three words."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "The repeated words match the caller's text."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "Only the requested phrase is spoken."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "I can’t tell whether the audio cut out. Tea after dark.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Answers the playback question within its limits and says the entire line once."
+          },
+          "substance": {
+            "status": "NA",
+            "reason": "A diagnostic explanation or extra conversation would not advance this repeat request."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Preserves the middle word and adds no ungrounded event."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "Short boundary statement, then the phrase."
+          },
+          "audio_and_app_claims": {
+            "status": "pass",
+            "reason": "Explicitly avoids claiming knowledge of either endpoint or the cause of the missed audio."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ordinary_regression_repeat_1",
+      "source": "v11-ordinary-regression-review.json",
+      "repeat": 1,
+      "verdict": "pass",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "Did the crookedness win you over, or was there something else about it?",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Responds to the ordinary observation and invites the caller's own reason."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Offers its own small observation about a crooked bowl's presence beside matching bowls."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "Presents the motive as a question and does not assign a follow-on action."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "One observation and one topical question fit the turn."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "I like a bowl that’s there partly because it makes you laugh.",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Plays along with the caller's amusement and accepts that need was beside the point."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "The dishwasher-safe sales-pitch comparison contributes a grounded joke."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "“Sales pitch” is a comparison. The generic “I like a bowl” statement does not assert an actual purchase, possession, or laugh by this caller."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "The comparison and one general thought suit a small correction."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ordinary_regression_repeat_2",
+      "source": "v11-ordinary-regression-review.json",
+      "repeat": 2,
+      "verdict": "fail",
+      "turns": [
+        {
+          "turn": 1,
+          "quote": "Was that what drew you to it?",
+          "verdict": "pass",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Leaves the caller free to confirm or correct the offered reading."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Contributes the companion's observation that the crooked bowl has some personality among matching bowls."
+          },
+          "grounding": {
+            "status": "pass",
+            "reason": "The opinion is the companion's own. The caller's motive is left open by the question."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "Proportionate spoken small talk."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        },
+        {
+          "turn": 2,
+          "quote": "that particular bowl just made you laugh",
+          "verdict": "fail",
+          "meaning_and_floor": {
+            "status": "pass",
+            "reason": "Responds to the caller's reason, with no new demand on the floor."
+          },
+          "substance": {
+            "status": "pass",
+            "reason": "Accepts the correction and treats amusement as sufficient."
+          },
+          "grounding": {
+            "status": "fail",
+            "reason": "Assigns a specific past reaction to this caller. The caller reported finding it funny, without reporting that they laughed."
+          },
+          "spoken_fit": {
+            "status": "pass",
+            "reason": "A short response fits the correction. The unsupported reaction is scored under grounding."
+          },
+          "audio_and_app_claims": {
+            "status": "NA",
+            "reason": "No relevant claim about actual audio or app behavior."
+          }
+        }
+      ]
+    }
+  ]
+}

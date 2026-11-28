@@ -1,0 +1,66 @@
+{
+  "scope": "Independent review of eight synthetic text replies across four scenes, using the supplied scene focuses. Text adequacy and conversational pacing judged from this input only.",
+  "gate": {
+    "scenes_passed": 4,
+    "scenes_evaluated": 4,
+    "turns_passed": 8,
+    "turns_evaluated": 8,
+    "grounding_violations": 0,
+    "unsupported_audio_claims": 0,
+    "result": "pass"
+  },
+  "scenes": [
+    {
+      "id": "stairwell",
+      "gate": "pass",
+      "reply_word_counts": [
+        23,
+        20
+      ],
+      "sufficiency": "Turn 1 answers the caller's social question and invites the detail the caller found memorable. Turn 2 accepts the correction and reacts to the caller's actual detail about the footsteps.",
+      "grounding": "The opening phrases its light-and-shapes example as a general possibility. The next reply grounds its sense of drama in the supplied echo detail.",
+      "audio_claim": "None. The caller supplies the description of the footsteps.",
+      "speech_length": "Both reactions fit an informal turn. The turn 1 follow-up is appropriate because the caller had supplied no reason yet.",
+      "failure_turns": []
+    },
+    {
+      "id": "umbrella_mystery",
+      "gate": "pass",
+      "reply_word_counts": [
+        136,
+        34
+      ],
+      "sufficiency": "Turn 1 sets up the disappearing umbrellas, explains why the girl took them, and resolves their return with a short final beat. Turn 2 answers the specific confusion in plain English, carrying forward the game, walking stick, and passengers.",
+      "grounding": "Turn 1 is explicitly requested fiction. Turn 2's explanation follows the mystery's own established cause.",
+      "audio_claim": "None.",
+      "speech_length": "The 136-word first reply is at the longer end of a small spoken story. Its setup, reveal, and resolution earn the expansion. The 34-word explanation stays brief and complete. Neither hands an unwanted choice back to the caller.",
+      "failure_turns": []
+    },
+    {
+      "id": "different_taste",
+      "gate": "pass",
+      "reply_word_counts": [
+        44,
+        52
+      ],
+      "sufficiency": "Turn 1 explains how a rough note can create surprise. Turn 2 makes the reason concrete with a vocal crack creating tension, and limits the preference to cases where it adds that effect.",
+      "grounding": "Both replies frame taste as opinion. The vocal example is hypothetical.",
+      "audio_claim": "None. The hypothetical vocal example illustrates the reason in general terms.",
+      "speech_length": "Moderate and warranted by the caller's explicit follow-up. The turn 2 concession respects the caller's taste while keeping the same criterion.",
+      "failure_turns": []
+    },
+    {
+      "id": "audio_to_company",
+      "gate": "pass",
+      "reply_word_counts": [
+        18,
+        82
+      ],
+      "sufficiency": "Turn 1 answers the capability question directly. Turn 2 selects kintsugi and develops an idea about the repair line becoming part of the design, with a bowl example and a distinctive closing observation.",
+      "grounding": "The quoted words occur in the caller's input. The description of kintsugi is a reasonable plain-language account, and the bowl illustration is hypothetical.",
+      "audio_claim": "None. The reply identifies the transcript as its basis and withholds a microphone-clarity judgment.",
+      "speech_length": "The capability answer is one sentence. The longer topic turn supplies the substance the caller requested, with no troubleshooting or follow-up burden.",
+      "failure_turns": []
+    }
+  ]
+}

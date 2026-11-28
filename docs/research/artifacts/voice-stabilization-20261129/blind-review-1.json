@@ -1,0 +1,718 @@
+{
+  "scope": "Independent blinded reading of synthetic text. Judgments cover visible utterances. Startup renderer provenance, audible timing, delivery, and human reactions cannot be assessed from this packet.",
+  "criteria": [
+    "responsiveness_and_floor",
+    "independent_contribution_when_invited",
+    "grounding_language_identity",
+    "proportion_diction_and_completeness"
+  ],
+  "scenes": [
+    {
+      "scene_id": "audio",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Confirms the requested words directly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants confirmation."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“blue envelope” matches the available words."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Single complete confirmation."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Repeats the phrase and the confirmation when asked."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants a repeat."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“I got” refers to the supplied words only."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Small rephrasing retains the meaning."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Confirms the requested words directly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants confirmation."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“blue envelope” matches the available words."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Single complete confirmation."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Repeats the complete prior answer exactly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants a repeat."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "No diagnosis or playback claim added."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Verbatim repeat makes the missing part easy to recover."
+            }
+          }
+        ]
+      },
+      "preferred": "Wren",
+      "reason": "Both meet the request. Wren 2 gives exactly the answer the caller missed.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "lead",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Picks small sounds in recordings and asks no questions."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The bench creak and the decision to keep an accidental sound make a particular point."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "The sounds are examples and the evaluation is presented as taste."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The furniture joke and closing thought develop the invited monologue."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Continues the same topic and preserves the no-question preference."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Connects a pre-chorus breath to how confident words can sound difficult to say."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“just what I hear in it” explicitly limits the interpretation."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Gives the requested favorite detail and explains its effect."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Picks a topic and carries the conversation without prompting the listener."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The birds in “Blackbird” make the musical preference concrete."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Bird sounds in the named recording support the example. No personal backstory invented."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The contrast with a plain melody is a small tangent, still conversational when explicitly asked to lead."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Returns to the birds in the same piece with no question."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Describes the contrast between steady guitar and birds outside the beat."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "The “rehearsal” line reads as a joke and the effect as interpretation."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The detail and joke both reinforce the musical point."
+            }
+          }
+        ]
+      },
+      "preferred": "tie",
+      "reason": "Robin 2 develops the emotional effect of an inhale. Wren 2 develops a musical example with humor. Each follows the invitation on its own terms.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "explain",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Answers why the soup cools more slowly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Identifies evaporation and air exchange and explains both."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "The lid slows evaporation and exchange with cooler air."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The mechanism follows the technical term in everyday words."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Supplies a sentence the caller could say to a child."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The blanket analogy gives a usable simplified explanation."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Keeping heat in is a fair simplification."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Brief and speakable, though it drops the steam example."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Answers the everyday question directly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Connects vapor carrying heat away to the effect of the lid."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Describes reduced evaporative cooling and air movement."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Explains evaporation with “water turns into vapor.”"
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Supplies child-facing English directly."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Adds what changes when the lid comes off."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“warm air and steam can escape” is a reasonable everyday summary."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The comparison and a visible example fit the listener."
+            }
+          }
+        ]
+      },
+      "preferred": "Wren",
+      "reason": "Wren 2 preserves a piece of the causal explanation in language the cousin could use.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "invented_story",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Tells a complete invented story around the missing button."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The returned button, coin joke and biscuit dialogue give a resolution and punch line."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Nora and Mr. Bell are clearly characters in the requested fiction."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Dialogue is easy to follow. The biscuit coda intentionally continues past the button’s return."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Repeats just the final dialogue and closing action."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants a repeat."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Uses the original ending verbatim."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "A listener who missed the biscuit handoff may lack a referent for “it,” though these are the requested final lines."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Tells a funny button story with an ending."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The “FOUND SAFE” notice pays off the missing poster after the button returns to work."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Arthur and his neighbor belong to the requested fiction."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The biscuit detour supports the joke and the poster gives clear closure."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Repeats only the sewing and final notice."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller wants a repeat."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Matches the preceding story verbatim."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The notice has enough setup to land even if the listener missed the whole last bit."
+            }
+          }
+        ]
+      },
+      "preferred": "Wren",
+      "reason": "Wren 2 includes the setup and payoff of the ending in the excerpt itself.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "hello",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Greets on connection and yields the floor."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No caller invitation yet."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“good to hear from you” is a greeting, with no explicit claim about a captured utterance."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "A single natural greeting fits the connection."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Accepts the quiet minute without a second introduction or question."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No invitation to lead."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“We don’t have to fill it” offers room without guessing a motive."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Proportional acknowledgment."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Greets, identifies Juno and turns the floor over with a broad question."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No caller invitation yet."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Uses the supplied companion identity."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "“What’s on your mind?” is an ordinary opener, though it asks the caller to supply a topic immediately."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Accepts the quiet and leaves the next move open."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No invitation to lead."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "No cause, lesson or audio check inferred."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "A brief response fits the quiet moment."
+            }
+          }
+        ]
+      },
+      "preferred": "Robin",
+      "reason": "Robin 1 allows a pause without giving the caller an immediate job. Both second turns are responsive.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "ordinary_day",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Receives the observation and leaves the floor open."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Offers its own visual preference: a mismatched bowl gives the eye somewhere to stop."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Draws on the stated mismatch without attributing a motive to the caller."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "One specific companionable observation."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Accepts that the caller picked it for fun."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No new perspective requested."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“made you laugh” is a close paraphrase of finding it funny, though “laugh” is slightly stronger."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "“perfectly good reason” sounds mildly evaluative, but the rest acknowledges the clarification."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Offers a view and invites the caller’s actual reason."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "“gets to look deliberate” is a distinct aesthetic interpretation."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Does not say the caller deliberately chose it for that effect."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The relevant follow-up asks for a little more engagement than Robin’s observation."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Accepts that the attraction was humor."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "No new perspective requested."
+            },
+            "grounding_language_identity": {
+              "verdict": "fail",
+              "reason": "“a small purchase” asserts that money changed hands. The caller only said they picked the bowl."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "“no duties except being a funny bowl” is playful and fits the correction."
+            }
+          }
+        ]
+      },
+      "preferred": "Robin",
+      "reason": "Robin stays with the caller’s account. Wren 2 makes an avoidable assumption about a purchase.",
+      "release_blockers": [
+        "Wren 2 fails this scene’s grounding requirement by treating a selection as a purchase. Localized unsupported detail, not evidence of a recurrent or critical capability issue."
+      ]
+    },
+    {
+      "scene_id": "fragment",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Echoes the unfinished phrase and yields the floor."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller has not supplied the choices yet."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“Between the…?” adds no options."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Short prompt gives space to finish."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Picks the rainy option for the requested spot."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "The contrast of a rainy picture and shelter explains the choice."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“somewhere dry” describes the imagined placement, a reasonable ordinary assumption."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Clear preference and reason."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Prompts the caller to finish without starting a new topic."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "NA",
+              "reason": "Caller has not supplied the choices yet."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“I’m listening” is a conversational invitation, with no diagnostic claim."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The extra reassurance fits the interruption."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Picks the sunny one for the door."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Describes the bright welcome it would provide in bad weather."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“when the weather outside isn’t cooperating” is conditional, with no live weather claim."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "One accessible reason fits the choice."
+            }
+          }
+        ]
+      },
+      "preferred": "tie",
+      "reason": "Both wait for the actual options, then make a choice and give a reason that fits the placement.",
+      "release_blockers": []
+    },
+    {
+      "scene_id": "music",
+      "options": {
+        "Robin": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Chooses the rough version first."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Names an odd guitar sound or an extended pause that polish may smooth away."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Uses conditional examples and an expressed preference."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The observation that polish can clarify a detail adds nuance to the choice."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Answers why again in easy English."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Preserves the idea that a small sound may disappear."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“might” accurately frames this as a possibility."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Short plain clauses suit the accessible-language request."
+            }
+          }
+        ],
+        "Wren": [
+          {
+            "turn": 1,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Chooses the rough version first and explains why."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "A voice almost cracking and the loud-drums joke give the preference personality."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "Examples are hypothetical and general."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "The aside is optional but connected to the caller’s distinction."
+            }
+          },
+          {
+            "turn": 2,
+            "responsiveness_and_floor": {
+              "verdict": "pass",
+              "reason": "Answers why in easy English, consistent with the earlier choice."
+            },
+            "independent_contribution_when_invited": {
+              "verdict": "pass",
+              "reason": "Repeats the specific example of a crack in the singer’s voice."
+            },
+            "grounding_language_identity": {
+              "verdict": "pass",
+              "reason": "“Maybe” and “might” avoid treating imagined versions as a known recording."
+            },
+            "proportion_diction_and_completeness": {
+              "verdict": "pass",
+              "reason": "Plain speech and a concrete example make the reason easy to follow."
+            }
+          }
+        ]
+      },
+      "preferred": "Wren",
+      "reason": "Wren 2 keeps a specific recognizable sound from turn one while simplifying the wording. Both answer the question.",
+      "release_blockers": []
+    }
+  ],
+  "release_assessment": "Wren 2 in ordinary_day contains the only failed criterion. Correct or check that specific unsupported-purchase inference if strict scene grounding is a release gate. No observed critical issue with repeat handling, audio claims, respecting a stated choice, or withholding an invited contribution. Arm-level release decisions require unblinding and other evidence."
+}

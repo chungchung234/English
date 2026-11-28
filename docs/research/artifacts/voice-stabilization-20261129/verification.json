@@ -1,0 +1,36 @@
+{
+  "production_source_sha256": "27251519af1ccbe9a15e0751c6db464870438f2c49e261ca7fe8f7c42db0f540",
+  "checks": [
+    {
+      "command": "npm run check",
+      "result": "passed"
+    },
+    {
+      "command": "npm test",
+      "result": "passed",
+      "tests": 901
+    },
+    {
+      "command": "npm run eval:memory",
+      "result": "passed"
+    },
+    {
+      "command": "npm run eval:learning",
+      "result": "passed"
+    },
+    {
+      "command": "npm run test:presence",
+      "result": "passed"
+    },
+    {
+      "command": "CHROMIUM_PATH=/usr/bin/chromium npm run test:browser",
+      "result": "passed",
+      "authored_browser_cases": 24
+    }
+  ],
+  "limits": [
+    "Browser auth, database, realtime events and ASR use synthetic fixtures.",
+    "Separate real author/synthesis checks completed but are not physical microphone-to-ear or human experience validation.",
+    "Native render and frame-drain evidence cannot establish that a person heard the audio."
+  ]
+}

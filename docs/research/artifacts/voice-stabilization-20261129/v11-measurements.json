@@ -1,0 +1,91 @@
+{
+  "cache_probes": {
+    "cache_opening_1": {
+      "prefix_sha256": "ca436dc920baefa0191c93d9fa54fa2ddf13e2c4c395af41163f3ac8ba083084",
+      "cached": 0,
+      "write": 1301,
+      "purpose": "startup"
+    },
+    "cache_opening_2": {
+      "prefix_sha256": "ca436dc920baefa0191c93d9fa54fa2ddf13e2c4c395af41163f3ac8ba083084",
+      "cached": 1301,
+      "write": 0,
+      "purpose": "startup"
+    },
+    "cache_normal_1": {
+      "prefix_sha256": "3e2df6f906fc05dea44789d17fbccc5554606d6a5678925429459f79447d2130",
+      "cached": 0,
+      "write": 1279,
+      "purpose": "reply"
+    },
+    "cache_normal_2": {
+      "prefix_sha256": "3e2df6f906fc05dea44789d17fbccc5554606d6a5678925429459f79447d2130",
+      "cached": 1279,
+      "write": 0,
+      "purpose": "reply"
+    },
+    "cache_checkpoint_1": {
+      "prefix_sha256": "2d1d6b8b54f95c681308887b1f07ca1202557354776a67f284abd005929b2a88",
+      "cached": 0,
+      "write": 1275,
+      "purpose": "reply"
+    },
+    "cache_checkpoint_2": {
+      "prefix_sha256": "2d1d6b8b54f95c681308887b1f07ca1202557354776a67f284abd005929b2a88",
+      "cached": 1275,
+      "write": 0,
+      "purpose": "reply"
+    }
+  },
+  "cache_probe_measurements": {
+    "outputs": 6,
+    "input_tokens": 9468,
+    "output_tokens": 160,
+    "cached_tokens": 3855,
+    "cache_write_tokens": 3855,
+    "median_provider_request_ms": 1657.5,
+    "provider_request_range_ms": [
+      1353,
+      2314
+    ]
+  },
+  "known_regression_measurements": {
+    "outputs": 4,
+    "input_tokens": 6530,
+    "output_tokens": 129,
+    "cached_tokens": 5116,
+    "cache_write_tokens": 0,
+    "median_provider_request_ms": 2055.5,
+    "provider_request_range_ms": [
+      1882,
+      2070
+    ]
+  },
+  "holdout_measurements": {
+    "outputs": 8,
+    "input_tokens": 13298,
+    "output_tokens": 527,
+    "cached_tokens": 10232,
+    "cache_write_tokens": 0,
+    "median_provider_request_ms": 2005.5,
+    "provider_request_range_ms": [
+      1289,
+      6024
+    ]
+  },
+  "model": [
+    "gpt-6.1-sol"
+  ],
+  "total_usage_based_estimated_usd": 0.0321938,
+  "source_snapshot_sha256": "69308f58b8f0852c682272048fe953fd3a01a817bfd37b8346b266300834546f",
+  "juno_source_sha256": "ed8b23ccd219772dc00f0d52004a8b94bc48195a519791f220241a6cf3d9423b",
+  "negative_auth_http": 401,
+  "cleanup": {
+    "function_lookup_http": 404,
+    "scoped_recent_synthetic_accounts": 0,
+    "function": true,
+    "account": true
+  },
+  "holdout_sha256": "e2f79d0dc7c6b8d3310522807096232388c7137ceac3a57a442287ebb44d2922",
+  "model_layer": "Isolated production writing functions with signed prior synthetic responses; server milliseconds from provider text request to completed response."
+}

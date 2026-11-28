@@ -679,6 +679,20 @@ try {
   await eventually(async () => (await longCall.creates()).length === 1, 'a realtime call must connect and start its owned opening');
   const longGreeting = (await longCall.creates())[0];
   await longCall.begin(longGreeting, 'long-call-greeting'); await longCall.complete(longGreeting, 'long-call-greeting');
+  // Provider completion does not await the asynchronous transcript save. The
+  // fixture's saved map is filled before its ACK reaches the browser; jumping
+  // ten minutes during that request can expire its real 90-second deadline.
+  // Observe removal of this exact acknowledged outbox record before simulating
+  // idle call time, while retaining the strict no-warning assertion below.
+  await eventually(async () => {
+    const greeting = [...longCall.saved.values()].find(event => event.event_key === 'assistant:assistant-item-long-call-greeting:0');
+    if (!greeting) return false;
+    return longCall.page.evaluate(async ({ id, accountScope }) => {
+      const { createOutbox } = await import('/src/outbox.js');
+      const pending = await createOutbox().list(accountScope);
+      return !pending.some(record => record.id === id) && document.querySelector('#save-status').textContent === '저장 완료';
+    }, { id: greeting.id, accountScope: project + '|' + uid });
+  }, 'the opening transcript must be acknowledged and removed from the client outbox before advancing idle time');
   await longCall.page.clock.install(); await longCall.page.clock.fastForward(10 * 60 * 1000 + 1000); await longCall.page.clock.runFor(1000);
   assert.equal(await longCall.page.evaluate(() => document.body.dataset.callPhase), 'connected');
   assert.equal(await longCall.micLive(), true); assert.equal(longCall.checkpointCount(), 0);
